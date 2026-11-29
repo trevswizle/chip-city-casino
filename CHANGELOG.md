@@ -2,6 +2,17 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.6.0 — My casino overhaul
+- Tile world: casinos convert to a 24×24 lot with your current floor in the middle. Buy land one tile at a time in any direction (price rises slowly per tile).
+- Floors: paint tiles with carpets, marble, hardwood, restroom tile, an animated dance floor, VIP gold carpet or black velvet. Nicer floors add a little income.
+- Walls and door frames: build low walls between tiles and add door frames for hallways and rooms. Guests walk through doors, not walls. Remove refunds half.
+- Rooms: any walled-off area with a door becomes a room when it has the right items (restroom stall, cashier cage, bar, DJ booth + dance floor, or VIP carpet + a game). Rooms add income bonuses; the VIP lounge boosts games inside by 25%. Labels show on the floor while building.
+- Ready-made rooms: Restroom, Cashier room, Bar lounge, Night club and VIP lounge drop in with floors, walls, a door and items (10% cheaper than building by hand).
+- New casino items: slot bank, money wheel, poker table, vending machine, restroom stall, sink, lounge sofa, speaker, DJ booth, show stage, flower planter, velvet rope, bench, marble column, aquarium.
+- Penthouse: a second floor you can buy ($15,000) once you own the casino. Decorate it with furniture (sofa, TV, bed, kitchen, dining table, rug, bookshelf, fridge), fun stuff (arcade, pool table, grand piano, hot tub, home slot machine) and pets (dog, cat, bunny roam around; parrot on a perch). City-view windows. Just for fun.
+- Back wall paintings and windows removed from the casino; the name sign stays on the longest back wall.
+- Two-finger drag moves the view while a build tool is active.
+
 ## 0.5.7
 - Leaving a gambling game never costs you: Poker returns what you put into the current hand along with your stack (no more 'fold and lose' prompt); Mines and Frog hop cash out at the current multiplier (or return the bet if you hadn't started); Rocket already cashed out; spinning games still finish and pay.
 - Jobs keep the confirm-and-warn prompt: quitting a shift early pays nothing.

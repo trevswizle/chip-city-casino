@@ -487,11 +487,11 @@ body[data-skin=classic]{--bar-solid:#063a22}body[data-skin=classy]{--bar-solid:#
 /* my casino (tycoon) */
 #v-tycoon.on{display:flex;flex-direction:column;min-height:calc(var(--vh) - 143px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 .ndot{position:absolute;top:6px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 2px var(--bar-solid,#000);display:none}
-.czhead{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.czname{min-width:0}.czname span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.czhead{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;margin-bottom:8px}
 .czname b{display:block;font:var(--hw) 19px/1.15 var(--hf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.czname span{font-size:13px;color:var(--acc);white-space:nowrap}
 .czvault{text-align:right;line-height:1.15}.czvault span{display:block;font-size:11px;color:var(--muted)}.czvault b{font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}.czvault small{display:block;font-size:11px;color:var(--good);white-space:nowrap}
 .czhead .btn.sm{min-height:44px;padding:6px 12px}#czmenu{border-radius:50%;width:44px;padding:0;font-size:20px}
-.czstage{position:relative;flex:1 1 auto;min-height:220px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2a3550,#121726);border:var(--rail);box-shadow:var(--feltx)}
+.czstage{position:relative;flex:1 1 auto;min-height:170px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2a3550,#121726);border:var(--rail);box-shadow:var(--feltx)}
 .czstage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #czbar{margin-top:8px;min-height:158px;display:flex;flex-direction:column;gap:6px}
 .czpal{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;touch-action:pan-x}
@@ -712,6 +712,20 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .ppg{pointer-events:none}.ppg .wbtn{position:absolute;top:52%;width:34px;height:30px;pointer-events:auto;border-radius:8px;cursor:pointer}
 .fkrow{grid-template-columns:repeat(3,1fr);gap:8px}.fkrow .fk{padding:6px}.fkrow .fk svg{max-width:84px;margin:0 auto}
 .hkpanel{grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,340px)}
+.czsw{margin-bottom:6px;padding:3px}.czsw button{min-height:32px;font-size:14px}
+.cztabs{display:flex;gap:6px;overflow-x:auto;padding:0 2px 6px;touch-action:pan-x;scrollbar-width:none}.cztabs::-webkit-scrollbar{display:none}
+.cztabs button{flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-weight:800;font-size:13px;border-radius:999px;padding:7px 12px;cursor:pointer}.cztabs button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.czit.wide{flex-basis:160px}.czit.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.wico{width:72px;height:60px;display:block;background-repeat:no-repeat;background-position:center;background-size:52px 52px}
+.wi-wall{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 30 L24 20 L42 30 L24 40Z' fill='%23555'/%3E%3Cpath d='M10 28 L28 18 L28 8 L10 18Z' fill='%23d9cbb0'/%3E%3Cpath d='M10 18 L28 8 L28 6 L10 16Z' fill='%23b8902e'/%3E%3C/svg%3E")}
+.wi-door{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 30 L24 20 L42 30 L24 40Z' fill='%23555'/%3E%3Cpath d='M10 28 L13 26.3 L13 10 L10 11.7Z' fill='%236b4423'/%3E%3Cpath d='M25 21.3 L28 19.6 L28 3 L25 4.7Z' fill='%236b4423'/%3E%3Cpath d='M10 12 L28 2 L28 5 L10 15Z' fill='%23b8902e'/%3E%3C/svg%3E")}
+.wi-del{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='14' fill='none' stroke='%23e63946' stroke-width='4'/%3E%3Cpath d='M15 33 L33 15' stroke='%23e63946' stroke-width='4'/%3E%3C/svg%3E")}
+.wi-land{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 26 L24 16 L44 26 L24 36Z' fill='%232bb673' opacity='.5' stroke='%23b4ffc8' stroke-dasharray='3 2'/%3E%3Cpath d='M24 8 v12 M18 14 h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E")}
+.wi-dog,.wi-cat,.wi-bunny{background-size:44px 44px}
+.wi-dog{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cellipse cx='22' cy='28' rx='12' ry='7' fill='%23b5793f'/%3E%3Ccircle cx='35' cy='21' r='6' fill='%23b5793f'/%3E%3Cellipse cx='32' cy='20' rx='2' ry='4' fill='%23744d27'/%3E%3Crect x='13' y='31' width='3' height='8' fill='%23b5793f'/%3E%3Crect x='27' y='31' width='3' height='8' fill='%23b5793f'/%3E%3Cpath d='M10 26 L5 19' stroke='%23b5793f' stroke-width='3'/%3E%3Ccircle cx='37' cy='20' r='1' fill='%23111'/%3E%3C/svg%3E")}
+.wi-cat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cellipse cx='22' cy='29' rx='11' ry='6' fill='%235a5a66'/%3E%3Ccircle cx='34' cy='22' r='5.5' fill='%235a5a66'/%3E%3Cpath d='M30 18 L31 11 L34 17Z M35 17 L38 11 L39 18Z' fill='%235a5a66'/%3E%3Cpath d='M11 28 Q4 24 7 15' stroke='%235a5a66' stroke-width='3' fill='none'/%3E%3Crect x='14' y='32' width='3' height='7' fill='%235a5a66'/%3E%3Crect x='26' y='32' width='3' height='7' fill='%235a5a66'/%3E%3C/svg%3E")}
+.wi-bunny{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cellipse cx='22' cy='31' rx='10' ry='8' fill='%23f0ece4'/%3E%3Ccircle cx='31' cy='24' r='5.5' fill='%23f0ece4'/%3E%3Crect x='28' y='9' width='3' height='12' rx='1.5' fill='%23f0ece4'/%3E%3Crect x='32' y='10' width='3' height='12' rx='1.5' fill='%23f0ece4'/%3E%3Ccircle cx='12' cy='30' r='3' fill='%23fff'/%3E%3C/svg%3E")}
+.rmlist{display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left}.rmlist div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:10px;background:var(--panel2)}.rmlist span{font-size:12px;color:var(--muted)}.rmlist em{grid-column:1/-1;font-style:normal;font-size:13px;font-weight:800}.rmlist em.ok{color:var(--good)}.rmlist em.no{color:var(--bad)}
 </style>
 </head>
 <body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
@@ -767,7 +781,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.5.7',APP_NOTES=['Leave any gambling game any time and keep your money: Poker takes back your chips from the current hand, Mines, Rocket and Frog hop cash out for you','Jobs still ask before you quit and warn you lose the shift pay','After-hours jobs are a lot harder'];
+const APP_VERSION='0.6.0',APP_NOTES=['My casino overhaul: buy land tile by tile, paint floors, build walls and door frames','Ready-made rooms: restroom, cashier room, bar lounge, night club and VIP lounge, each with a bonus','Build your own rooms with walls, a door and the right items','20+ new items: slot bank, poker table, money wheel, DJ booth, stage, aquarium and more','New penthouse floor with furniture and pets that roam around','Wall paintings removed'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1815,37 +1829,118 @@ closeModal();sfx.chip();toast('Profile photo saved','good');hud();if($('#v-setti
 
 /* ===== MY CASINO (tycoon mode) =====
    Add new placeable items to CZI: cat Games pays inc dollars per minute; Amenities and Decor add app percent to all income. */
-const CZ_PRICE=1500,CZ_SIZES=[[6,0],[8,5000],[10,20000],[12,75000]],LVM=[0,1,1.6,2.4],CZ_HOURS=8;
+/* ================= MY CASINO (tile world: land, floors, walls, doors, rooms) + PENTHOUSE ================= */
+const CZ_PRICE=1500,PH_PRICE=15000,LVM=[0,1,1.6,2.4],CZ_HOURS=8,GW=24,WALL_P=60,DOOR_P=200,WALLH=.55,OWH=1.05;
+const K=(x,y)=>x+','+y;
 const CARPETS=[['Royal red','#6e1a27','#7d2231'],['Midnight blue','#1c2c66','#233676'],['Emerald','#145234','#196140'],['Royal purple','#43205f','#4f276f'],['Gold checker','#5f4914','#71581c'],['Charcoal','#24262b','#2d3036']];
+const FLS=[...CARPETS.map((c,i)=>({id:'c'+i,n:c[0]+' carpet',p:20,app:0,s:'carpet',c:[c[1],c[2]],sc:'cz'})),
+ {id:'mar',n:'Marble',p:80,app:.15,s:'marble',c:['#ebe7df','#d9d3c7'],sc:'both'},
+ {id:'wood',n:'Hardwood',p:50,app:.1,s:'wood',c:['#8a5a33','#7a4d2a'],sc:'both'},
+ {id:'dwood',n:'Dark walnut',p:70,app:.1,s:'wood',c:['#4a2e1a','#3d2615'],sc:'ph'},
+ {id:'plush',n:'Plush cream carpet',p:60,app:.1,s:'carpet',c:['#d9cdb8','#cdbfa6'],sc:'ph'},
+ {id:'tile',n:'Restroom tile',p:40,app:.05,s:'tile',c:['#dfe9ee','#c3d3db'],sc:'cz'},
+ {id:'club',n:'Dance floor',p:150,app:.3,s:'club',c:['#ff2bd6','#22e6ff'],sc:'cz'},
+ {id:'vip',n:'VIP gold carpet',p:120,app:.25,s:'carpet',c:['#7a5f1c','#5f4914'],gold:1,sc:'cz'},
+ {id:'velv',n:'Black velvet',p:60,app:.1,s:'carpet',c:['#1a1a1f','#24242b'],sc:'both'}];
+const FLM=Object.fromEntries(FLS.map(f=>[f.id,f]));
+/* items. sc: cz = casino, ph = penthouse, both */
 const CZI=[
 {id:'slot',cat:'Games',name:'Slot machine',w:1,d:1,price:250,inc:.02},
 {id:'vpk',cat:'Games',name:'Video poker',w:1,d:1,price:600,inc:.05},
+{id:'mslot',cat:'Games',name:'Slot bank',w:2,d:1,price:1800,inc:.16},
 {id:'bjt',cat:'Games',name:'Blackjack table',w:2,d:1,price:1500,inc:.14},
 {id:'rlt',cat:'Games',name:'Roulette table',w:2,d:1,price:3000,inc:.3},
+{id:'whl',cat:'Games',name:'Money wheel',w:1,d:1,price:3500,inc:.33},
+{id:'pkt',cat:'Games',name:'Poker table',w:2,d:2,price:4000,inc:.36},
 {id:'crp',cat:'Games',name:'Craps table',w:2,d:1,price:5000,inc:.52},
 {id:'gslot',cat:'Games',name:'Golden slots',w:1,d:1,price:8000,inc:.75},
 {id:'bac',cat:'Games',name:'Baccarat salon',w:2,d:2,price:20000,inc:2.1},
 {id:'atm',cat:'Amenities',name:'ATM',w:1,d:1,price:800,app:3},
+{id:'vend',cat:'Amenities',name:'Vending machine',w:1,d:1,price:400,app:1.5},
+{id:'toilet',cat:'Amenities',name:'Restroom stall',w:1,d:1,price:600,app:2},
+{id:'sink',cat:'Amenities',name:'Sink and mirror',w:1,d:1,price:300,app:1},
 {id:'cage',cat:'Amenities',name:'Cashier cage',w:2,d:1,price:1200,app:5},
+{id:'sofa',cat:'Amenities',name:'Lounge sofa',w:2,d:1,price:900,app:2.5},
 {id:'bar',cat:'Amenities',name:'Bar',w:2,d:1,price:2000,app:8},
+{id:'spk',cat:'Amenities',name:'Speaker',w:1,d:1,price:500,app:1.5},
+{id:'djb',cat:'Amenities',name:'DJ booth',w:2,d:1,price:3500,app:6},
 {id:'buf',cat:'Amenities',name:'Buffet',w:2,d:2,price:6000,app:12},
-{id:'plant',cat:'Decor',name:'Potted palm',w:1,d:1,price:60,app:.5},
-{id:'lamp',cat:'Decor',name:'Floor lamp',w:1,d:1,price:120,app:.5},
-{id:'neon',cat:'Decor',name:'Neon sign',w:1,d:1,price:700,app:3},
-{id:'statue',cat:'Decor',name:'Gold statue',w:1,d:1,price:1500,app:5},
-{id:'fount',cat:'Decor',name:'Fountain',w:2,d:2,price:4000,app:10}];
+{id:'stage',cat:'Amenities',name:'Show stage',w:2,d:2,price:7000,app:10},
+{id:'plant',cat:'Decor',name:'Potted palm',w:1,d:1,price:60,app:.5,sc:'both'},
+{id:'lamp',cat:'Decor',name:'Floor lamp',w:1,d:1,price:120,app:.5,sc:'both'},
+{id:'flow',cat:'Decor',name:'Flower planter',w:1,d:1,price:150,app:.8,sc:'both'},
+{id:'rope',cat:'Decor',name:'Velvet rope',w:1,d:1,price:200,app:1},
+{id:'bench',cat:'Decor',name:'Bench',w:2,d:1,price:250,app:.8},
+{id:'neon',cat:'Decor',name:'Neon sign',w:1,d:1,price:700,app:3,sc:'both'},
+{id:'pillar',cat:'Decor',name:'Marble column',w:1,d:1,price:900,app:2.5,sc:'both'},
+{id:'statue',cat:'Decor',name:'Gold statue',w:1,d:1,price:1500,app:5,sc:'both'},
+{id:'aqua',cat:'Decor',name:'Aquarium',w:2,d:1,price:3000,app:6,sc:'both'},
+{id:'fount',cat:'Decor',name:'Fountain',w:2,d:2,price:4000,app:10},
+{id:'psofa',cat:'Furniture',name:'Sofa',w:2,d:1,price:1200,sc:'ph'},
+{id:'ctab',cat:'Furniture',name:'Coffee table',w:1,d:1,price:300,sc:'ph'},
+{id:'rug',cat:'Furniture',name:'Rug',w:2,d:2,price:400,flat:1,sc:'ph'},
+{id:'shelf',cat:'Furniture',name:'Bookshelf',w:1,d:1,price:600,sc:'ph'},
+{id:'fridge',cat:'Furniture',name:'Fridge',w:1,d:1,price:1000,sc:'ph'},
+{id:'kit',cat:'Furniture',name:'Kitchen counter',w:2,d:1,price:2200,sc:'ph'},
+{id:'dtab',cat:'Furniture',name:'Dining table',w:2,d:2,price:1500,sc:'ph'},
+{id:'tv',cat:'Furniture',name:'Big TV',w:2,d:1,price:2500,sc:'ph'},
+{id:'bed',cat:'Furniture',name:'King bed',w:2,d:2,price:3000,sc:'ph'},
+{id:'arcade',cat:'Fun',name:'Arcade cabinet',w:1,d:1,price:1500,sc:'ph'},
+{id:'pool',cat:'Fun',name:'Pool table',w:2,d:1,price:3500,sc:'ph'},
+{id:'piano',cat:'Fun',name:'Grand piano',w:2,d:1,price:6000,sc:'ph'},
+{id:'tub',cat:'Fun',name:'Hot tub',w:2,d:2,price:8000,sc:'ph'},
+{id:'hslot',cat:'Fun',name:'Home slot machine',w:1,d:1,price:900,sc:'ph'},
+{id:'parrot',cat:'Pets',name:'Parrot',w:1,d:1,price:900,sc:'ph'}];
 const CZM=Object.fromEntries(CZI.map(i=>[i.id,i]));
-const CZ={raf:0,iv:0,lt:0,demo:false,zoom:1,px:0,py:0,pts:new Map()};const money2=n=>(n<0?'-$':'$')+r2(Math.abs(n)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});let CV=S.cz,SEL=null,PLACE=null,DRAG=null,CZCAT='Games',GUESTS=[],POPS=[],BUB=null,OCC=null;
-const DEMO={size:6,carpet:0,name:'Your Casino',items:[{t:'slot',x:0,y:1,w:1,d:1},{t:'slot',x:0,y:2,w:1,d:1},{t:'vpk',x:0,y:3,w:1,d:1},{t:'gslot',x:0,y:4,w:1,d:1},{t:'bjt',x:2,y:0,w:2,d:1},{t:'rlt',x:2,y:3,w:2,d:1},{t:'bar',x:4,y:0,w:2,d:1},{t:'neon',x:5,y:2,w:1,d:1},{t:'plant',x:5,y:4,w:1,d:1},{t:'plant',x:0,y:0,w:1,d:1},{t:'statue',x:5,y:5,w:1,d:1}]};
-function czStats(v=S.cz){let base=0,app=0,games=0,amen=0,dec=0;for(const o of v.items){const it=CZM[o.t];if(!it)continue;if(it.inc){base+=it.inc*LVM[o.lvl||1];games++}else if(it.cat==='Amenities')amen++;else dec++;if(it.app)app+=it.app}app=Math.min(150,app);const score=games+amen*1.5+app/5;return{base,app,rate:r2(base*(1+app/100)),games,amen,dec,stars:Math.max(1,Math.min(5,Math.round((1+score/6)*2)/2))}}
+const inSc=(i,sc)=>(i.sc||'cz')==='both'||(i.sc||'cz')===sc;
+const PETS=[{id:'dog',name:'Dog',price:800},{id:'cat',name:'Cat',price:600},{id:'bunny',name:'Bunny',price:500}];
+/* prefab rooms (door on the front edge when possible) */
+const ROOMS=[
+ {id:'r_rest',name:'Restroom',w:3,d:3,fl:'tile',items:[['toilet',0,0],['toilet',1,0],['sink',2,0]],note:'+10% income'},
+ {id:'r_cage',name:'Cashier room',w:3,d:2,fl:'mar',items:[['cage',0,0],['atm',2,0]],note:'+8% income'},
+ {id:'r_bar',name:'Bar lounge',w:4,d:3,fl:'wood',items:[['bar',0,0],['plant',3,0],['sofa',0,2]],note:'+10% income'},
+ {id:'r_club',name:'Night club',w:4,d:4,fl:'club',items:[['spk',0,0],['djb',1,0],['spk',3,0]],note:'+15% income'},
+ {id:'r_vip',name:'VIP lounge',w:4,d:3,fl:'vip',items:[['bjt',0,0],['rope',3,0],['lamp',3,2]],note:'Games inside earn 25% more'}];
+const ROOMT={rest:['Restroom',10],cashier:['Cashier room',8],lounge:['Bar lounge',10],club:['Night club',15],vip:['VIP lounge',6]};
+const CZ={raf:0,iv:0,lt:0,demo:false,zoom:1,px:0,py:0,pts:new Map()};
+const money2=n=>(n<0?'-$':'$')+r2(Math.abs(n)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let CV=null,SEL=null,PLACE=null,DRAG=null,CZCAT='Games',PHCAT='Furniture',GUESTS=[],POPS=[],BUB=null,OCC=null,TOOL=null,HOV=null;
+/* ---------- saves ---------- */
+function czMig(){const c=S.cz;if(c&&!c.fl){const N=c.size||6,o=6;c.fl={};for(let x=0;x<N;x++)for(let y=0;y<N;y++)c.fl[K(x+o,y+o)]='c'+(c.carpet||0);c.wl={};(c.items||[]).forEach(it=>{it.x+=o;it.y+=o});c.door=[o+Math.floor(N/2),o+N-1];delete c.size;c.kind='cz'}
+ if(c&&!c.wl)c.wl={};if(c)c.kind='cz';
+ if(!S.ph)S.ph={owned:false,fl:{},wl:{},items:[],pets:[],nid:1,kind:'ph'};S.ph.kind='ph';if(!S.ph.pets)S.ph.pets=[];if(!S.czView)S.czView='cz'}
+function phStart(){const f={};for(let x=0;x<9;x++)for(let y=0;y<7;y++)f[K(x,y)]='wood';return f}
+const tilesOf=V=>Object.keys(V.fl).map(k=>k.split(',').map(Number));
+const own=(V,x,y)=>V.fl[K(x,y)]!==undefined;
+function eKey(x1,y1,x2,y2){if(x1===x2)return 'h,'+x1+','+Math.max(y1,y2);return 'v,'+Math.max(x1,x2)+','+y1}
+const isDoor=V=>V.kind==='cz'?(V.door||[0,0]):[-9,-9];
+const landPrice=()=>Math.round(100+12*Object.keys(S.cz.fl).length);
+function czBounds(V,ring){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of tilesOf(V)){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+1);d=Math.max(d,y+1)}if(ring){a=Math.max(0,a-1);b=Math.max(0,b-1);c=Math.min(GW,c+1);d=Math.min(GW,d+1)}if(a>c)return[0,0,6,6];return[a,b,c,d]}
+/* ---------- rooms (enclosed areas) ---------- */
+function czRegions(V){const seen={},out=[],ts=tilesOf(V);for(const[sx,sy]of ts){if(seen[K(sx,sy)])continue;const reg=[],q=[[sx,sy]];seen[K(sx,sy)]=1;let door=false;
+ while(q.length){const[x,y]=q.pop();reg.push([x,y]);for(const[ax,ay]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+ax,ny=y+ay;if(!own(V,nx,ny))continue;const w=V.wl[eKey(x,y,nx,ny)];if(w){if(w===2)door=true;continue}if(!seen[K(nx,ny)]){seen[K(nx,ny)]=1;q.push([nx,ny])}}}
+ out.push({tiles:reg,door})}return out}
+const ROOMC=new WeakMap();
+function czRooms(V=S.cz){const cc=ROOMC.get(V);if(cc&&cc.v===V._ver)return cc.r;const dr=isDoor(V),regs=czRegions(V),rooms=[];
+ for(const r of regs){if(r.tiles.some(([x,y])=>x===dr[0]&&y===dr[1]))continue;const set=new Set(r.tiles.map(([x,y])=>K(x,y)));const its=V.items.filter(o=>set.has(K(o.x,o.y)));const has=t=>its.some(o=>o.t===t);const fl=id=>r.tiles.filter(([x,y])=>V.fl[K(x,y)]===id).length;
+  let type=null;if(has('djb')&&fl('club')>=4)type='club';else if(has('toilet'))type='rest';else if(has('cage'))type='cashier';else if(has('bar'))type='lounge';else if(fl('vip')*2>=r.tiles.length&&its.some(o=>CZM[o.t].inc))type='vip';
+  const cx=r.tiles.reduce((a,t)=>a+t[0],0)/r.tiles.length+.5,cy=r.tiles.reduce((a,t)=>a+t[1],0)/r.tiles.length+.5;rooms.push({type,door:r.door,set,its,cx,cy,n:r.tiles.length})}
+ ROOMC.set(V,{v:V._ver,r:rooms});return rooms}
+/* ---------- money ---------- */
+function czStats(v=S.cz){czMig();let base=0,app=0,games=0,amen=0,dec=0,fapp=0,rapp=0;const rooms=v.fl?czRooms(v):[],vipSet=new Set();rooms.filter(r=>r.type==='vip'&&r.door).forEach(r=>r.set.forEach(k=>vipSet.add(k)));
+ for(const o of v.items){const it=CZM[o.t];if(!it)continue;if(it.inc){base+=it.inc*LVM[o.lvl||1]*(vipSet.has(K(o.x,o.y))?1.25:1);games++}else if(it.cat==='Amenities')amen++;else dec++;if(it.app)app+=it.app}
+ for(const k in (v.fl||{})){const f=FLM[v.fl[k]];if(f)fapp+=f.app}fapp=Math.min(40,fapp);
+ const live=rooms.filter(r=>r.type&&r.door);for(const r of live)rapp+=ROOMT[r.type][1];rapp=Math.min(60,rapp);
+ app=Math.min(200,app+fapp+rapp);const score=games+amen*1.5+app/5+live.length*2;
+ return{base,app,rate:r2(base*(1+app/100)),games,amen,dec,rooms:live.length,stars:Math.max(1,Math.min(5,Math.round((1+score/6)*2)/2))}}
 const czCap=()=>Math.max(250,czStats().rate*60*CZ_HOURS);
-function czTick(){const c=S.cz;if(!c.owned)return 0;const now=Date.now();if(!c.last){c.last=now;return 0}const dt=Math.max(0,(now-c.last)/60000);c.last=now;const before=c.bank;c.bank=Math.min(czCap(),c.bank+czStats().rate*dt);return c.bank-before}
-const czDoor=()=>[Math.floor(CV.size/2),CV.size-1];
-function czOcc(skip){const N=CV.size,g=Array.from({length:N},()=>Array(N).fill(null));for(const o of CV.items){if(o===skip)continue;for(let i=0;i<o.w;i++)for(let j=0;j<o.d;j++)if(o.x+i<N&&o.y+j<N)g[o.x+i][o.y+j]=o}return g}
-function czFits(x,y,w,d,skip){const N=CV.size,[dx,dy]=czDoor();if(x<0||y<0||x+w>N||y+d>N)return false;const g=czOcc(skip);for(let i=0;i<w;i++)for(let j=0;j<d;j++){if(g[x+i][y+j])return false;if(x+i===dx&&y+j===dy)return false}return true}
+function czTick(){czMig();const c=S.cz;if(!c.owned)return 0;const now=Date.now();if(!c.last){c.last=now;return 0}const dt=Math.max(0,(now-c.last)/60000);c.last=now;const before=c.bank;c.bank=Math.min(czCap(),c.bank+czStats().rate*dt);return c.bank-before}
+function czOcc(skip,V=CV){const g=Array.from({length:GW},()=>Array(GW).fill(null));for(const o of V.items){if(o===skip||(CZM[o.t]&&CZM[o.t].flat))continue;for(let i=0;i<o.w;i++)for(let j=0;j<o.d;j++){const x=o.x+i,y=o.y+j;if(x>=0&&y>=0&&x<GW&&y<GW)g[x][y]=o}}return g}
+function czFits(x,y,w,d,skip,V=CV,flat){const dr=isDoor(V);const g=czOcc(skip,V);for(let i=0;i<w;i++)for(let j=0;j<d;j++){const a=x+i,b=y+j;if(!own(V,a,b))return false;if(a===dr[0]&&b===dr[1])return false;if(!flat&&g[a][b])return false;
+  if(i<w-1&&V.wl[eKey(a,b,a+1,b)])return false;if(j<d-1&&V.wl[eKey(a,b,a,b+1)])return false}return true}
 const czStars=n=>'★'.repeat(Math.floor(n))+(n%1?'½':'')+'☆'.repeat(5-Math.ceil(n));
 
-/* --- isometric drawing --- */
+/* ---------- isometric drawing ---------- */
 let CX=null,OX=0,OY=0,TW=40,TH=20;
 const P=(a,b,z=0)=>[OX+(a-b)*TW/2,OY+(a+b)*TH/2-z*TW];
 function sh(hex,amt){let c=hex.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);let r=n>>16,g=n>>8&255,b=n&255;const f=amt<0?0:255,p=Math.abs(amt);r=Math.round((f-r)*p+r);g=Math.round((f-g)*p+g);b=Math.round((f-b)*p+b);return `rgb(${r},${g},${b})`}
@@ -1856,130 +1951,249 @@ function iel(cx,cy,z,r,fill,stroke,lw){const[sx,sy]=P(cx,cy,z);CX.beginPath();CX
 function ball(cx,cy,z,r,col){const[sx,sy]=P(cx,cy,z);const g=CX.createRadialGradient(sx-r*TW*.3,sy-r*TW*.3,1,sx,sy,r*TW);g.addColorStop(0,sh(col,.35));g.addColorStop(1,sh(col,-.25));CX.fillStyle=g;CX.beginPath();CX.arc(sx,sy,r*TW,0,7);CX.fill()}
 function line(a,b,col,lw){CX.strokeStyle=col;CX.lineWidth=lw;CX.beginPath();CX.moveTo(a[0],a[1]);CX.lineTo(b[0],b[1]);CX.stroke()}
 function along(o){return o.w>=o.d?(k,n)=>[o.x+o.w*(k+1)/(n+1),o.y+o.d/2]:(k,n)=>[o.x+o.w/2,o.y+o.d*(k+1)/(n+1)]}
-function dObj(o,t){const x=o.x,y=o.y,w=o.w,d=o.d,cx=x+w/2,cy=y+d/2;switch(o.t){
-case'slot':case'vpk':case'gslot':{const C={slot:['#c8102e','#f2c14e','#7fe7ff'],vpk:['#1f4fd1','#c9d3e6','#7dffb0'],gslot:['#d9a520','#7a1d2b','#ffd36b']}[o.t],i=.16,X=x+i,Y=y+i,W=w-2*i,D=d-2*i;
- box(X,Y,W,D,0,.06,'#1b1b1b');box(X,Y,W,D,.06,.62,C[0]);box(X+.04,Y+.04,W-.08,D-.08,.68,.18,C[1]);
- CX.save();CX.globalAlpha*=.75+.25*Math.sin(t/170+x*3+y*5);fq(X,Y,W,D,.06,.62,'L',.14,.86,.1,.46,C[2]);CX.restore();
- fq(X,Y,W,D,.06,.62,'L',.2,.8,.6,.7,'#111');const a=P(x+w-i,y+.5,.5);line(a,[a[0]+TW*.09,a[1]-TW*.24],'#d0d0d0',Math.max(1,TW*.035));CX.fillStyle='#e33';CX.beginPath();CX.arc(a[0]+TW*.09,a[1]-TW*.24,TW*.045,0,7);CX.fill();break}
-case'bjt':case'rlt':case'crp':case'bac':{const felt={bjt:'#17683f',rlt:'#17683f',crp:'#1d5e7a',bac:'#7a1d2b'}[o.t],i=.08,z=.351;
+function rr(x,y,w,h,r){CX.beginPath();if(CX.roundRect)CX.roundRect(x,y,w,h,r);else CX.rect(x,y,w,h);CX.fill()}
+function slotM(X,Y,W,D,C,t,seed){box(X,Y,W,D,0,.06,'#1b1b1b');box(X,Y,W,D,.06,.62,C[0]);box(X+.04,Y+.04,W-.08,D-.08,.68,.18,C[1]);CX.save();CX.globalAlpha*=.75+.25*Math.sin(t/170+seed);fq(X,Y,W,D,.06,.62,'L',.14,.86,.1,.46,C[2]);CX.restore();fq(X,Y,W,D,.06,.62,'L',.2,.8,.6,.7,'#111')}
+function dObj(o,t){const x=o.x,y=o.y,w=o.w,d=o.d,cx=x+w/2,cy=y+d/2,LW=Math.max(1,TW*.03);switch(o.t){
+case'slot':case'vpk':case'gslot':case'hslot':{const C={slot:['#c8102e','#f2c14e','#7fe7ff'],hslot:['#c8102e','#f2c14e','#7fe7ff'],vpk:['#1f4fd1','#c9d3e6','#7dffb0'],gslot:['#d9a520','#7a1d2b','#ffd36b']}[o.t],i=.16;slotM(x+i,y+i,w-2*i,d-2*i,C,t,x*3+y*5);const a=P(x+w-i,y+.5,.5);line(a,[a[0]+TW*.09,a[1]-TW*.24],'#d0d0d0',Math.max(1,TW*.035));CX.fillStyle='#e33';CX.beginPath();CX.arc(a[0]+TW*.09,a[1]-TW*.24,TW*.045,0,7);CX.fill();break}
+case'mslot':{const n=2,hz=o.w>=o.d;for(let k=0;k<n;k++){const X=hz?x+k+.12:x+.12,Y=hz?y+.12:y+k+.12;slotM(X,Y,.76,.76,k?['#1f8a3a','#f2c14e','#ffe08a']:['#7a1d9b','#f2c14e','#7fe7ff'],t,k*2+x)}break}
+case'bjt':case'rlt':case'crp':case'bac':case'pkt':{const felt={bjt:'#17683f',rlt:'#17683f',crp:'#1d5e7a',bac:'#7a1d2b',pkt:'#1b5e3b'}[o.t],i=.08,z=.351;
  box(x+.24,y+.24,w-.48,d-.48,0,.26,'#2c1a0e');box(x+i,y+i,w-2*i,d-2*i,.26,.09,'#6b3f1f');box(x+i+.07,y+i+.07,w-2*i-.14,d-2*i-.14,.35,0,felt);const A=along(o);
  if(o.t==='rlt'){const[wx,wy]=A(0,2);iel(wx,wy,z,.3,'#4a2a12');CX.save();CX.setLineDash([TW*.05,TW*.05]);CX.lineDashOffset=-t/30;iel(wx,wy,z,.21,null,'#c8102e',TW*.07);CX.lineDashOffset=-t/30+TW*.05;iel(wx,wy,z,.21,null,'#111',TW*.07);CX.restore();iel(wx,wy,z,.08,'#f2c14e');const[gx,gy]=A(1,2);box(gx-.22,gy-.18,.44,.36,z,0,'#2f8a55')}
  else if(o.t==='bjt'){for(let k=0;k<3;k++){const[a,b]=A(k,3);box(a-.08,b-.1,.16,.2,z,.004,'#fff')}const[a,b]=A(1,3);iel(a+.15,b+.15,z+.03,.07,'#d7263d')}
- else if(o.t==='crp'){const[a,b]=A(0,2),[c,e]=A(1,2);box(a-.07,b-.07,.14,.14,z,.1,'#fff');box(c-.07,e+.05,.14,.14,z,.1,'#fff');iel(cx,cy,z,.45,null,'rgba(255,255,255,.6)',Math.max(1,TW*.02))}
- else{iel(cx,cy,z,.62,null,'#f2c14e',Math.max(1.5,TW*.03));for(let k=0;k<4;k++){const ang=k*Math.PI/2+.4;box(cx+Math.cos(ang)*.42-.08,cy+Math.sin(ang)*.42-.1,.16,.2,z,.004,'#fff')}}
- break}
+ else if(o.t==='crp'){const[a,b]=A(0,2),[c,e]=A(1,2);box(a-.07,b-.07,.14,.14,z,.1,'#fff');box(c-.07,e+.05,.14,.14,z,.1,'#fff');iel(cx,cy,z,.45,null,'rgba(255,255,255,.6)',LW)}
+ else if(o.t==='pkt'){iel(cx,cy,z,.55,null,'rgba(255,255,255,.35)',LW);for(let k=0;k<5;k++){const a=k*Math.PI*2/5+.3;box(cx+Math.cos(a)*.5-.07,cy+Math.sin(a)*.5-.09,.14,.18,z,.004,'#fff')}[['#d7263d',0],['#111',.12],['#1d6fe0',-.12]].forEach(([c,dx])=>{for(let h=0;h<3;h++)iel(cx+dx,cy+.05,z+.02+h*.03,.08,c)})}
+ else{iel(cx,cy,z,.62,null,'#f2c14e',Math.max(1.5,TW*.03));for(let k=0;k<4;k++){const ang=k*Math.PI/2+.4;box(cx+Math.cos(ang)*.42-.08,cy+Math.sin(ang)*.42-.1,.16,.2,z,.004,'#fff')}}break}
+case'whl':{box(x+.3,y+.3,.4,.4,0,.35,'#3a2010');const[sx,sy]=P(cx,cy,1.05),r=TW*.38,a0=t/900;for(let k=0;k<12;k++){CX.beginPath();CX.moveTo(sx,sy);CX.arc(sx,sy,r,a0+k*Math.PI/6,a0+(k+1)*Math.PI/6);CX.closePath();CX.fillStyle=['#3d8bff','#2bb673','#f2c14e','#a24bd6','#e63946','#3d8bff'][k%6];CX.fill()}CX.lineWidth=Math.max(1.5,TW*.04);CX.strokeStyle='#d9a520';CX.beginPath();CX.arc(sx,sy,r,0,7);CX.stroke();CX.fillStyle='#ffe39a';CX.beginPath();CX.arc(sx,sy,r*.2,0,7);CX.fill();CX.fillStyle='#fff';CX.beginPath();CX.moveTo(sx-TW*.05,sy-r-TW*.06);CX.lineTo(sx+TW*.05,sy-r-TW*.06);CX.lineTo(sx,sy-r+TW*.06);CX.fill();break}
 case'atm':box(x+.2,y+.2,.6,.6,0,.85,'#8d96a5');fq(x+.2,y+.2,.6,.6,0,.85,'L',.18,.82,.12,.4,'#2b7bff');fq(x+.2,y+.2,.6,.6,0,.85,'L',.3,.7,.5,.66,'#2b2f36');break;
+case'vend':box(x+.18,y+.18,.64,.64,0,.95,'#c8102e');fq(x+.18,y+.18,.64,.64,0,.95,'L',.1,.66,.1,.75,'#bfe6ff');for(let r=0;r<3;r++)for(let c=0;c<3;c++)fq(x+.18,y+.18,.64,.64,0,.95,'L',.14+c*.17,.26+c*.17,.16+r*.2,.26+r*.2,['#f2c14e','#2bb673','#ff8c1a'][(r+c)%3]);fq(x+.18,y+.18,.64,.64,0,.95,'L',.72,.9,.3,.5,'#222');break;
+case'toilet':{box(x+.05,y+.05,.9,.9,0,.02,'#cfd8dc');box(x+.05,y+.05,.06,.9,0,.8,'#9fb3bd');box(x+.05,y+.05,.9,.06,0,.8,'#b6c6ce');box(x+.3,y+.12,.4,.22,0,.42,'#f4f6f7');iel(x+.5,y+.55,.28,.22,'#fff','#c9d2d6',LW);iel(x+.5,y+.55,.29,.12,'#d6eaf2');box(x+.89,y+.05,.06,.9,0,.8,'#9fb3bd');break}
+case'sink':{box(x+.1,y+.1,.8,.5,0,.5,'#e9e3d6');iel(x+.5,y+.35,.5,.2,'#cfe3ea','#9fb3bd',LW);line(P(x+.5,y+.16,.5),P(x+.5,y+.16,.62),'#aaa',Math.max(1,TW*.03));box(x+.12,y+.06,.76,.04,.6,.5,'#bfe6ff','#9fc6df','#b5dcf2');break}
 case'cage':{box(x+.06,y+.06,w-.12,d-.12,0,.45,'#6b4423');box(x+.06,y+.06,w-.12,d-.12,.45,.03,'#c9a94e');const n=Math.round((w+d)*4);for(let k=0;k<=n;k++){const u=k/n;const ex=o.w>=o.d?[x+.06+(w-.12)*u,y+d-.06]:[x+w-.06,y+.06+(d-.12)*u];line(P(ex[0],ex[1],.48),P(ex[0],ex[1],.95),'#e0c060',Math.max(1,TW*.025))}const e0=o.w>=o.d?[[x+.06,y+d-.06],[x+w-.06,y+d-.06]]:[[x+w-.06,y+.06],[x+w-.06,y+d-.06]];line(P(...e0[0],.95),P(...e0[1],.95),'#e0c060',Math.max(1.5,TW*.04));break}
-case'bar':{const back=o.w>=o.d?[x+.05,y+.05,w-.1,d*.5]:[x+.05,y+.05,w*.5,d-.1];box(...back,0,.45,'#3a2010');box(...back,.45,.05,'#b07a43');const cols=['#2bb673','#ffd36b','#d7263d','#7fe7ff','#c88b5d'];const nB=5;for(let k=0;k<nB;k++){const u=(k+.5)/nB;const bx=o.w>=o.d?back[0]+back[2]*u:back[0]+back[2]*.3,by=o.w>=o.d?back[1]+back[3]*.3:back[1]+back[3]*u;box(bx-.04,by-.04,.08,.08,.5,.22,cols[k%5])}
+case'bar':{const back=o.w>=o.d?[x+.05,y+.05,w-.1,d*.5]:[x+.05,y+.05,w*.5,d-.1];box(...back,0,.45,'#3a2010');box(...back,.45,.05,'#b07a43');const cols=['#2bb673','#ffd36b','#d7263d','#7fe7ff','#c88b5d'];for(let k=0;k<5;k++){const u=(k+.5)/5;const bx=o.w>=o.d?back[0]+back[2]*u:back[0]+back[2]*.3,by=o.w>=o.d?back[1]+back[3]*.3:back[1]+back[3]*u;box(bx-.04,by-.04,.08,.08,.5,.22,cols[k%5])}
  for(let k=0;k<2;k++){const u=(k+.5)/2;const sx=o.w>=o.d?x+w*u:x+w*.78,sy=o.w>=o.d?y+d*.78:y+d*u;line(P(sx,sy,0),P(sx,sy,.3),'#555',Math.max(1,TW*.03));iel(sx,sy,.3,.13,'#d7263d')}break}
+case'sofa':case'psofa':case'bench':{const c=o.t==='sofa'?'#7a1d2b':o.t==='psofa'?'#3d5a80':'#8a5a33',hz=o.w>=o.d;if(o.t==='bench'){box(x+.1,y+.25,w-.2,d-.5,.25,.06,c);box(x+.15,y+.3,.1,d-.6,0,.25,'#333');box(x+w-.25,y+.3,.1,d-.6,0,.25,'#333');break}
+ box(x+.06,y+.08,w-.12,d-.16,0,.28,c);if(hz)box(x+.06,y+.08,w-.12,.22,.28,.3,sh(c,-.1));else box(x+.08,y+.06,.22,d-.12,.28,.3,sh(c,-.1));box(x+.06,y+.08,.16,d-.16,.28,.14,sh(c,.06));box(x+w-.22,y+.08,.16,d-.16,.28,.14,sh(c,.06));break}
+case'spk':box(x+.22,y+.22,.56,.56,0,.95,'#1b1b1f');[.3,.68].forEach((v,k)=>{const[sx,sy]=P(x+.5,y+.78,v);const pulse=1+.12*Math.max(0,Math.sin(t/120));CX.fillStyle='#444';CX.beginPath();CX.ellipse(sx,sy,TW*.12*(k?.8:1)*pulse,TW*.1*(k?.8:1)*pulse,0,0,7);CX.fill();CX.fillStyle='#777';CX.beginPath();CX.arc(sx,sy,TW*.035,0,7);CX.fill()});break;
+case'djb':{box(x+.06,y+.15,w-.12,d-.3,0,.5,'#22222a');fq(x+.06,y+.15,w-.12,d-.3,0,.5,'L',.05,.95,.15,.85,`hsl(${(t/8)%360} 90% 55%)`);box(x+.06,y+.15,w-.12,d-.3,.5,.04,'#3a3a46');iel(x+.55,cy,.56,.22,'#111','#555',LW);iel(x+w-.55,cy,.56,.22,'#111','#555',LW);const sp=t/200;[x+.55,x+w-.55].forEach(a=>{const[sx,sy]=P(a,cy,.57);line([sx,sy],[sx+Math.cos(sp)*TW*.12,sy+Math.sin(sp)*TW*.06],'#ddd',Math.max(1,TW*.02))});break}
+case'stage':{box(x+.04,y+.04,w-.08,d-.08,0,.3,'#3a2010');box(x+.1,y+.1,w-.2,d-.2,.3,0,'#7a1d2b');for(let k=0;k<3;k++){const a=x+.4+k*.6,b=y+.25;const[sx,sy]=P(a,b,.3);const g=CX.createRadialGradient(sx,sy,1,sx,sy,TW*.5);const c=['255,43,214','34,230,255','242,193,78'][k];g.addColorStop(0,`rgba(${c},.55)`);g.addColorStop(1,`rgba(${c},0)`);CX.fillStyle=g;CX.beginPath();CX.ellipse(sx,sy,TW*.5,TW*.25,0,0,7);CX.fill()}box(cx-.06,cy-.06,.12,.12,.3,.5,'#888');ball(cx,cy,.82,.06,'#222');break}
 case'buf':{box(x+.1,y+.1,w-.2,d-.2,0,.36,'#f2efe6','#d8d2c2','#e8e2d4');const cols=['#e85d3f','#f2c14e','#4caf50','#8d5524','#f7f7f7','#d7263d'];for(let k=0;k<6;k++){const a=x+.45+(k%3)*.55,b=y+.55+Math.floor(k/3)*.75;iel(a,b,.37,.17,'#fff');iel(a,b,.39,.12,cols[k])}break}
 case'plant':box(x+.33,y+.33,.34,.34,0,.24,'#b5562a');ball(cx+.05,cy-.08,.62,.2,'#2e8b3e');ball(cx-.12,cy+.05,.52,.17,'#23733a');ball(cx+.12,cy+.12,.5,.15,'#3aa04c');ball(cx,cy,.78,.14,'#46b35a');break;
+case'flow':box(x+.18,y+.18,.64,.64,0,.3,'#6b4423');['#e63946','#f2c14e','#ff8fb8','#ffffff','#a24bd6','#ff8c1a'].forEach((c,k)=>ball(x+.3+(k%3)*.2,y+.35+(k/3|0)*.3,.38+(k%2)*.04,.08,c));ball(cx,cy,.36,.2,'#2e8b3e');['#e63946','#f2c14e','#ff8fb8','#fff','#a24bd6'].forEach((c,k)=>ball(x+.28+k*.11,y+.3+(k%2)*.3,.45,.06,c));break;
 case'lamp':{iel(cx,cy,0,.16,'#222');line(P(cx,cy,0),P(cx,cy,1.05),'#333',Math.max(1.5,TW*.04));const[sx,sy]=P(cx,cy,1.1);const g=CX.createRadialGradient(sx,sy,1,sx,sy,TW*.55);g.addColorStop(0,'rgba(255,230,150,.55)');g.addColorStop(1,'rgba(255,230,150,0)');CX.fillStyle=g;CX.beginPath();CX.arc(sx,sy,TW*.55,0,7);CX.fill();ball(cx,cy,1.1,.13,'#ffe39a');break}
+case'rope':{[[x+.15,y+.5],[x+.85,y+.5]].forEach(([a,b])=>{iel(a,b,0,.08,'#b8902e');line(P(a,b,0),P(a,b,.45),'#d9a520',Math.max(1.5,TW*.05));ball(a,b,.47,.05,'#ffd36b')});const A=P(x+.15,y+.5,.42),B=P(x+.85,y+.5,.42);CX.strokeStyle='#a3101f';CX.lineWidth=Math.max(2,TW*.05);CX.beginPath();CX.moveTo(A[0],A[1]);CX.quadraticCurveTo((A[0]+B[0])/2,(A[1]+B[1])/2+TW*.12,B[0],B[1]);CX.stroke();break}
+case'pillar':box(x+.2,y+.2,.6,.6,0,.08,'#d9d3c7');box(x+.3,y+.3,.4,.4,.08,1.1,'#ece8e0','#cfc8b8','#ddd6c8');box(x+.2,y+.2,.6,.6,1.18,.08,'#d9d3c7');break;
 case'neon':{line(P(cx,cy,0),P(cx,cy,.75),'#333',Math.max(1.5,TW*.04));const[sx,sy]=P(cx,cy,1.05);const W=TW*.82,H=TW*.38;CX.fillStyle='#16052a';CX.fillRect(sx-W/2,sy-H/2,W,H);CX.save();const on=Math.sin(t/300)>-.6;CX.shadowBlur=on?TW*.25:0;CX.shadowColor='#ff2bd6';CX.strokeStyle='#ff2bd6';CX.lineWidth=Math.max(1.5,TW*.04);CX.strokeRect(sx-W/2,sy-H/2,W,H);CX.fillStyle=on?'#22e6ff':'#2a5560';CX.shadowColor='#22e6ff';CX.font=`900 ${Math.round(TW*.26)}px system-ui`;CX.textAlign='center';CX.textBaseline='middle';CX.fillText('777',sx,sy+1);CX.restore();break}
 case'statue':box(x+.2,y+.2,.6,.6,0,.3,'#e8e4da');{const[sx,sy]=P(cx,cy,.3);const g=CX.createLinearGradient(sx-TW*.15,0,sx+TW*.15,0);g.addColorStop(0,'#8a6410');g.addColorStop(.5,'#ffe39a');g.addColorStop(1,'#b8860b');CX.fillStyle=g;CX.beginPath();CX.ellipse(sx,sy-TW*.3,TW*.12,TW*.3,0,0,7);CX.fill();CX.beginPath();CX.arc(sx,sy-TW*.68,TW*.1,0,7);CX.fill();line([sx+TW*.08,sy-TW*.45],[sx+TW*.22,sy-TW*.7],'#d9a520',Math.max(1.5,TW*.05))}break;
-case'fount':{box(x+.06,y+.06,w-.12,d-.12,0,.2,'#b9b2a2');const sw=Math.sin(t/400)*.04;box(x+.16,y+.16,w-.32,d-.32,.2,0,'#3aa0d8');iel(cx,cy,.2,.5+sw,null,'rgba(255,255,255,.35)',Math.max(1,TW*.02));box(cx-.12,cy-.12,.24,.24,.2,.45,'#cfc8b8');iel(cx,cy,.65,.2,'#cfc8b8');CX.fillStyle='rgba(190,230,255,.85)';for(let k=0;k<10;k++){const ph=((t/900)+k/10)%1,ang=k*Math.PI*2/10,r=.1+ph*.5,z=.7+Math.sin(ph*Math.PI)*.45;const[sx,sy]=P(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r,z);CX.beginPath();CX.arc(sx,sy,Math.max(1,TW*.03),0,7);CX.fill()}break}}
- if(o.lvl>1){const top={slot:.95,vpk:.95,gslot:.95}[o.t]||.55;const[sx,sy]=P(cx,cy,top+.2);CX.font=`900 ${Math.round(TW*.22)}px system-ui`;CX.textAlign='center';CX.fillStyle='#ffd36b';CX.strokeStyle='#3a2a00';CX.lineWidth=2;const s='★'.repeat(o.lvl-1);CX.strokeText(s,sx,sy);CX.fillText(s,sx,sy)}}
+case'aqua':{box(x+.06,y+.2,w-.12,d-.4,0,.35,'#2b2b2b');CX.save();CX.globalAlpha*=.8;box(x+.08,y+.22,w-.16,d-.44,.35,.5,'#3aa0d8','#2a7fb0','#3291c6');CX.restore();box(x+.06,y+.2,w-.12,d-.4,.85,.05,'#2b2b2b');for(let k=0;k<4;k++){const ph=(t/1500+k*.27)%1,fx=x+.2+(w-.4)*(k%2?ph:1-ph),fy=y+.3+k*.1;const[sx,sy]=P(fx,fy,.5+(k%2)*.15);CX.fillStyle=['#ff8c1a','#f2c14e','#ff5fa2','#22e6ff'][k];CX.beginPath();CX.ellipse(sx,sy,TW*.05,TW*.03,0,0,7);CX.fill()}break}
+case'fount':{box(x+.06,y+.06,w-.12,d-.12,0,.2,'#b9b2a2');const sw=Math.sin(t/400)*.04;box(x+.16,y+.16,w-.32,d-.32,.2,0,'#3aa0d8');iel(cx,cy,.2,.5+sw,null,'rgba(255,255,255,.35)',LW);box(cx-.12,cy-.12,.24,.24,.2,.45,'#cfc8b8');iel(cx,cy,.65,.2,'#cfc8b8');CX.fillStyle='rgba(190,230,255,.85)';for(let k=0;k<10;k++){const ph=((t/900)+k/10)%1,ang=k*Math.PI*2/10,r=.1+ph*.5,z=.7+Math.sin(ph*Math.PI)*.45;const[sx,sy]=P(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r,z);CX.beginPath();CX.arc(sx,sy,Math.max(1,TW*.03),0,7);CX.fill()}break}
+case'ctab':box(x+.2,y+.25,.6,.5,0,.22,'#4a2e1a');box(x+.2,y+.25,.6,.5,.22,.04,'#6b4423');iel(cx,cy,.27,.08,'#f2efe6');break;
+case'rug':{const c=['#7a1d2b','#c9a94e'];poly([P(x+.1,y+.1,.01),P(x+w-.1,y+.1,.01),P(x+w-.1,y+d-.1,.01),P(x+.1,y+d-.1,.01)],c[0]);poly([P(x+.3,y+.3,.012),P(x+w-.3,y+.3,.012),P(x+w-.3,y+d-.3,.012),P(x+.3,y+d-.3,.012)],c[1]);poly([P(x+.45,y+.45,.014),P(x+w-.45,y+.45,.014),P(x+w-.45,y+d-.45,.014),P(x+.45,y+d-.45,.014)],c[0]);break}
+case'shelf':box(x+.15,y+.15,.7,.4,0,1.15,'#5a3a1e');for(let r=0;r<4;r++)for(let k=0;k<5;k++)fq(x+.15,y+.15,.7,.4,0,1.15,'L',.08+k*.17,.2+k*.17,.08+r*.23,.26+r*.23,['#d7263d','#1d6fe0','#2bb673','#f2c14e','#a24bd6'][(r+k)%5]);break;
+case'fridge':box(x+.15,y+.15,.7,.6,0,1.15,'#e9edf0','#c8d0d6','#d9e0e5');fq(x+.15,y+.15,.7,.6,0,1.15,'L',.8,.86,.1,.4,'#999');fq(x+.15,y+.15,.7,.6,0,1.15,'L',.8,.86,.5,.9,'#999');break;
+case'kit':{box(x+.04,y+.1,w-.08,d-.4,0,.5,'#f0ece4','#d6d0c4','#e4dfd5');box(x+.04,y+.1,w-.08,d-.4,.5,.05,'#3a3a3a');iel(x+.6,y+.4,.56,.12,'#888');box(x+w-.8,y+.2,.3,.25,.55,.06,'#555');break}
+case'dtab':{box(x+.3,y+.3,w-.6,d-.6,0,.4,'#4a2e1a');box(x+.2,y+.2,w-.4,d-.4,.4,.05,'#6b4423');[[x+.15,cy],[x+w-.15,cy],[cx,y+.15],[cx,y+d-.15]].forEach(([a,b])=>box(a-.12,b-.12,.24,.24,0,.3,'#7a1d2b'));iel(cx,cy,.47,.12,'#fff');break}
+case'tv':{box(x+.1,y+.25,w-.2,d-.5,0,.3,'#2b2b2b');box(x+.2,y+.35,w-.4,.06,.3,.6,'#111');const[a,b]=[P(x+.24,y+.41,.36),P(x+w-.24,y+.41,.84)];const g=CX.createLinearGradient(a[0],a[1],b[0],b[1]);g.addColorStop(0,`hsl(${(t/20)%360} 70% 45%)`);g.addColorStop(1,`hsl(${(t/20+90)%360} 70% 55%)`);fq(x+.2,y+.35,w-.4,.06,.3,.6,'L',.04,.96,.06,.94,g);break}
+case'bed':{box(x+.08,y+.05,w-.16,.25,0,.8,'#4a2e1a');box(x+.1,y+.1,w-.2,d-.2,0,.3,'#5a3a1e');box(x+.14,y+.14,w-.28,d-.28,.3,.12,'#f4f1ea');box(x+.14,y+.6,w-.28,d-.74,.42,.04,'#3d5a80');box(x+.25,y+.2,.55,.3,.42,.1,'#fff');box(x+w-.8,y+.2,.55,.3,.42,.1,'#fff');break}
+case'arcade':box(x+.2,y+.2,.6,.6,0,1.05,'#2a1a5e');fq(x+.2,y+.2,.6,.6,0,1.05,'L',.15,.85,.12,.42,`hsl(${(t/10)%360} 80% 55%)`);fq(x+.2,y+.2,.6,.6,0,1.05,'L',.1,.9,.55,.62,'#111');break;
+case'pool':{box(x+.2,y+.2,w-.4,d-.4,0,.32,'#4a2e1a');box(x+.06,y+.08,w-.12,d-.16,.32,.08,'#6b3f1f');box(x+.12,y+.14,w-.24,d-.28,.4,0,'#1b6e8a');['#fff','#f2c14e','#d7263d','#1d6fe0','#111'].forEach((c,k)=>ball(x+.5+k*.2,y+.35+(k%2)*.25,.43,.045,c));break}
+case'piano':{box(x+.15,y+.15,w-.3,d-.3,0,.12,'#111');CX.save();box(x+.1,y+.1,w-.2,d-.2,.12,.32,'#111','#000','#1a1a1a');CX.restore();box(x+.1,y+.1,w*.6,d-.2,.44,.03,'#1a1a1a');box(x+.12,y+d-.3,w-.24,.14,.38,.03,'#f4f4f4');break}
+case'tub':{box(x+.04,y+.04,w-.08,d-.08,0,.38,'#8a5a33');box(x+.14,y+.14,w-.28,d-.28,.38,0,'#3fd0e8');CX.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<8;k++){const ph=((t/700)+k/8)%1;const[sx,sy]=P(x+.4+(k%4)*.38,y+.4+(k/4|0)*.7,.38+ph*.2);CX.globalAlpha=1-ph;CX.beginPath();CX.arc(sx,sy,TW*.03,0,7);CX.fill()}CX.globalAlpha=1;break}
+case'parrot':{line(P(cx,cy,0),P(cx,cy,.7),'#333',Math.max(1.5,TW*.04));line(P(cx-.25,cy,.7),P(cx+.25,cy,.7),'#6b4423',Math.max(2,TW*.05));const bob=Math.sin(t/300)*.03;ball(cx,cy,.85+bob,.1,'#2bb673');ball(cx,cy,1+bob,.07,'#e63946');const[sx,sy]=P(cx,cy,1+bob);CX.fillStyle='#f2c14e';CX.beginPath();CX.moveTo(sx+TW*.05,sy);CX.lineTo(sx+TW*.11,sy+TW*.02);CX.lineTo(sx+TW*.05,sy+TW*.04);CX.fill();break}}
+ if(o.lvl>1){const top={slot:.95,vpk:.95,gslot:.95,whl:1.5}[o.t]||.55;const[sx,sy]=P(cx,cy,top+.2);CX.font=`900 ${Math.round(TW*.22)}px system-ui`;CX.textAlign='center';CX.fillStyle='#ffd36b';CX.strokeStyle='#3a2a00';CX.lineWidth=2;const s='★'.repeat(o.lvl-1);CX.strokeText(s,sx,sy);CX.fillText(s,sx,sy)}}
 function footprint(x,y,w,d,col){poly([P(x,y),P(x+w,y),P(x+w,y+d),P(x,y+d)],col)}
-function dRoom(t){const N=CV.size,cp=CARPETS[CV.carpet]||CARPETS[0],WH=1.05;
- box(0,0,N,N,-.22,.22,'#2a1d12','#21160d','#2f2114');
- poly([P(0,0,0),P(0,N,0),P(0,N,WH),P(0,0,WH)],'#cdb894');poly([P(0,0,0),P(N,0,0),P(N,0,WH),P(0,0,WH)],'#e2d3b2');
- const band=(z0,z1,c)=>{poly([P(0,0,z0),P(0,N,z0),P(0,N,z1),P(0,0,z1)],sh(c,-.12));poly([P(0,0,z0),P(N,0,z0),P(N,0,z1),P(0,0,z1)],c)};band(0,.09,'#5a3a1c');band(WH-.16,WH-.09,'#b8902e');
- line(P(0,N,WH),P(0,0,WH),'#f4ead2',2);line(P(0,0,WH),P(N,0,WH),'#f4ead2',2);
- for(let b=1;b<N;b+=2){poly([P(0,b+.2,.3),P(0,b+.8,.3),P(0,b+.8,.75),P(0,b+.2,.75)],'#6b4423');poly([P(0,b+.26,.35),P(0,b+.74,.35),P(0,b+.74,.7),P(0,b+.26,.7)],(b/2|0)%2?'#7a1d2b':'#1d3b6e')}
- CX.save();const[sx,sy]=P(N/2,0,.62);CX.translate(sx,sy);CX.transform(1,.5,0,1,0,0);const nm=(CV.name||'Your Casino').toUpperCase(),maxw=N*TW/2*.78;let fs=Math.min(TW*.3,N*TW*.85/Math.max(6,nm.length));CX.font=`900 ${fs}px system-ui`;let tw=CX.measureText(nm).width;if(tw+16>maxw){fs*=Math.max(.2,(maxw-16)/tw);CX.font=`900 ${fs}px system-ui`;tw=CX.measureText(nm).width}CX.fillStyle='#16052a';CX.fillRect(-tw/2-8,-fs*.8,tw+16,fs*1.5);CX.shadowBlur=TW*.2;CX.shadowColor='#ffcf4a';CX.fillStyle='#ffd36b';CX.textAlign='center';CX.textBaseline='middle';CX.fillText(nm,0,0);CX.restore();
- for(let x=0;x<N;x++)for(let y=0;y<N;y++){poly([P(x,y),P(x+1,y),P(x+1,y+1),P(x,y+1)],(x+y)%2?cp[1]:cp[2]);poly([P(x+.5,y+.32),P(x+.68,y+.5),P(x+.5,y+.68),P(x+.32,y+.5)],sh(cp[2],.14))}
- const[dx,dy]=czDoor();footprint(dx+.1,dy,.8,1.25,'#a3101f');[[dx+.05,dy+1.15],[dx+.95,dy+1.15]].forEach(([a,b])=>{line(P(a,b,0),P(a,b,.4),'#d9a520',Math.max(1.5,TW*.05));ball(a,b,.42,.05,'#ffd36b')});
- if(SEL&&CV===S.cz){const g=.35+.25*Math.sin(t/200);CX.save();CX.globalAlpha=g;footprint(SEL.x,SEL.y,SEL.w,SEL.d,getComputedStyle(document.body).getPropertyValue('--acc').trim()||'#f2c14e');CX.restore()}}
-
-/* --- guests --- */
+/* floors */
+function dFloor(x,y,id,t){const f=FLM[id]||FLM.c0,c=f.c;const q=[P(x,y),P(x+1,y),P(x+1,y+1),P(x,y+1)];
+ if(f.s==='club'){const h=((t/12)+(x*47+y*83))%360;poly(q,`hsl(${h} 85% ${38+12*Math.sin(t/300+x+y)}%)`);poly([P(x+.12,y+.12),P(x+.88,y+.12),P(x+.88,y+.88),P(x+.12,y+.88)],`hsl(${(h+40)%360} 90% 58%)`);return}
+ if(f.s==='marble'){poly(q,(x+y)%2?c[0]:c[1]);line(P(x+.1,y+.3),P(x+.7,y+.9),'rgba(150,140,120,.35)',1);return}
+ if(f.s==='wood'){poly(q,c[(x+y)%2]);for(let k=1;k<4;k++)line(P(x+k/4,y),P(x+k/4,y+1),'rgba(0,0,0,.18)',1);return}
+ if(f.s==='tile'){poly(q,c[0]);line(P(x+.5,y),P(x+.5,y+1),c[1],1);line(P(x,y+.5),P(x+1,y+.5),c[1],1);return}
+ poly(q,(x+y)%2?c[0]:c[1]);poly([P(x+.5,y+.32),P(x+.68,y+.5),P(x+.5,y+.68),P(x+.32,y+.5)],f.gold?'#c9a94e':sh(c[1],.14))}
+/* walls: outer back walls + interior low walls / door frames */
+function wallSeg(k,V,t,isOuter){const[ty,a,b]=k.split(',');const x=+a,y=+b,ph=V.kind==='ph';
+ if(isOuter===2){const c1=ph?'#ddd6ca':'#d9cbb0';if(ty==='h')box(x,y-.05,1,.1,0,WALLH,c1);else box(x-.05,y,.1,1,0,WALLH,c1);return}
+ if(isOuter){const H=OWH,front=ph?'#e8e4dc':'#e2d3b2',side=ph?'#d4cfc4':'#cdb894';
+  if(ty==='h'){poly([P(x,y,0),P(x+1,y,0),P(x+1,y,H),P(x,y,H)],front);poly([P(x,y,0),P(x+1,y,0),P(x+1,y,.09),P(x,y,.09)],'#5a3a1c');poly([P(x,y,H-.16),P(x+1,y,H-.16),P(x+1,y,H-.09),P(x,y,H-.09)],ph?'#b8b0a0':'#b8902e');line(P(x,y,H),P(x+1,y,H),'#f4ead2',2)
+   if(ph){const sky=CX.createLinearGradient(...P(x,y,H-.2),...P(x,y,.25));sky.addColorStop(0,'#0b1a3a');sky.addColorStop(1,'#3a5a9a');poly([P(x+.1,y,.25),P(x+.9,y,.25),P(x+.9,y,H-.2),P(x+.1,y,H-.2)],sky);for(let k=0;k<3;k++){const bx=x+.15+k*.25,hh=.25+((x*7+k*13)%5)*.07;poly([P(bx,y,.25),P(bx+.18,y,.25),P(bx+.18,y,.25+hh),P(bx,y,.25+hh)],'#13203f');CX.fillStyle='rgba(255,220,120,.8)';const[sx,sy]=P(bx+.09,y,.3+hh*.5);CX.fillRect(sx,sy,1.5,1.5)}}}
+  else{poly([P(x,y,0),P(x,y+1,0),P(x,y+1,H),P(x,y,H)],side);poly([P(x,y,0),P(x,y+1,0),P(x,y+1,.09),P(x,y,.09)],'#4a2e16');poly([P(x,y,H-.16),P(x,y+1,H-.16),P(x,y+1,H-.09),P(x,y,H-.09)],ph?'#a69e8e':'#a07c26');line(P(x,y,H),P(x,y+1,H),'#f4ead2',2);
+   if(ph&&V._elev===k){poly([P(x,y+.2,0),P(x,y+.8,0),P(x,y+.8,.85),P(x,y+.2,.85)],'#9aa3ad');line(P(x,y+.5,0),P(x,y+.5,.85),'#6c757d',1.5);const[sx,sy]=P(x,y+.5,.93);CX.fillStyle='#f2c14e';CX.font=`900 ${Math.round(TW*.16)}px system-ui`;CX.textAlign='center';CX.fillText('PH',sx,sy)}}
+  return}
+ const v=V.wl[k],c1=ph?'#ddd6ca':'#d9cbb0',tr=ph?'#a69e8e':'#b8902e';
+ if(v===1){if(ty==='h')box(x,y-.05,1,.1,0,WALLH,c1,sh(c1,-.25),sh(c1,-.12));else box(x-.05,y,.1,1,0,WALLH,c1,sh(c1,-.25),sh(c1,-.12));
+  if(ty==='h')box(x,y-.06,1,.12,WALLH,.04,tr);else box(x-.06,y,.12,1,WALLH,.04,tr)}
+ else if(v===2){const pc='#6b4423';if(ty==='h'){box(x,y-.06,.14,.12,0,1.02,pc);box(x+.86,y-.06,.14,.12,0,1.02,pc);box(x,y-.07,1,.14,.95,.1,tr)}else{box(x-.06,y,.12,.14,0,1.02,pc);box(x-.06,y+.86,.12,.14,0,1.02,pc);box(x-.07,y,.14,1,.95,.1,tr)}}}
+function czSign(V){if(V.kind!=='cz')return null;let best=null;const rows={},cm={};for(const[x,y]of tilesOf(V))cm[x]=Math.min(cm[x]??1e9,y);for(const[x,y]of tilesOf(V))if(cm[x]===y)(rows[y]=rows[y]||[]).push(x);for(const y in rows){const xs=rows[y].sort((a,b)=>a-b);let s=xs[0],p=xs[0];for(let i=1;i<=xs.length;i++){if(i<xs.length&&xs[i]===p+1){p=xs[i];continue}if(!best||p-s+1>best.n)best={x:s,y:+y,n:p-s+1};if(i<xs.length){s=p=xs[i]}}}return best}
+function drawSign(V,sg){CX.save();const[sx,sy]=P(sg.x+sg.n/2,sg.y,.62);CX.translate(sx,sy);CX.transform(1,.5,0,1,0,0);const nm=(V.name||'Your Casino').toUpperCase(),maxw=sg.n*TW/2*.78;let fs=Math.min(TW*.3,sg.n*TW*.85/Math.max(6,nm.length));CX.font=`900 ${fs}px system-ui`;let tw=CX.measureText(nm).width;if(tw+16>maxw){fs*=Math.max(.2,(maxw-16)/tw);CX.font=`900 ${fs}px system-ui`;tw=CX.measureText(nm).width}CX.fillStyle='#16052a';CX.fillRect(-tw/2-8,-fs*.8,tw+16,fs*1.5);CX.shadowBlur=TW*.2;CX.shadowColor='#ffcf4a';CX.fillStyle='#ffd36b';CX.textAlign='center';CX.textBaseline='middle';CX.fillText(nm,0,0);CX.restore()}
+function forSale(){const out=[];if(CV!==S.cz)return out;for(const[x,y]of tilesOf(CV))for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+a,ny=y+b;if(nx<0||ny<0||nx>=GW||ny>=GW||own(CV,nx,ny))continue;if(!out.some(([p,q])=>p===nx&&q===ny))out.push([nx,ny])}return out}
+function dScene(t){const V=CV,ts=tilesOf(V).sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
+ for(const[x,y]of ts){const fr=!own(V,x,y+1),rt=!own(V,x+1,y);if(fr)poly([P(x,y+1,0),P(x+1,y+1,0),P(x+1,y+1,-.22),P(x,y+1,-.22)],V.kind==='ph'?'#3a3530':'#21160d');if(rt)poly([P(x+1,y,0),P(x+1,y+1,0),P(x+1,y+1,-.22),P(x+1,y,-.22)],V.kind==='ph'?'#4a443d':'#2f2114')}
+ for(const[x,y]of ts)dFloor(x,y,V.fl[K(x,y)],t);
+ if(V.kind==='cz'&&V.door){const[dx,dy]=V.door;footprint(dx+.1,dy,.8,own(V,dx,dy+1)?1:1.25,'#a3101f');if(!own(V,dx,dy+1))[[dx+.05,dy+1.15],[dx+.95,dy+1.15]].forEach(([a,b])=>{line(P(a,b,0),P(a,b,.4),'#d9a520',Math.max(1.5,TW*.05));ball(a,b,.42,.05,'#ffd36b')})}
+ if(TOOL&&TOOL.kind==='land'){const pr=landPrice();for(const[x,y]of forSale()){CX.save();CX.globalAlpha=.35+.15*Math.sin(t/300+x+y);footprint(x+.06,y+.06,.88,.88,'#2bb673');CX.restore();CX.save();CX.setLineDash([TW*.08,TW*.06]);CX.strokeStyle='rgba(180,255,200,.8)';CX.lineWidth=1;CX.beginPath();[P(x,y),P(x+1,y),P(x+1,y+1),P(x,y+1)].forEach(([a,b],i)=>i?CX.lineTo(a,b):CX.moveTo(a,b));CX.closePath();CX.stroke();CX.restore()}}
+ if(SEL&&SEL.x!==undefined){const g=.35+.25*Math.sin(t/200);CX.save();CX.globalAlpha=g;footprint(SEL.x,SEL.y,SEL.w,SEL.d,getComputedStyle(document.body).getPropertyValue('--acc').trim()||'#f2c14e');CX.restore()}
+ if(DRAG&&DRAG.active&&DRAG.tile){const[w,d]=DRAG.wd;footprint(DRAG.tile[0],DRAG.tile[1],w,d,DRAG.valid?'rgba(80,230,140,.45)':'rgba(255,80,90,.45)')}
+ if(HOV&&HOV.tile){footprint(HOV.tile[0],HOV.tile[1],HOV.w||1,HOV.d||1,HOV.ok?'rgba(80,230,140,.45)':'rgba(255,80,90,.4)')}
+ const ents=[],sg=czSign(V);
+ const cmin={},rmin={};for(const[x,y]of ts){cmin[x]=Math.min(cmin[x]??1e9,y);rmin[y]=Math.min(rmin[y]??1e9,x)}
+ for(const[x,y]of ts){if(!own(V,x,y-1))ents.push({k:x+y-.6,e:'h,'+x+','+y,o:cmin[x]===y?1:2});if(!own(V,x-1,y))ents.push({k:x+y-.6,e:'v,'+x+','+y,o:rmin[y]===x?1:2})}
+ for(const k in V.wl){const[ty,a,b]=k.split(',');ents.push({k:+a+(+b)-.05,e:k})}
+ const hide=DRAG&&DRAG.kind==='move'&&DRAG.active?DRAG.o:null;for(const o of V.items)if(o!==hide)ents.push({k:CZM[o.t]&&CZM[o.t].flat?o.x+o.y-.3:(o.x+o.w-1)+(o.y+o.d-1)+.5,o});for(const g of GUESTS)ents.push({k:g.x+g.y+1,g});
+ ents.sort((a,b)=>a.k-b.k);let signed=false;for(const e of ents){if(e.e){wallSeg(e.e,V,t,e.o);if(sg&&!signed&&e.o===1&&e.e==='h,'+(sg.x+sg.n-1)+','+sg.y){drawSign(V,sg);signed=true}}else if(e.o)dObj(e.o,t);else (e.g.pet?dPet:dGuest)(e.g,t)}
+ if(sg&&!signed)drawSign(V,sg);
+ if(HOV&&HOV.edge){const[ty,a,b]=HOV.edge.split(','),x=+a,y=+b,c=HOV.ok?'rgba(80,230,140,.9)':'rgba(255,80,90,.9)';const A=ty==='h'?[P(x,y,0),P(x+1,y,0),P(x+1,y,.6),P(x,y,.6)]:[P(x,y,0),P(x,y+1,0),P(x,y+1,.6),P(x,y,.6)];CX.save();CX.globalAlpha=.55;poly(A,c);CX.restore()}
+ if(DRAG&&DRAG.active&&DRAG.tile&&DRAG.kind!=='room'){CX.save();CX.globalAlpha=.75;dObj({t:DRAG.t,x:DRAG.tile[0],y:DRAG.tile[1],w:DRAG.wd[0],d:DRAG.wd[1],lvl:DRAG.o?DRAG.o.lvl:1},t);CX.restore()}
+ if(V.kind==='cz'&&TOOL&&['wall','floor','room'].includes(TOOL.kind)||V.kind==='cz'&&CZCAT==='Rooms'){for(const r of czRooms(V)){const[sx,sy]=P(r.cx,r.cy,.05);const lbl=r.type?ROOMT[r.type][0]:'Empty room',sub=!r.door?'Needs a door':r.type?`+${ROOMT[r.type][1]}%`:'Add items';CX.font=`800 ${Math.max(9,Math.round(TW*.24))}px system-ui`;CX.textAlign='center';CX.lineWidth=3;CX.strokeStyle='rgba(0,0,0,.65)';CX.strokeText(lbl,sx,sy);CX.fillStyle='#fff';CX.fillText(lbl,sx,sy);CX.font=`700 ${Math.max(8,Math.round(TW*.18))}px system-ui`;CX.strokeText(sub,sx,sy+TW*.24);CX.fillStyle=!r.door?'#ff8a8a':'#8ef59a';CX.fillText(sub,sx,sy+TW*.24)}}}
+/* ---------- guests and pets ---------- */
 const SHIRTS=['#e85d3f','#2b7bff','#2bb673','#f2c14e','#8e44ad','#ff7f2a','#ececec','#d7263d','#22e6ff'],GSK=['#f7d7b8','#e9b48a','#c88b5d','#8f5b3a','#5b3a25'],GHAIR=['#1c1c1c','#5a3a1e','#d9b45a','#a8451f','#a3a3a3'];
-function newGuest(){const[dx,dy]=czDoor();return{x:dx,y:dy,path:[],wait:Math.random()*3,shirt:pick(SHIRTS),skin:pick(GSK),hair:pick(GHAIR),ph:Math.random()*6}}
-function czBFS(s,goal){const N=CV.size,key=(x,y)=>x*N+y,prev=new Map([[key(...s),null]]),q=[s];while(q.length){const[cx,cy]=q.shift();if(cx===goal[0]&&cy===goal[1]){const path=[];let k=key(cx,cy);while(k!==key(...s)){path.unshift([Math.floor(k/N),k%N]);k=prev.get(k)}return path}for(const[ax,ay]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+ax,ny=cy+ay;if(nx<0||ny<0||nx>=N||ny>=N||OCC[nx][ny]||prev.has(key(nx,ny)))continue;prev.set(key(nx,ny),key(cx,cy));q.push([nx,ny])}}return null}
-function czTarget(){const N=CV.size,spots=[];const games=CV.items.filter(o=>CZM[o.t]&&(CZM[o.t].inc||Math.random()<.4));for(const o of games)for(let i=-1;i<=o.w;i++)for(let j=-1;j<=o.d;j++){const x=o.x+i,y=o.y+j;if((i===-1||i===o.w)&&(j===-1||j===o.d))continue;if(x>=0&&y>=0&&x<N&&y<N&&!OCC[x][y])spots.push({x,y,o})}if(spots.length&&Math.random()<.75)return pick(spots);for(let k=0;k<20;k++){const x=rand(0,N-1),y=rand(0,N-1);if(!OCC[x][y])return{x,y}}return null}
-function czSyncGuests(){OCC=czOcc();const st=czStats(CV),N=CV.size;let free=0;for(let x=0;x<N;x++)for(let y=0;y<N;y++)if(!OCC[x][y])free++;const want=Math.max(0,Math.min(30,Math.floor(2+st.games*1.6+st.amen*2+st.dec*.4),Math.floor(free/2)));while(GUESTS.length<want)GUESTS.push(newGuest());GUESTS.length=want;const[dx,dy]=czDoor();for(const g of GUESTS){const gx=Math.round(g.x),gy=Math.round(g.y);if(gx>=N||gy>=N||OCC[gx]?.[gy]){g.x=dx;g.y=dy}g.path=[]}}
-function czMoveGuests(dt,now){for(const g of GUESTS){if(g.wait>0){g.wait-=dt;continue}if(!g.path.length){const tg=czTarget();if(!tg){g.wait=1;continue}const p=czBFS([Math.round(g.x),Math.round(g.y)],[tg.x,tg.y]);if(!p||!p.length){g.wait=1+Math.random()*2;continue}g.path=p;g.goal=tg;continue}const[nx,ny]=g.path[0],vx=nx-g.x,vy=ny-g.y,dist=Math.hypot(vx,vy),sp=1.5*dt;if(dist<=sp){g.x=nx;g.y=ny;g.path.shift();if(!g.path.length){g.wait=1.5+Math.random()*3.5;const o=g.goal&&g.goal.o;if(o&&CZM[o.t].inc&&Math.random()<.7)POPS.push({o,t0:now})}}else{g.x+=vx/dist*sp;g.y+=vy/dist*sp}}
- if(!BUB||now-BUB.t0>1800){if(GUESTS.length&&Math.random()<.02)BUB={g:pick(GUESTS),t0:now,s:pick(['$','♥','!','★','$$'])};else if(BUB&&now-BUB.t0>1800)BUB=null}}
-function rr(x,y,w,h,r){CX.beginPath();if(CX.roundRect)CX.roundRect(x,y,w,h,r);else CX.rect(x,y,w,h);CX.fill()}
+function spawnAt(){if(CV.kind==='cz')return[...CV.door];const fr=tilesOf(CV).filter(([x,y])=>!OCC[x][y]);return fr.length?pick(fr):[0,0]}
+function newGuest(){const[dx,dy]=spawnAt();return{x:dx,y:dy,path:[],wait:Math.random()*3,shirt:pick(SHIRTS),skin:pick(GSK),hair:pick(GHAIR),ph:Math.random()*6}}
+function czBFS(s,goal){const V=CV,key=(x,y)=>x*GW+y,prev=new Map([[key(...s),null]]),q=[s];while(q.length){const[cx,cy]=q.shift();if(cx===goal[0]&&cy===goal[1]){const path=[];let k=key(cx,cy);while(k!==key(...s)){path.unshift([Math.floor(k/GW),k%GW]);k=prev.get(k)}return path}
+ for(const[ax,ay]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+ax,ny=cy+ay;if(!own(V,nx,ny)||OCC[nx][ny]||prev.has(key(nx,ny)))continue;if(V.wl[eKey(cx,cy,nx,ny)]===1)continue;prev.set(key(nx,ny),key(cx,cy));q.push([nx,ny])}}return null}
+function czTarget(){const spots=[];const ts=CV.items.filter(o=>CZM[o.t]&&(CZM[o.t].inc||Math.random()<.4));for(const o of ts)for(let i=-1;i<=o.w;i++)for(let j=-1;j<=o.d;j++){const x=o.x+i,y=o.y+j;if((i===-1||i===o.w)&&(j===-1||j===o.d))continue;if(own(CV,x,y)&&!OCC[x][y])spots.push({x,y,o})}if(spots.length&&Math.random()<.75)return pick(spots);const fr=tilesOf(CV).filter(([x,y])=>!OCC[x][y]);if(!fr.length)return null;const[x,y]=pick(fr);return{x,y}}
+function czSyncGuests(){OCC=czOcc();if(CV.kind==='ph'){GUESTS=(CV.pets||[]).map(p=>{const[x,y]=spawnAt();return{pet:p,x,y,path:[],wait:Math.random()*2,ph:Math.random()*6,dir:1}});return}
+ const st=czStats(CV);let free=tilesOf(CV).filter(([x,y])=>!OCC[x][y]).length;const want=Math.max(0,Math.min(40,Math.floor(2+st.games*1.6+st.amen*2+st.dec*.4),Math.floor(free/2)));while(GUESTS.length<want)GUESTS.push(newGuest());GUESTS.length=want;const dr=spawnAt();for(const g of GUESTS){const gx=Math.round(g.x),gy=Math.round(g.y);if(!own(CV,gx,gy)||OCC[gx][gy]){g.x=dr[0];g.y=dr[1]}g.path=[]}}
+function czMoveGuests(dt,now){for(const g of GUESTS){if(g.wait>0){g.wait-=dt;continue}if(!g.path.length){let tg;if(g.pet){const fr=[];const gx=Math.round(g.x),gy=Math.round(g.y);for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const x=gx+i,y=gy+j;if(own(CV,x,y)&&!OCC[x][y])fr.push({x,y})}tg=fr.length?pick(fr):null}else tg=czTarget();if(!tg){g.wait=1;continue}const p=czBFS([Math.round(g.x),Math.round(g.y)],[tg.x,tg.y]);if(!p||!p.length){g.wait=1+Math.random()*2;continue}g.path=p;g.goal=tg;continue}
+ const[nx,ny]=g.path[0],vx=nx-g.x,vy=ny-g.y,dist=Math.hypot(vx,vy),sp=(g.pet?2.2:1.5)*dt;if(Math.abs(vx-vy)>.01)g.dir=(vx-vy)>0?1:-1;if(dist<=sp){g.x=nx;g.y=ny;g.path.shift();if(!g.path.length){g.wait=g.pet?1+Math.random()*4:1.5+Math.random()*3.5;const o=g.goal&&g.goal.o;if(o&&CZM[o.t].inc&&Math.random()<.7)POPS.push({o,t0:now})}}else{g.x+=vx/dist*sp;g.y+=vy/dist*sp}}
+ if(CV.kind==='cz'&&(!BUB||now-BUB.t0>1800)){if(GUESTS.length&&Math.random()<.02)BUB={g:pick(GUESTS),t0:now,s:pick(['$','♥','!','★','$$'])};else if(BUB&&now-BUB.t0>1800)BUB=null}}
 function dGuest(g,t){const[sx,sy]=P(g.x+.5,g.y+.5,0),s=TW,mv=g.path.length&&!(g.wait>0),bob=mv?Math.abs(Math.sin(t/110+g.ph))*s*.035:0,leg=mv?Math.sin(t/110+g.ph)*s*.03:0;
  CX.fillStyle='rgba(0,0,0,.28)';CX.beginPath();CX.ellipse(sx,sy,s*.11,s*.05,0,0,7);CX.fill();CX.fillStyle='#2b2b3a';CX.fillRect(sx-s*.065,sy-s*.2+leg,s*.05,s*.2-leg);CX.fillRect(sx+.015*s,sy-s*.2-leg,s*.05,s*.2+leg);
  CX.fillStyle=g.shirt;rr(sx-s*.09,sy-s*.43-bob,s*.18,s*.25,s*.05);CX.fillStyle=g.skin;CX.beginPath();CX.arc(sx,sy-s*.51-bob,s*.075,0,7);CX.fill();CX.fillStyle=g.hair;CX.beginPath();CX.arc(sx,sy-s*.53-bob,s*.075,Math.PI,0);CX.fill()}
-
-/* --- main loop --- */
-function czFit(cv){const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return null;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}const N=CV.size,base=Math.min(W*.94/N,(H-16)/(N/2+1.5));TW=base*CZ.zoom;TH=TW/2;const mx=N*TW/2*(1-1/CZ.zoom)+24,my=N*TH/2*(1-1/CZ.zoom)+24;CZ.px=Math.max(-mx,Math.min(mx,CZ.px));CZ.py=Math.max(-my,Math.min(my,CZ.py));OX=W/2+CZ.px;OY=(H-(N*TH+1.3*TW))/2+1.08*TW+CZ.py;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);return x}
+function dPet(g,t){const[sx,sy]=P(g.x+.5,g.y+.5,0),s=TW,mv=g.path.length&&!(g.wait>0),hop=mv?Math.abs(Math.sin(t/(g.pet==='bunny'?90:120)+g.ph))*s*(g.pet==='bunny'?.08:.03):0,d=g.dir||1;
+ CX.fillStyle='rgba(0,0,0,.25)';CX.beginPath();CX.ellipse(sx,sy,s*.14,s*.05,0,0,7);CX.fill();CX.save();CX.translate(sx,sy-hop);CX.scale(d,1);
+ const col=g.pet==='dog'?'#b5793f':g.pet==='cat'?'#5a5a66':'#f0ece4';CX.fillStyle=col;
+ if(g.pet==='bunny'){CX.beginPath();CX.ellipse(0,-s*.1,s*.11,s*.08,0,0,7);CX.fill();CX.beginPath();CX.arc(s*.09,-s*.17,s*.06,0,7);CX.fill();CX.fillRect(s*.06,-s*.32,s*.025,s*.13);CX.fillRect(s*.1,-s*.31,s*.025,s*.12);CX.fillStyle='#fff';CX.beginPath();CX.arc(-s*.1,-s*.12,s*.03,0,7);CX.fill()}
+ else{CX.beginPath();CX.ellipse(0,-s*.12,s*.14,s*.07,0,0,7);CX.fill();CX.fillRect(-s*.1,-s*.08,s*.03,s*.08);CX.fillRect(s*.07,-s*.08,s*.03,s*.08);CX.beginPath();CX.arc(s*.13,-s*.19,s*.065,0,7);CX.fill();
+  if(g.pet==='dog'){CX.fillStyle=sh(col,-.35);CX.beginPath();CX.ellipse(s*.1,-s*.18,s*.025,s*.05,.4,0,7);CX.fill();CX.strokeStyle=col;CX.lineWidth=Math.max(1.5,s*.03);CX.beginPath();CX.moveTo(-s*.13,-s*.14);CX.lineTo(-s*.2,-s*.22-Math.abs(Math.sin(t/90))*s*.04);CX.stroke()}
+  else{CX.beginPath();CX.moveTo(s*.09,-s*.23);CX.lineTo(s*.1,-s*.3);CX.lineTo(s*.14,-s*.24);CX.fill();CX.beginPath();CX.moveTo(s*.15,-s*.24);CX.lineTo(s*.19,-s*.3);CX.lineTo(s*.19,-s*.22);CX.fill();CX.strokeStyle=col;CX.lineWidth=Math.max(1.5,s*.025);CX.beginPath();CX.moveTo(-s*.13,-s*.13);CX.quadraticCurveTo(-s*.25,-s*.2,-s*.2,-s*.3);CX.stroke()}
+  CX.fillStyle='#111';CX.beginPath();CX.arc(s*.16,-s*.2,s*.012,0,7);CX.fill()}
+ CX.restore()}
+/* ---------- main loop ---------- */
+function czFit(cv){const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return null;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const[a,b,c,d]=czBounds(CV,TOOL&&TOOL.kind==='land'),sx=[a-d,c-b],sy=[a+b,c+d];/* screen extents in units of TW/2 and TH/2 */const spanX=(sx[1]-sx[0])/2,spanY=(sy[1]-sy[0])/4+OWH+.3;
+ const base=Math.min(W*.94/spanX,(H-12)/spanY);TW=base*CZ.zoom;TH=TW/2;const mx=spanX*TW/2*(1-1/CZ.zoom)+24,my=spanY*TW/2*(1-1/CZ.zoom)+24;CZ.px=Math.max(-mx,Math.min(mx,CZ.px));CZ.py=Math.max(-my,Math.min(my,CZ.py));
+ const cxw=(sx[0]+sx[1])/2,cyw=(sy[0]+sy[1])/2;OX=W/2-cxw*TW/2+CZ.px;OY=H/2-cyw*TH/2+(OWH*TW)/2+CZ.py;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);return x}
 function czLoop(now){CZ.raf=requestAnimationFrame(czLoop);const cv=$('#czc');if(!cv)return;const dt=Math.min(.05,(now-(CZ.lt||now))/1000);CZ.lt=now;CX=czFit(cv);if(!CX)return;
- dRoom(now);
- if(DRAG&&DRAG.active&&DRAG.tile){const[w,d]=DRAG.wd;footprint(DRAG.tile[0],DRAG.tile[1],w,d,DRAG.valid?'rgba(80,230,140,.45)':'rgba(255,80,90,.45)')}
- const hide=DRAG&&DRAG.kind==='move'&&DRAG.active?DRAG.o:null,ents=[];for(const o of CV.items)if(o!==hide)ents.push({k:(o.x+o.w-1)+(o.y+o.d-1)+.5,o});for(const g of GUESTS)ents.push({k:g.x+g.y+1,g});ents.sort((a,b)=>a.k-b.k);for(const e of ents)e.o?dObj(e.o,now):dGuest(e.g,now);
- if(DRAG&&DRAG.active&&DRAG.tile){CX.save();CX.globalAlpha=.75;dObj({t:DRAG.t,x:DRAG.tile[0],y:DRAG.tile[1],w:DRAG.wd[0],d:DRAG.wd[1],lvl:DRAG.o?DRAG.o.lvl:1},now);CX.restore()}
- const acc=getComputedStyle(document.body).getPropertyValue('--good').trim()||'#8ef59a';POPS=POPS.filter(p=>now-p.t0<1300);for(const p of POPS){const k=(now-p.t0)/1300,[sx,sy]=P(p.o.x+p.o.w/2,p.o.y+p.o.d/2,1+k*.8);CX.globalAlpha=1-k;CX.font=`900 ${Math.round(TW*.3)}px system-ui`;CX.textAlign='center';CX.lineWidth=3;CX.strokeStyle='rgba(0,0,0,.6)';CX.strokeText('+$',sx,sy);CX.fillStyle=acc;CX.fillText('+$',sx,sy);CX.globalAlpha=1}
+ dScene(now);
+ const acc=getComputedStyle(document.body).getPropertyValue('--good').trim()||'#8ef59a';POPS=POPS.filter(p=>now-p.t0<1300);for(const p of POPS){const k=(now-p.t0)/1300,[sx,sy]=P(p.o.x+p.o.w/2,p.o.y+p.o.d/2,1+k*.8);CX.globalAlpha=Math.max(0,1-k);CX.font=`900 ${Math.round(TW*.3)}px system-ui`;CX.textAlign='center';CX.lineWidth=3;CX.strokeStyle='rgba(0,0,0,.6)';CX.strokeText(p.txt||'+$',sx,sy);CX.fillStyle=acc;CX.fillText(p.txt||'+$',sx,sy);CX.globalAlpha=1}
  if(BUB&&GUESTS.includes(BUB.g)){const[sx,sy]=P(BUB.g.x+.5,BUB.g.y+.5,0),s=TW,bw=s*.42,bh=s*.3,by=sy-s*1.05;CX.fillStyle='#fff';rr(sx-bw/2,by-bh/2,bw,bh,bh/2);CX.beginPath();CX.moveTo(sx-s*.05,by+bh/2-1);CX.lineTo(sx,by+bh/2+s*.08);CX.lineTo(sx+s*.05,by+bh/2-1);CX.fill();CX.fillStyle=BUB.s==='♥'?'#d7263d':'#1a1a1a';CX.font=`900 ${Math.round(s*.2)}px system-ui`;CX.textAlign='center';CX.textBaseline='middle';CX.fillText(BUB.s,sx,by+1);CX.textBaseline='alphabetic'}
  czMoveGuests(dt,now)}
-
-/* --- item icons (drawn once, cached) --- */
+/* ---------- icons (drawn once, cached) ---------- */
 const CZICON={};
-function czIcon(id,w,d){const it=CZM[id];w=w||it.w;d=d||it.d;const key=id+w+d;if(CZICON[key])return CZICON[key];const c=document.createElement('canvas');c.width=144;c.height=120;const sv=[CX,OX,OY,TW,TH,CV];CX=c.getContext('2d');CV={size:99,items:[]};TW=Math.min(130/((w+d)/2),110/((w+d)/4+1.25));TH=TW/2;OX=72-(w-d)*TW/4;OY=(120-((w+d)*TH/2+1.15*TW))/2+1.12*TW;iel(w/2,d/2,0,(w+d)*.36,'rgba(0,0,0,.25)');dObj({t:id,x:0,y:0,w,d,lvl:1},0);CZICON[key]=c.toDataURL();[CX,OX,OY,TW,TH,CV]=sv;return CZICON[key]}
-
-/* --- pointer helpers --- */
+function withCanvas(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const sv=[CX,OX,OY,TW,TH,CV];CX=c.getContext('2d');try{fn()}finally{const url=c.toDataURL();[CX,OX,OY,TW,TH,CV]=sv;return url}}
+function czIcon(id,w,d){const it=CZM[id];w=w||it.w;d=d||it.d;const key=id+w+d;if(CZICON[key])return CZICON[key];return CZICON[key]=withCanvas(144,120,()=>{CV={kind:'icon',fl:{},wl:{},items:[]};TW=Math.min(130/((w+d)/2),110/((w+d)/4+1.25));TH=TW/2;OX=72-(w-d)*TW/4;OY=(120-((w+d)*TH/2+1.15*TW))/2+1.12*TW;iel(w/2,d/2,0,(w+d)*.36,'rgba(0,0,0,.25)');dObj({t:id,x:0,y:0,w,d,lvl:1},0)})}
+function flIcon(id){const key='fl_'+id;if(CZICON[key])return CZICON[key];return CZICON[key]=withCanvas(144,120,()=>{TW=60;TH=30;OX=72;OY=30;for(let x=0;x<2;x++)for(let y=0;y<2;y++)dFloor(x,y,id,1000)})}
+function roomIcon(r){const key='rm_'+r.id;if(CZICON[key])return CZICON[key];const V=roomScene(r);return CZICON[key]=withCanvas(144,120,()=>{CV=V;const s=r.w+r.d;TW=Math.min(240/s,150/(s/4+1.3));TH=TW/2;OX=72-(r.w-r.d)*TW/4;OY=(120-(s*TH/2+1.1*TW))/2+1.05*TW;
+ for(let x=0;x<r.w;x++)for(let y=0;y<r.d;y++)dFloor(x,y,r.fl,1000);const ents=[];for(const k in V.wl){const[ty,a,b]=k.split(',');ents.push({k:+a+(+b),e:k})}for(const o of V.items)ents.push({k:(o.x+o.w-1)+(o.y+o.d-1)+.5,o});ents.sort((a,b)=>a.k-b.k);for(const e of ents)e.e?wallSeg(e.e,V,0,false):dObj(e.o,0)})}
+function roomScene(r,ox=0,oy=0,V=null){const sc={kind:'cz',fl:{},wl:{},items:[]};for(let x=0;x<r.w;x++)for(let y=0;y<r.d;y++)sc.fl[K(ox+x,oy+y)]=r.fl;
+ const edges=[];for(let x=0;x<r.w;x++){edges.push(['h',ox+x,oy,x,'back']);edges.push(['h',ox+x,oy+r.d,x,'front'])}for(let y=0;y<r.d;y++){edges.push(['v',ox,oy+y,y,'left']);edges.push(['v',ox+r.w,oy+y,y,'right'])}
+ const outside=(ty,x,y,side)=>side==='back'?[x,y-1]:side==='front'?[x,y]:side==='left'?[x-1,y]:[x,y];
+ const ok=e=>{if(!V)return e[4]==='back'||e[4]==='left';const[a,b]=outside(e[1]===undefined?0:e[0],e[1],e[2],e[4]);return own(V,a,b)};
+ const real=edges.filter(ok);let door=null;for(const side of['front','left','right','back']){const c=real.filter(e=>e[4]===side);if(c.length){door=c[Math.floor(c.length/2)];if(side==='front'||side==='back')door=c.find(e=>e[3]===Math.floor(r.w/2))||door;else door=c.find(e=>e[3]===Math.floor(r.d/2))||door;break}}
+ for(const e of real)sc.wl[e[0]+','+e[1]+','+e[2]]=e===door?2:1;
+ for(const[t,ix,iy]of r.items){const it=CZM[t];sc.items.push({t,x:ox+ix,y:oy+iy,w:it.w,d:it.d,lvl:1})}return sc}
+/* ---------- pointer helpers ---------- */
 function czRel(e){const r=$('#czc').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r]}
-function czTileAt(px,py){const u=(px-OX)/(TW/2),v=(py-OY)/(TH/2);return[Math.floor((u+v)/2),Math.floor((v-u)/2)]}
-function czHit(px,py){const list=[...CV.items].sort((a,b)=>((b.x+b.w)+(b.y+b.d))-((a.x+a.w)+(a.y+a.d)));const tall={slot:1,vpk:1,gslot:1,atm:.9,lamp:1.2,neon:1.25,statue:1,plant:.9,cage:.95,fount:.9,bar:.8,buf:.45};for(const o of list){const c=[P(o.x,o.y),P(o.x+o.w,o.y),P(o.x+o.w,o.y+o.d),P(o.x,o.y+o.d)],minX=Math.min(...c.map(p=>p[0])),maxX=Math.max(...c.map(p=>p[0])),maxY=Math.max(...c.map(p=>p[1])),minY=Math.min(...c.map(p=>p[1]))-(tall[o.t]||.45)*TW;if(px>=minX&&px<=maxX&&py>=minY&&py<=maxY)return o}const[tx,ty]=czTileAt(px,py);return OCC&&OCC[tx]&&OCC[tx][ty]||null}
+function czTileF(px,py){const u=(px-OX)/(TW/2),v=(py-OY)/(TH/2);return[(u+v)/2,(v-u)/2]}
+function czTileAt(px,py){const[a,b]=czTileF(px,py);return[Math.floor(a),Math.floor(b)]}
+function czEdgeAt(px,py){const[a,b]=czTileF(px,py),x=Math.floor(a),y=Math.floor(b),fx=a-x,fy=b-y;const m=Math.min(fx,1-fx,fy,1-fy);if(m===fy)return['h,'+x+','+y,[x,y],[x,y-1]];if(m===1-fy)return['h,'+x+','+(y+1),[x,y],[x,y+1]];if(m===fx)return['v,'+x+','+y,[x,y],[x-1,y]];return['v,'+(x+1)+','+y,[x,y],[x+1,y]]}
+function czHit(px,py){const list=[...CV.items].sort((a,b)=>((b.x+b.w)+(b.y+b.d))-((a.x+a.w)+(a.y+a.d)));const tall={slot:1,vpk:1,gslot:1,hslot:1,mslot:1,atm:.9,vend:1,lamp:1.2,neon:1.25,statue:1,plant:.9,cage:.95,fount:.9,bar:.8,buf:.45,whl:1.5,spk:1,pillar:1.3,shelf:1.2,fridge:1.2,arcade:1.1,bed:.8,toilet:.85,sink:1.1,parrot:1.1};for(const o of list){const c=[P(o.x,o.y),P(o.x+o.w,o.y),P(o.x+o.w,o.y+o.d),P(o.x,o.y+o.d)],minX=Math.min(...c.map(p=>p[0])),maxX=Math.max(...c.map(p=>p[0])),maxY=Math.max(...c.map(p=>p[1])),minY=Math.min(...c.map(p=>p[1]))-(tall[o.t]||.45)*TW;if(px>=minX&&px<=maxX&&py>=minY&&py<=maxY)return o}const[tx,ty]=czTileAt(px,py);return OCC&&OCC[tx]&&OCC[tx][ty]||null}
 function czAnchor(px,py,w,d){const[tx,ty]=czTileAt(px,py-TW*.35);return[tx-Math.floor((w-1)/2),ty-Math.floor((d-1)/2)]}
 const LIFT=70;
-function czDragMove(e){if(!DRAG)return;const g=$('#czghost');if(DRAG.kind==='new'&&g){g.style.display='block';g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}const[px,py0,r]=czRel(e),py=py0-(e.pointerType==='mouse'?0:LIFT);if(px<0||py<0||px>r.width||py>r.height){DRAG.tile=null;return}const[w,d]=DRAG.wd,pt=DRAG.tile;DRAG.tile=czAnchor(px,py,w,d);if(!pt||pt[0]!==DRAG.tile[0]||pt[1]!==DRAG.tile[1])buzz(4);DRAG.valid=czFits(DRAG.tile[0],DRAG.tile[1],w,d,DRAG.o||null);if(g&&DRAG.kind==='new')g.style.opacity=.35}
-function czDrop(){const D=DRAG;DRAG=null;const g=$('#czghost');if(g){g.style.display='none';g.style.opacity=1}if(!D||!D.tile)return;if(!D.valid){toast('That spot is taken or outside the floor','bad');return}if(D.kind==='new')czBuy(D.t,D.tile[0],D.tile[1]);else{D.o.x=D.tile[0];D.o.y=D.tile[1];sfx.chip();czChanged()}}
-function czBuy(id,x,y){const it=CZM[id];if(S.cash<it.price)return toast(`You need ${money(it.price-S.cash)} more in your wallet`,'bad');if(!czFits(x,y,it.w,it.d))return toast('That spot is taken or outside the floor','bad');czTick();S.cash=r2(S.cash-it.price);const o={id:S.cz.nid++,t:id,x,y,w:it.w,d:it.d,lvl:1,spent:it.price};S.cz.items.push(o);logIt('Casino: '+it.name,-it.price);sfx.chip();POPS.push({o,t0:performance.now()});hud(true);czChanged()}
-function czChanged(){save();czSyncGuests();czHead();czBar()}
-
-/* --- view --- */
-function czHead(){const h=$('#czhead');if(!h)return;const st=czStats(),c=S.cz;$('#czn').textContent=c.name||'Your Casino';$('#czs').textContent=`${czStars(st.stars)} · ${GUESTS.length} guest${GUESTS.length===1?'':'s'}`;$('#czv').textContent=money2(fl2(c.bank));$('#czr').textContent=c.bank>=czCap()-.01&&st.rate>0?'Vault full':`${money2((st.rate)*60)}/hr`;$('#czcol').disabled=c.bank<.01}
-function czBar(){const b=$('#czbar');if(!b)return;
- if(SEL&&S.cz.items.includes(SEL)){const it=CZM[SEL.t],lvl=SEL.lvl||1,up=it.inc&&lvl<3?it.price*lvl:0,refund=fl2((SEL.spent||it.price)*.5);
-  b.innerHTML=`<div class="czsel"><div class="czsi"><img alt="" src="${czIcon(SEL.t,SEL.w,SEL.d)}"><div><b>${it.name}${it.inc?` · Level ${lvl}`:''}</b><span>${it.inc?`${money2((it.inc*LVM[lvl])*60)}/hr`:`+${it.app}% to all income`}</span><small>Drag it on the floor to move it.</small></div></div><div class="czbtns">${SEL.w!==SEL.d?'<button class="btn sm" id="czrot">Rotate</button>':''}${it.inc?`<button class="btn sm ${up&&S.cash>=up?'acc':''}" id="czup" ${up?'':'disabled'}>${up?'Upgrade '+money(up):'Max level'}</button>`:''}<button class="btn sm" id="czsell">Sell +${money(refund)}</button><button class="btn sm" id="czdone">Done</button></div></div>`;
-  const rot=$('#czrot');if(rot)rot.onclick=()=>{if(!czFits(SEL.x,SEL.y,SEL.d,SEL.w,SEL))return toast('No room to rotate here','bad');[SEL.w,SEL.d]=[SEL.d,SEL.w];sfx.tap();czChanged()};
+function roomFits(r,x,y){for(let i=0;i<r.w;i++)for(let j=0;j<r.d;j++){const a=x+i,b=y+j;if(!own(CV,a,b))return false;if(a===CV.door[0]&&b===CV.door[1])return false;if(OCC[a]&&OCC[a][b])return false}const sc=roomScene(r,x,y,CV);const any=Object.values(sc.wl).includes(2);return any}
+function czDragMove(e){if(!DRAG)return;const g=$('#czghost');if((DRAG.kind==='new'||DRAG.kind==='room')&&g){g.style.display='block';g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}const[px,py0,r]=czRel(e),py=py0-(e.pointerType==='mouse'?0:LIFT);if(px<0||py<0||px>r.width||py>r.height){DRAG.tile=null;return}const[w,d]=DRAG.wd,pt=DRAG.tile;DRAG.tile=czAnchor(px,py,w,d);if(!pt||pt[0]!==DRAG.tile[0]||pt[1]!==DRAG.tile[1])buzz(4);
+ OCC=czOcc(DRAG.o||null);DRAG.valid=DRAG.kind==='room'?roomFits(DRAG.room,...DRAG.tile):czFits(DRAG.tile[0],DRAG.tile[1],w,d,DRAG.o||null,CV,CZM[DRAG.t]&&CZM[DRAG.t].flat);OCC=czOcc();if(g&&(DRAG.kind==='new'||DRAG.kind==='room'))g.style.opacity=.35}
+function czDrop(){const D=DRAG;DRAG=null;const g=$('#czghost');if(g){g.style.display='none';g.style.opacity=1}if(!D||!D.tile)return;if(!D.valid){toast(D.kind==='room'?'A room needs empty floor you own, with space for a door':'That spot is taken or outside the floor','bad');return}if(D.kind==='new')czBuy(D.t,D.tile[0],D.tile[1]);else if(D.kind==='room')roomBuy(D.room,...D.tile);else{D.o.x=D.tile[0];D.o.y=D.tile[1];sfx.chip();czChanged()}}
+function czBuy(id,x,y){const it=CZM[id];if(S.cash<it.price)return toast(`You need ${money(it.price-S.cash)} more in your wallet`,'bad');if(!czFits(x,y,it.w,it.d,null,CV,it.flat))return toast('That spot is taken or outside the floor','bad');czTick();S.cash=r2(S.cash-it.price);const V=CV;const o={id:V.nid++,t:id,x,y,w:it.w,d:it.d,lvl:1,spent:it.price};V.items.push(o);logIt((V.kind==='ph'?'Penthouse: ':'Casino: ')+it.name,-it.price);sfx.chip();POPS.push({o,t0:performance.now(),txt:V.kind==='ph'?'♥':'+$'});hud(true);czChanged()}
+function roomCost(r){let c=r.items.reduce((a,[t])=>a+CZM[t].price,0)+r.w*r.d*FLM[r.fl].p;c+=(4*(r.w+r.d))/2*WALL_P+DOOR_P;return Math.round(c*.9)}
+function roomBuy(r,x,y){OCC=czOcc();if(!roomFits(r,x,y))return toast('A room needs empty floor you own, with space for a door','bad');const sc=roomScene(r,x,y,CV),cost=Math.round((r.items.reduce((a,[t])=>a+CZM[t].price,0)+r.w*r.d*FLM[r.fl].p+Object.values(sc.wl).reduce((a,v)=>a+(v===2?DOOR_P:WALL_P),0))*.9);
+ if(S.cash<cost)return toast(`You need ${money(cost-S.cash)} more in your wallet`,'bad');czTick();S.cash=r2(S.cash-cost);
+ for(const k in sc.fl)CV.fl[k]=sc.fl[k];for(const k in sc.wl)CV.wl[k]=sc.wl[k];
+ for(let i=0;i<r.w;i++)for(let j=0;j<r.d;j++){if(i<r.w-1)delete CV.wl[eKey(x+i,y+j,x+i+1,y+j)];if(j<r.d-1)delete CV.wl[eKey(x+i,y+j,x+i,y+j+1)]}
+ for(const o of sc.items){const it=CZM[o.t];CV.items.push({id:CV.nid++,t:o.t,x:o.x,y:o.y,w:it.w,d:it.d,lvl:1,spent:it.price})}
+ logIt('Casino: built a '+r.name.toLowerCase(),-cost);sfx.win();POPS.push({o:{x,y,w:r.w,d:r.d},t0:performance.now(),txt:r.name});hud(true);toast(`${r.name} built for ${money(cost)}`,'good');czChanged()}
+function czChanged(){CV._ver=(CV._ver||0)+1;save();czSyncGuests();czHead();czBar()}
+/* tools: floor paint, walls, land */
+function toolAt(px,py,commit){const V=CV;if(!TOOL)return;
+ if(TOOL.kind==='floor'){const[x,y]=czTileAt(px,py),ok=own(V,x,y)&&V.fl[K(x,y)]!==TOOL.id;HOV={tile:[x,y],ok};if(commit&&ok){const f=FLM[TOOL.id];if(S.cash<f.p)return toast('Not enough cash','bad');S.cash=r2(S.cash-f.p);V.fl[K(x,y)]=TOOL.id;TOOL.spent=(TOOL.spent||0)+f.p;V._ver=(V._ver||0)+1;buzz(4);beep(1200,.02,'square',.015);hud()}return}
+ if(TOOL.kind==='land'){const[x,y]=czTileAt(px,py),ok=x>=0&&y>=0&&x<GW&&y<GW&&!own(V,x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>own(V,x+a,y+b));HOV={tile:[x,y],ok};if(commit&&ok){const pr=landPrice();if(S.cash<pr)return toast(`Land costs ${money(pr)} a tile`,'bad');czTick();S.cash=r2(S.cash-pr);V.fl[K(x,y)]=V.fl[K(V.door[0],V.door[1])]||'c0';TOOL.spent=(TOOL.spent||0)+pr;V._ver=(V._ver||0)+1;buzz(8);beep(900,.04,'triangle',.03);hud()}return}
+ if(TOOL.kind==='wall'){const[k,a,b]=czEdgeAt(px,py),inside=own(V,...a)&&own(V,...b);const cur=V.wl[k]||0;let ok=inside;if(TOOL.id==='wall'&&cur===1)ok=false;if(TOOL.id==='door'&&cur===2)ok=false;if(TOOL.id==='del'&&!cur)ok=false;
+  if(ok&&TOOL.id!=='del'){OCC=czOcc();const[ty,ex,ey]=k.split(',').map((v,i)=>i?+v:v);for(const o of V.items){if(CZM[o.t].flat)continue;if(ty==='h'&&+ey>o.y&&+ey<o.y+o.d&&+ex>=o.x&&+ex<o.x+o.w)ok=false;if(ty==='v'&&+ex>o.x&&+ex<o.x+o.w&&+ey>=o.y&&+ey<o.y+o.d)ok=false}}
+  HOV={edge:k,ok};if(commit&&ok){if(TOOL.id==='del'){const back=cur===2?DOOR_P/2:WALL_P/2;delete V.wl[k];S.cash=r2(S.cash+back);beep(500,.04)}else{const pr=TOOL.id==='door'?DOOR_P:WALL_P;if(S.cash<pr)return toast('Not enough cash','bad');S.cash=r2(S.cash-pr);V.wl[k]=TOOL.id==='door'?2:1;TOOL.spent=(TOOL.spent||0)+pr;beep(700,.03,'square',.02)}V._ver=(V._ver||0)+1;buzz(6);hud()}}}
+function toolEnd(){if(!TOOL)return;HOV=null;if(TOOL.spent){logIt((CV.kind==='ph'?'Penthouse: ':'Casino: ')+({floor:'new floors',land:'bought land',wall:'walls and doors'})[TOOL.kind],-TOOL.spent);toast(`Spent ${money(TOOL.spent)}`);TOOL.spent=0}czChanged()}
+/* ---------- view ---------- */
+function czHead(){const h=$('#czhead');if(!h)return;if(CV.kind==='ph'){$('#czn').textContent='Penthouse';$('#czs').textContent=`${CV.items.length} item${CV.items.length===1?'':'s'} · ${CV.pets.length} pet${CV.pets.length===1?'':'s'}`;return}
+ const st=czStats(),c=S.cz;$('#czn').textContent=c.name||'Your Casino';$('#czs').textContent=`${czStars(st.stars)} · ${GUESTS.length} guest${GUESTS.length===1?'':'s'}${st.rooms?` · ${st.rooms} room${st.rooms===1?'':'s'}`:''}`;$('#czv').textContent=money2(fl2(c.bank));$('#czr').textContent=c.bank>=czCap()-.01&&st.rate>0?'Vault full':`${money2((st.rate)*60)}/hr`;$('#czcol').disabled=c.bank<.01}
+const CZTABS=['Games','Amenities','Decor','Rooms','Floors','Walls','Land'],PHTABS=['Furniture','Fun','Decor','Pets','Floors','Walls'];
+function czBar(){const b=$('#czbar');if(!b)return;const ph=CV.kind==='ph',tabs=ph?PHTABS:CZTABS;let cat=ph?PHCAT:CZCAT;if(!tabs.includes(cat))cat=tabs[0];
+ if(SEL&&CV.items.includes(SEL)){const it=CZM[SEL.t],lvl=SEL.lvl||1,up=it.inc&&lvl<3?it.price*lvl:0,refund=fl2((SEL.spent||it.price)*.5);
+  b.innerHTML=`<div class="czsel"><div class="czsi"><img alt="" src="${czIcon(SEL.t,SEL.w,SEL.d)}"><div><b>${it.name}${it.inc?` · Level ${lvl}`:''}</b><span>${it.inc?`${money2((it.inc*LVM[lvl])*60)}/hr`:it.app&&!ph?`+${it.app}% to all income`:'Looks great'}</span><small>Drag it on the floor to move it.</small></div></div><div class="czbtns">${SEL.w!==SEL.d?'<button class="btn sm" id="czrot">Rotate</button>':''}${it.inc?`<button class="btn sm ${up&&S.cash>=up?'acc':''}" id="czup" ${up?'':'disabled'}>${up?'Upgrade '+money(up):'Max level'}</button>`:''}<button class="btn sm" id="czsell">Sell +${money(refund)}</button><button class="btn sm" id="czdone">Done</button></div></div>`;
+  const rot=$('#czrot');if(rot)rot.onclick=()=>{OCC=czOcc();if(!czFits(SEL.x,SEL.y,SEL.d,SEL.w,SEL,CV,it.flat))return toast('No room to rotate here','bad');[SEL.w,SEL.d]=[SEL.d,SEL.w];sfx.tap();czChanged()};
   const upb=$('#czup');if(upb)upb.onclick=()=>{if(S.cash<up)return toast(`You need ${money(up-S.cash)} more`,'bad');czTick();S.cash=r2(S.cash-up);SEL.lvl=lvl+1;SEL.spent=(SEL.spent||it.price)+up;logIt('Casino: upgraded '+it.name,-up);sfx.win();POPS.push({o:SEL,t0:performance.now()});hud(true);czChanged()};
-  $('#czsell').onclick=()=>ask(`Sell ${it.name}?`,`You get ${money(refund)} back, half of what you put in.`,'Sell',()=>{czTick();S.cz.items=S.cz.items.filter(o=>o!==SEL);S.cash=r2(S.cash+refund);logIt('Casino: sold '+it.name,refund);SEL=null;hud(true);czChanged()},true);
+  $('#czsell').onclick=()=>ask(`Sell ${it.name}?`,`You get ${money(refund)} back, half of what you put in.`,'Sell',()=>{czTick();CV.items=CV.items.filter(o=>o!==SEL);S.cash=r2(S.cash+refund);logIt((ph?'Penthouse':'Casino')+': sold '+it.name,refund);SEL=null;hud(true);czChanged()},true);
   $('#czdone').onclick=()=>{SEL=null;sfx.tap();czBar()};return}
- SEL=null;b.innerHTML=`<div class="segc" id="czcat">${['Games','Amenities','Decor'].map(c=>`<button data-cc="${c}" class="${c===CZCAT?'on':''}">${c}</button>`).join('')}</div><div class="czpal">${CZI.filter(i=>i.cat===CZCAT).map(i=>`<button class="czit ${PLACE===i.id?'on':''} ${S.cash<i.price?'poor':''}" data-it="${i.id}"><img alt="" src="${czIcon(i.id)}"><b>${i.name}</b><span>${money(i.price)}</span><small>${i.inc?`+${money2((i.inc)*60)}/hr`:`+${i.app}% income`}</small></button>`).join('')}</div><p class="czhint">${PLACE?`Tap the floor to place a ${CZM[PLACE].name.toLowerCase()}. Tap it again to stop.`:'Drag an item onto your floor. It lands just above your finger so you can see the spot.'}</p>`;
- $$('[data-cc]',b).forEach(x=>x.onclick=()=>{CZCAT=x.dataset.cc;PLACE=null;sfx.tap();czBar()});
- $$('.czit',b).forEach(btn=>{const id=btn.dataset.it,it=CZM[id];
-  btn.addEventListener('pointerdown',e=>{DRAG={kind:'new',t:id,wd:[it.w,it.d],sx:e.clientX,sy:e.clientY,active:false};try{btn.setPointerCapture(e.pointerId)}catch(_){}$('#czghost').src=czIcon(id)});
-  btn.addEventListener('pointermove',e=>{if(!DRAG||DRAG.kind!=='new')return;const dx=e.clientX-DRAG.sx,dy=e.clientY-DRAG.sy;if(!DRAG.active){if(dy<-10&&Math.abs(dy)>Math.abs(dx)){DRAG.active=true;PLACE=null}else if(Math.abs(dx)>14){DRAG=null}return}e.preventDefault();czDragMove(e)});
-  btn.addEventListener('pointerup',()=>{if(!DRAG)return;if(DRAG.active)czDrop();else{DRAG=null;PLACE=PLACE===id?null:id;sfx.tap();czBar()}});
-  btn.addEventListener('pointercancel',()=>{if(DRAG&&DRAG.active)czDrop();else DRAG=null})})}
-function czMenu(){const nx=CZ_SIZES.find(([n])=>n>S.cz.size);openSheet('Casino options',[{v:'name',l:'Rename casino'},{v:'carpet',l:'Carpet: '+CARPETS[S.cz.carpet][0]},{v:'expand',l:nx?`Expand to ${nx[0]}×${nx[0]} · ${money(nx[1])}`:'Floor fully expanded'},{v:'help',l:'How it works'}],'',v=>{
+ SEL=null;let pal='',hint='';
+ if(cat==='Floors'){const list=FLS.filter(f=>f.sc==='both'||f.sc===(ph?'ph':'cz'));pal=list.map(f=>`<button class="czit ${TOOL&&TOOL.kind==='floor'&&TOOL.id===f.id?'on':''} ${S.cash<f.p?'poor':''}" data-fl="${f.id}"><img alt="" src="${flIcon(f.id)}"><b>${f.n}</b><span>${money(f.p)}/tile</span><small>${f.app&&!ph?`+${f.app}% each`:'&nbsp;'}</small></button>`).join('');hint=TOOL&&TOOL.kind==='floor'?`Tap or drag across tiles to paint ${FLM[TOOL.id].n.toLowerCase()}. Use two fingers to move the view.`:'Pick a floor, then tap or drag across your tiles to paint.'}
+ else if(cat==='Walls'){const W=[['wall','Wall',WALL_P,'Splits areas into rooms'],['door','Door frame',DOOR_P,'Lets guests through a wall'],['del','Remove',0,'Half back on walls']];pal=W.map(([id,n,p,s])=>`<button class="czit ${TOOL&&TOOL.kind==='wall'&&TOOL.id===id?'on':''}" data-wl="${id}"><span class="wico wi-${id}"></span><b>${n}</b><span>${p?money(p):'Free'}</span><small>${s}</small></button>`).join('');hint=TOOL&&TOOL.kind==='wall'?'Tap or drag along the lines between tiles. Two fingers move the view.':'Walls go between tiles inside your casino. Close an area off and add a door to make a room.'}
+ else if(cat==='Land'){const pr=landPrice();pal=`<button class="czit wide ${TOOL&&TOOL.kind==='land'?'on':''}" data-land="1"><span class="wico wi-land"></span><b>Buy land</b><span>${money(pr)}/tile</span><small>${Object.keys(CV.fl).length} tiles owned</small></button>`;hint=TOOL&&TOOL.kind==='land'?`Tap the green tiles to buy them for ${money(pr)} each. Price rises a little with every tile.`:'Grow your casino one tile at a time, in any direction.'}
+ else if(cat==='Rooms'){pal=ROOMS.map(r=>`<button class="czit ${PLACE===r.id?'on':''} ${S.cash<roomCost(r)?'poor':''}" data-rm="${r.id}"><img alt="" src="${roomIcon(r)}"><b>${r.name}</b><span>${money(roomCost(r))}</span><small>${r.w}×${r.d} · ${r.note}</small></button>`).join('');hint=PLACE&&PLACE.startsWith('r_')?'Tap empty floor to build the room. Its door faces into the rest of your casino.':'Drag a ready-made room onto empty floor. Or build your own with Walls, Floors and items.'}
+ else if(cat==='Pets'){pal=PETS.map(p=>{const n=CV.pets.filter(x=>x===p.id).length;return `<button class="czit" data-pet="${p.id}"><span class="wico wi-${p.id}"></span><b>${p.name}</b><span>${money(p.price)}</span><small>${n?`${n} at home · tap to adopt`:'Tap to adopt'}</small></button>`}).join('')+CZI.filter(i=>i.cat==='Pets').map(i=>`<button class="czit ${PLACE===i.id?'on':''} ${S.cash<i.price?'poor':''}" data-it="${i.id}"><img alt="" src="${czIcon(i.id)}"><b>${i.name}</b><span>${money(i.price)}</span><small>Drag to place</small></button>`).join('')+(CV.pets.length?`<button class="czit" data-pet="rehome"><span class="wico wi-del"></span><b>Rehome a pet</b><span>${CV.pets.length} pet${CV.pets.length===1?'':'s'}</span><small>Half back</small></button>`:'');hint='Pets wander around your penthouse. Up to 6.'}
+ else{pal=CZI.filter(i=>i.cat===cat&&inSc(i,ph?'ph':'cz')).map(i=>`<button class="czit ${PLACE===i.id?'on':''} ${S.cash<i.price?'poor':''}" data-it="${i.id}"><img alt="" src="${czIcon(i.id)}"><b>${i.name}</b><span>${money(i.price)}</span><small>${ph?'&nbsp;':i.inc?`+${money2((i.inc)*60)}/hr`:`+${i.app}% income`}</small></button>`).join('');hint=PLACE?`Tap the floor to place a ${CZM[PLACE].name.toLowerCase()}. Tap it again to stop.`:'Drag an item onto your floor. It lands just above your finger.'}
+ b.innerHTML=`<div class="cztabs">${tabs.map(c=>`<button data-cc="${c}" class="${c===cat?'on':''}">${c}</button>`).join('')}</div><div class="czpal">${pal}</div><p class="czhint">${hint}</p>`;
+ $$('[data-cc]',b).forEach(x=>x.onclick=()=>{if(ph)PHCAT=x.dataset.cc;else CZCAT=x.dataset.cc;PLACE=null;if(TOOL)toolEnd();TOOL=null;HOV=null;sfx.tap();czBar()});
+ const tg=(kind,id)=>{if(TOOL&&TOOL.kind===kind&&TOOL.id===id){toolEnd();TOOL=null}else{if(TOOL)toolEnd();TOOL={kind,id,spent:0};PLACE=null;SEL=null}sfx.tap();czBar()};
+ $$('[data-fl]',b).forEach(x=>x.onclick=()=>tg('floor',x.dataset.fl));$$('[data-wl]',b).forEach(x=>x.onclick=()=>tg('wall',x.dataset.wl));$$('[data-land]',b).forEach(x=>x.onclick=()=>tg('land','land'));
+ $$('[data-pet]',b).forEach(x=>x.onclick=()=>{const id=x.dataset.pet;if(id==='rehome'){const p=CV.pets[CV.pets.length-1],pp=PETS.find(q=>q.id===p);return ask(`Rehome your ${pp.name.toLowerCase()}?`,`They go to a loving home and you get ${money(pp.price/2)} back.`,'Rehome',()=>{CV.pets.pop();S.cash=r2(S.cash+pp.price/2);hud(true);czChanged()})}const p=PETS.find(q=>q.id===id);if(CV.pets.length>=6)return toast('Your penthouse has room for 6 pets','bad');if(S.cash<p.price)return toast(`You need ${money(p.price-S.cash)} more`,'bad');S.cash=r2(S.cash-p.price);CV.pets.push(id);logIt('Penthouse: adopted a '+p.name.toLowerCase(),-p.price);sfx.win();hud(true);toast(`Say hi to your new ${p.name.toLowerCase()}!`,'good');czChanged()});
+ const dragBtn=(btn,kind,id,wd,img)=>{btn.addEventListener('pointerdown',e=>{DRAG={kind,t:id,room:kind==='room'?ROOMS.find(r=>r.id===id):null,wd,sx:e.clientX,sy:e.clientY,active:false};try{btn.setPointerCapture(e.pointerId)}catch(_){}$('#czghost').src=img});
+  btn.addEventListener('pointermove',e=>{if(!DRAG||DRAG.kind!==kind)return;const dx=e.clientX-DRAG.sx,dy=e.clientY-DRAG.sy;if(!DRAG.active){if(dy<-10&&Math.abs(dy)>Math.abs(dx)){DRAG.active=true;PLACE=null}else if(Math.abs(dx)>14){DRAG=null}return}e.preventDefault();czDragMove(e)});
+  btn.addEventListener('pointerup',()=>{if(!DRAG)return;if(DRAG.active)czDrop();else{DRAG=null;PLACE=PLACE===id?null:id;if(TOOL){toolEnd();TOOL=null}sfx.tap();czBar()}});
+  btn.addEventListener('pointercancel',()=>{if(DRAG&&DRAG.active)czDrop();else DRAG=null})};
+ $$('[data-it]',b).forEach(btn=>{const id=btn.dataset.it,it=CZM[id];dragBtn(btn,'new',id,[it.w,it.d],czIcon(id))});
+ $$('[data-rm]',b).forEach(btn=>{const r=ROOMS.find(x=>x.id===btn.dataset.rm);dragBtn(btn,'room',r.id,[r.w,r.d],roomIcon(r))})}
+function czMenu(){const ph=CV.kind==='ph';const opts=ph?[{v:'help',l:'How the penthouse works'}]:[{v:'name',l:'Rename casino'},{v:'rooms',l:'Your rooms'},{v:'help',l:'How it works'}];openSheet(ph?'Penthouse':'Casino options',opts,'',v=>{
  if(v==='name'){modal(`<h3>Rename your casino</h3><input id="czni" class="inp padin" maxlength="22" readonly inputmode="none" data-kb data-label="Casino name" value="${esc(S.cz.name)}" style="margin:8px 0"><div class="row"><button class="btn" data-x>Cancel</button><button class="btn acc" id="czns">Save</button></div>`);$('#czns').onclick=()=>{S.cz.name=$('#czni').value.trim().slice(0,22)||S.cz.name;closeModal();czChanged()}}
- else if(v==='carpet')openSheet('Pick a carpet',CARPETS.map((c,i)=>({v:i,l:c[0]})),S.cz.carpet,i=>{S.cz.carpet=+i;save()},2);
- else if(v==='expand'&&nx)ask(`Expand to ${nx[0]}×${nx[0]}?`,`${money(nx[1])} comes out of your wallet. Everything you placed stays put.`,'Expand',()=>{if(S.cash<nx[1])return toast(`You need ${money(nx[1]-S.cash)} more`,'bad');S.cash=r2(S.cash-nx[1]);S.cz.size=nx[0];logIt('Casino: expanded floor',-nx[1]);sfx.win();hud(true);czChanged()});
- else if(v==='help')modal(`<h3>How your casino works</h3><p style="text-align:left">Games earn cash every minute. Amenities and decor raise all of that income by a percentage. Money piles up in your vault, even while the app is closed, and the vault holds up to ${CZ_HOURS} hours of income. Tap Collect to move it to your wallet.</p><p style="text-align:left">Tap anything you placed to rotate, upgrade or sell it, or drag it to move it.</p><div class="row"><button class="btn acc" data-x>Got it</button></div>`)},1)}
-R.tycoon=()=>{const v=$('#v-tycoon');czTick();SEL=null;PLACE=null;DRAG=null;POPS=[];BUB=null;GUESTS=[];
- if(!S.cz.owned){CV=DEMO;CZ.demo=true;const can=S.cash>=CZ_PRICE;
-  v.innerHTML=`<div class="czstage"><canvas id="czc"></canvas><div class="forsale">For sale</div></div><section class="panel czbuy"><h2>Own the floor</h2><p>Buy a small casino of your own. Drag in slot machines, tables and decor, and it earns cash every minute, even while the app is closed.</p><ul class="czlist"><li>Drag and drop games, amenities and decor</li><li>Your vault fills up for up to ${CZ_HOURS} hours while you're away</li><li>Upgrade machines and expand the floor as you grow</li></ul><button class="btn acc big" id="czbuyb" ${can?'':'disabled'}>${can?`Buy it for ${money(CZ_PRICE)}`:`Save up ${money(CZ_PRICE-S.cash)} more`}</button>${can?'':'<p class="muted" style="font-size:14px;margin:8px 0 0;text-align:center">Work shifts or cash out chips at the Cage to get there.</p>'}</section>`;
-  $('#czbuyb').onclick=()=>ask('Buy your own casino?',`${money(CZ_PRICE)} comes out of your wallet. A slot machine and a potted palm come free.`,'Buy it',()=>{if(S.cash<CZ_PRICE)return;S.cash=r2(S.cash-CZ_PRICE);Object.assign(S.cz,{owned:true,name:S.cz.name||`${(S.name||'Player').trim().split(/\s+/)[0]}'s Casino`,size:6,last:Date.now(),bank:0,items:[{id:S.cz.nid++,t:'slot',x:0,y:1,w:1,d:1,lvl:1,spent:250},{id:S.cz.nid++,t:'plant',x:0,y:0,w:1,d:1,lvl:1,spent:60}]});logIt('Bought a casino',-CZ_PRICE);sfx.win();hud(true);toast(`Welcome to ${S.cz.name}!`,'good');R.tycoon()});
- }else{CV=S.cz;CZ.demo=false;
-  v.innerHTML=`<div class="czhead" id="czhead"><div class="czname"><b id="czn"></b><span id="czs"></span></div><div class="czvault"><span>Vault</span><b id="czv"></b><small id="czr"></small></div><button class="btn acc sm" id="czcol">Collect</button><button class="mini" id="czmenu" aria-label="Casino options">&#8943;</button></div><div class="czstage"><canvas id="czc"></canvas><div class="czzoom"><button class="mini" id="czzi" aria-label="Zoom in">+</button><button class="mini" id="czzo" aria-label="Zoom out">&minus;</button></div></div><div id="czbar"></div>`;
-  const zm=f=>{CZ.zoom=Math.max(1,Math.min(2.6,CZ.zoom*f));if(CZ.zoom===1){CZ.px=0;CZ.py=0}sfx.tap()};$('#czzi').onclick=()=>zm(1.25);$('#czzo').onclick=()=>zm(.8);
-  $('#czcol').onclick=()=>{czTick();const a=fl2(S.cz.bank);if(a<.01)return;S.cz.bank=r2(S.cz.bank-a);S.cash=r2(S.cash+a);logIt('Casino vault',a);sfx.win();hud(true);toast(`Collected ${money(a)} from the vault`,'good');for(const o of S.cz.items)if(CZM[o.t].inc)POPS.push({o,t0:performance.now()+Math.random()*400});czHead();save()};
+ else if(v==='rooms'){const rs=czRooms(S.cz);modal(`<h3>Your rooms</h3>${rs.length?`<div class="rmlist">${rs.map(r=>`<div><b>${r.type?ROOMT[r.type][0]:'Empty room'}</b><span>${r.n} tiles</span><em class="${r.type&&r.door?'ok':'no'}">${!r.door?'Needs a door':r.type?`+${ROOMT[r.type][1]}%${r.type==='vip'?' · games +25%':''}`:'Add the right items'}</em></div>`).join('')}</div>`:'<p class="muted">No rooms yet. Close off an area with walls, add a door frame, and fill it.</p>'}<p class="muted" style="text-align:left;font-size:13px">Restroom: a restroom stall. Cashier room: a cashier cage. Bar lounge: a bar. Night club: a DJ booth and 4+ dance floor tiles. VIP lounge: mostly VIP gold carpet and a game.</p><div class="row"><button class="btn acc" data-x>Close</button></div>`)}
+ else if(v==='help')modal(ph?`<h3>Your penthouse</h3><p style="text-align:left">This floor is all yours. Buy furniture, fun stuff and pets, paint the floors and put up walls. It does not earn money, it's just for you.</p><div class="row"><button class="btn acc" data-x>Got it</button></div>`:`<h3>How your casino works</h3><p style="text-align:left">Games earn cash every hour. Amenities, decor, nice floors and finished rooms raise all income by a percentage. Money piles up in your vault, even while the app is closed, for up to ${CZ_HOURS} hours. Tap Collect to move it to your wallet.</p><p style="text-align:left"><b>Build like a tycoon:</b> buy land tile by tile, paint floors, put up walls and door frames, or drop in ready-made rooms. A walled-off area with a door and the right items becomes a room with its own bonus.</p><div class="row"><button class="btn acc" data-x>Got it</button></div>`)},1)}
+R.tycoon=()=>{czMig();const v=$('#v-tycoon');czTick();SEL=null;PLACE=null;DRAG=null;POPS=[];BUB=null;GUESTS=[];TOOL=null;HOV=null;const view=S.czView,c=S.cz;
+ const sw=`<div class="czsw segc"><button data-vw="cz" class="${view==='cz'?'on':''}">Casino floor</button><button data-vw="ph" class="${view==='ph'?'on':''}">Penthouse${S.ph.owned?'':' 🔒&#xFE0E;'}</button></div>`;
+ const bindSw=()=>$$('[data-vw]',v).forEach(b=>b.onclick=()=>{if(S.czView===b.dataset.vw)return;cleanup();S.czView=b.dataset.vw;sfx.tap();R.tycoon()});
+ if(view==='cz'&&!c.owned){CV=czDemo();CZ.demo=true;const can=S.cash>=CZ_PRICE;
+  v.innerHTML=`${sw}<div class="czstage"><canvas id="czc"></canvas><div class="forsale">For sale</div></div><section class="panel czbuy"><h2>Own the floor</h2><p>Buy a small casino of your own and build it up like a tycoon. It earns cash every hour, even while the app is closed.</p><ul class="czlist"><li>Games, amenities, decor and ready-made rooms</li><li>Buy land tile by tile, paint floors, build walls and doors</li><li>Your vault fills for up to ${CZ_HOURS} hours while you're away</li></ul><button class="btn acc big" id="czbuyb" ${can?'':'disabled'}>${can?`Buy it for ${money(CZ_PRICE)}`:`Save up ${money(CZ_PRICE-S.cash)} more`}</button></section>`;
+  $('#czbuyb').onclick=()=>ask('Buy your own casino?',`${money(CZ_PRICE)} comes out of your wallet. A slot machine and a potted palm come free.`,'Buy it',()=>{if(S.cash<CZ_PRICE)return;S.cash=r2(S.cash-CZ_PRICE);const fl={};for(let x=6;x<12;x++)for(let y=6;y<12;y++)fl[K(x,y)]='c0';Object.assign(S.cz,{owned:true,name:S.cz.name||`${(S.name||'Player').trim().split(/\s+/)[0]}'s Casino`,fl,wl:{},door:[9,11],last:Date.now(),bank:0,kind:'cz',items:[{id:S.cz.nid++,t:'slot',x:6,y:7,w:1,d:1,lvl:1,spent:250},{id:S.cz.nid++,t:'plant',x:6,y:6,w:1,d:1,lvl:1,spent:60}]});logIt('Bought a casino',-CZ_PRICE);sfx.win();hud(true);toast(`Welcome to ${S.cz.name}!`,'good');R.tycoon()})}
+ else if(view==='ph'&&!S.ph.owned){CV=phDemo();CZ.demo=true;const can=c.owned&&S.cash>=PH_PRICE;
+  v.innerHTML=`${sw}<div class="czstage"><canvas id="czc"></canvas><div class="forsale">${c.owned?'For sale':'Casino owners only'}</div></div><section class="panel czbuy"><h2>The penthouse</h2><p>The top floor of your casino, all yours. It starts empty. Fill it with furniture, a hot tub, a piano and pets that roam around.</p><button class="btn acc big" id="phbuy" ${can?'':'disabled'}>${!c.owned?'Buy your casino first':can?`Buy it for ${money(PH_PRICE)}`:`Save up ${money(PH_PRICE-S.cash)} more`}</button></section>`;
+  $('#phbuy').onclick=()=>ask('Buy the penthouse?',`${money(PH_PRICE)} comes out of your wallet. It's just for fun and doesn't earn money.`,'Buy it',()=>{if(S.cash<PH_PRICE)return;S.cash=r2(S.cash-PH_PRICE);Object.assign(S.ph,{owned:true,fl:phStart(),wl:{},items:[],pets:[],kind:'ph'});logIt('Bought the penthouse',-PH_PRICE);sfx.win();hud(true);toast('Welcome home!','good');R.tycoon()})}
+ else{CV=view==='ph'?S.ph:S.cz;CZ.demo=false;CV._elev='v,0,3';const ph=view==='ph';
+  v.innerHTML=`${sw}<div class="czhead" id="czhead"><div class="czname"><b id="czn"></b><span id="czs"></span></div>${ph?'':'<div class="czvault"><span>Vault</span><b id="czv"></b><small id="czr"></small></div><button class="btn acc sm" id="czcol">Collect</button>'}<button class="mini" id="czmenu" aria-label="Options">&#8943;</button></div><div class="czstage"><canvas id="czc"></canvas><div class="czzoom"><button class="mini" id="czzi" aria-label="Zoom in">+</button><button class="mini" id="czzo" aria-label="Zoom out">&minus;</button></div></div><div id="czbar"></div>`;
+  const zm=f=>{CZ.zoom=Math.max(1,Math.min(3,CZ.zoom*f));if(CZ.zoom===1){CZ.px=0;CZ.py=0}sfx.tap()};$('#czzi').onclick=()=>zm(1.25);$('#czzo').onclick=()=>zm(.8);
+  if(!ph)$('#czcol').onclick=()=>{czTick();const a=fl2(S.cz.bank);if(a<.01)return;S.cz.bank=r2(S.cz.bank-a);S.cash=r2(S.cash+a);logIt('Casino vault',a);sfx.win();hud(true);toast(`Collected ${money(a)} from the vault`,'good');for(const o of S.cz.items)if(CZM[o.t]&&CZM[o.t].inc)POPS.push({o,t0:performance.now()+Math.random()*400});czHead();save()};
   $('#czmenu').onclick=czMenu;
-  const cv=$('#czc');
-  const dist=()=>{const[p1,p2]=[...CZ.pts.values()];return Math.hypot(p1.x-p2.x,p1.y-p2.y)||1};
+  const cv=$('#czc');const mid=()=>{const[p1,p2]=[...CZ.pts.values()];return[(p1.x+p2.x)/2,(p1.y+p2.y)/2,Math.hypot(p1.x-p2.x,p1.y-p2.y)||1]};
   cv.addEventListener('pointerdown',e=>{CZ.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}
-   if(CZ.pts.size===2){DRAG={kind:'pinch',d0:dist(),z0:CZ.zoom};return}if(CZ.pts.size>2)return;
-   const[px,py]=czRel(e);if(PLACE){const it=CZM[PLACE],[ax,ay]=czAnchor(px,py+TW*.35,it.w,it.d);czBuy(PLACE,ax,ay);return}
+   if(CZ.pts.size===2){const[mx,my,d]=mid();if(DRAG&&DRAG.kind==='tool')HOV=null;DRAG={kind:'pinch',d0:d,z0:CZ.zoom,mx,my,px0:CZ.px,py0:CZ.py};return}if(CZ.pts.size>2)return;
+   const[px,py]=czRel(e);
+   if(TOOL){DRAG={kind:'tool',last:null};OCC=czOcc();toolAt(px,py-(e.pointerType==='mouse'?0:30),true);DRAG.last=HOV&&(HOV.edge||HOV.tile+'');return}
+   if(PLACE){if(PLACE.startsWith('r_')){const r=ROOMS.find(x=>x.id===PLACE),[ax,ay]=czAnchor(px,py+TW*.35,r.w,r.d);roomBuy(r,ax,ay)}else{const it=CZM[PLACE],[ax,ay]=czAnchor(px,py+TW*.35,it.w,it.d);czBuy(PLACE,ax,ay)}return}
    const o=czHit(px,py);if(!o){DRAG={kind:'pan',sx:e.clientX,sy:e.clientY,px0:CZ.px,py0:CZ.py,moved:false};return}
    DRAG={kind:'move',o,t:o.t,wd:[o.w,o.d],sx:e.clientX,sy:e.clientY,active:false}});
-  cv.addEventListener('pointermove',e=>{if(CZ.pts.has(e.pointerId))CZ.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!DRAG)return;
-   if(DRAG.kind==='pinch'){if(CZ.pts.size===2){CZ.zoom=Math.max(1,Math.min(2.6,DRAG.z0*dist()/DRAG.d0));if(CZ.zoom===1){CZ.px=0;CZ.py=0}}return}
+  cv.addEventListener('pointermove',e=>{if(CZ.pts.has(e.pointerId))CZ.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(!DRAG){if(TOOL&&e.pointerType==='mouse'){const[px,py]=czRel(e);toolAt(px,py,false)}return}
+   if(DRAG.kind==='pinch'){if(CZ.pts.size===2){const[mx,my,d]=mid();CZ.zoom=Math.max(1,Math.min(3,DRAG.z0*d/DRAG.d0));CZ.px=DRAG.px0+(mx-DRAG.mx);CZ.py=DRAG.py0+(my-DRAG.my);if(CZ.zoom===1&&!TOOL){CZ.px=0;CZ.py=0}}return}
+   if(DRAG.kind==='tool'){const[px,py]=czRel(e);toolAt(px,py-(e.pointerType==='mouse'?0:30),false);const k=HOV&&(HOV.edge||HOV.tile+'');if(k&&k!==DRAG.last){DRAG.last=k;toolAt(px,py-(e.pointerType==='mouse'?0:30),true)}return}
    if(DRAG.kind==='pan'){const dx=e.clientX-DRAG.sx,dy=e.clientY-DRAG.sy;if(Math.hypot(dx,dy)>6)DRAG.moved=true;CZ.px=DRAG.px0+dx;CZ.py=DRAG.py0+dy;return}
    if(DRAG.kind!=='move')return;if(!DRAG.active&&Math.hypot(e.clientX-DRAG.sx,e.clientY-DRAG.sy)>8){DRAG.active=true;SEL=DRAG.o;czBar()}if(DRAG.active)czDragMove(e)});
   const up=e=>{CZ.pts.delete(e.pointerId);if(!DRAG)return;
    if(DRAG.kind==='pinch'){if(!CZ.pts.size)DRAG=null;return}
+   if(DRAG.kind==='tool'){DRAG=null;if(e.pointerType!=='mouse')HOV=null;CV._ver=(CV._ver||0)+1;save();czSyncGuests();czHead();return}
    if(DRAG.kind==='pan'){const was=DRAG.moved;DRAG=null;if(!was&&SEL){SEL=null;czBar()}return}
    if(DRAG.kind!=='move')return;if(e.type==='pointercancel'){DRAG=null;return}if(DRAG.active)czDrop();else{SEL=DRAG.o;DRAG=null;sfx.tap();czBar()}};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',e=>{e.preventDefault();CZ.zoom=Math.max(1,Math.min(2.6,CZ.zoom*(e.deltaY<0?1.1:.9)));if(CZ.zoom===1){CZ.px=0;CZ.py=0}},{passive:false});
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{if(!DRAG&&TOOL)HOV=null});
+  cv.addEventListener('wheel',e=>{e.preventDefault();CZ.zoom=Math.max(1,Math.min(3,CZ.zoom*(e.deltaY<0?1.1:.9)));if(CZ.zoom===1){CZ.px=0;CZ.py=0}},{passive:false});
   czBar()}
- czSyncGuests();czHead();cancelAnimationFrame(CZ.raf);CZ.raf=requestAnimationFrame(czLoop);clearInterval(CZ.iv);let n=0;CZ.iv=setInterval(()=>{czTick();czHead();if(++n%20===0)save()},250);
- onClean(()=>{cancelAnimationFrame(CZ.raf);clearInterval(CZ.iv);DRAG=null;const g=$('#czghost');if(g)g.style.display='none';CV=S.cz;save()})};
+ bindSw();OCC=czOcc();czSyncGuests();czHead();cancelAnimationFrame(CZ.raf);CZ.raf=requestAnimationFrame(czLoop);clearInterval(CZ.iv);let n=0;CZ.iv=setInterval(()=>{czTick();czHead();if(++n%20===0)save()},250);
+ onClean(()=>{cancelAnimationFrame(CZ.raf);clearInterval(CZ.iv);if(TOOL&&TOOL.spent)toolEnd();TOOL=null;DRAG=null;const g=$('#czghost');if(g)g.style.display='none';CV=S.cz;save()})};
+function czDemo(){const fl={};for(let x=0;x<8;x++)for(let y=0;y<6;y++)fl[K(x,y)]='c0';for(let x=5;x<8;x++)for(let y=0;y<3;y++)fl[K(x,y)]='tile';const V={kind:'cz',name:'Your Casino',fl,wl:{},door:[3,5],items:[]};
+ ['v,5,0','v,5,2','h,5,3','h,6,3'].forEach(k=>V.wl[k]=1);V.wl['h,7,3']=2;V.wl['v,5,1']=1;
+ [['slot',0,1],['slot',0,2],['vpk',0,3],['bjt',2,0],['rlt',2,3],['plant',0,0],['toilet',5,0],['toilet',6,0],['sink',7,0],['neon',4,5],['statue',7,5]].forEach(([t,x,y])=>{const it=CZM[t];V.items.push({t,x,y,w:it.w,d:it.d,lvl:1})});return V}
+function phDemo(){const V={kind:'ph',fl:phStart(),wl:{},items:[],pets:['dog','cat'],_elev:'v,0,3'};[['psofa',2,4],['ctab',3,3],['tv',2,1],['rug',2,2],['bed',6,0],['plant',0,0],['piano',6,4],['tub',4,5]].forEach(([t,x,y])=>{const it=CZM[t];V.items.push({t,x,y,w:it.w,d:it.d,lvl:1})});V.items=V.items.filter(o=>o.x+o.w<=9&&o.y+o.d<=7);return V}
 function czDot(){const d=$('#czdot');if(d)d.style.display=S.cz.owned&&S.cz.bank>=1?'block':'none'}
 
 
@@ -2004,7 +2218,7 @@ function fxDraw(cv,dt,now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const LUX={sports_car:25000,penthouse:75000,yacht:250000,own_casino:1000000};let rf=0;S.owned=S.owned.filter(id=>{if(LUX[id]){rf+=LUX[id];return false}return true});if(rf){S.cash=r2(S.cash+rf);setTimeout(()=>toast(`Big goals are coming soon. ${money(rf)} refunded to your wallet`,'good'),700)}}
-if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
+if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin,czP:(a,b)=>{const r=document.querySelector('#czc').getBoundingClientRect(),q=P(a,b);return[r.left+q[0],r.top+q[1]]}};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
 }
 </script>
 </body>
