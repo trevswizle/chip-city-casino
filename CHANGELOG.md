@@ -2,6 +2,17 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.7.0
+- Music overhaul: chiptune voices replaced by modeled acoustic instruments with a reverb hall. Piano (additive strings with hammer), upright and electric bass, guitar, lute, harp, ukulele, harpsichord and pizzicato (plucked-string models), bowed strings, cello, horn, flute, clarinet, fiddle, pipe organ, muted trumpet, glockenspiel, celesta, vibraphone, steel pan, sleigh bells, and real-sounding drums (ride, brushes, hats, snare, clap, timpani, frame drum, congas, shaker, tambourine, woodblock).
+  - Classic: swing jazz trio (walking bass, ride and brushes, piano comping and solo).
+  - Classy: candlelit orchestra (strings, cello, harp, flute and horn, timpani).
+  - Modern: pop band (drums, bass, piano, muted guitar, catchy hook).
+  - Medieval: tavern band (lute, fiddle, recorder, frame drum, tambourine).
+  - Night club: house (piano stabs, four-on-the-floor), Cyberpunk: synthwave, Secret agent: spy jazz combo (surf guitar, upright bass, vibes, muted trumpet), Winter: carols on glockenspiel and celesta with sleigh bells, Spooky: pipe organ waltz with harpsichord, Spring: pizzicato strings with flute and harp, Summer: steel drums with ukulele and congas.
+  - Instrument sounds are built in the background so music starts smoothly.
+- 16 new pieces of job gear: a second upgrade for every day and after-hours job, plus Comfy work shoes, Getaway sneakers and a Gold wristwatch for all jobs.
+- Strike marks drawn as centered icons.
+
 ## 0.6.3
 - Land and Floors: brush size picker (1×1, 2×2, 3×3). Land shows the tile count and total price before you tap.
 - Walls, made for phones: new Draw a room tool. Drag from one corner tile to the other; walls go around the box and a door frame is added at the front if it has none. A live preview shows the size and cost. Door frame and Remove now snap to the closest wall around the tile you tap.
