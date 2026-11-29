@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.2
+- Keno: every hit pays something for any number of picks (small hits pay back part of the bet). Overall return stays about 94%.
+
 ## 1.1.1
 - Every game's bet box starts at 0.
 - Dragon tower: tiles fill the table width and are much bigger to tap, show before you start (they collapsed to nothing on iPhone), and stay clear of rounded table corners. Compacts on short screens.

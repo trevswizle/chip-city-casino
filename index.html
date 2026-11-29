@@ -910,7 +910,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='1.1.1',APP_NOTES=['Bet boxes start at 0','Dragon tower tiles are bigger and show before you start','HiLo and craps text no longer gets cut off by the table','Video poker is now just Poker'];
+const APP_VERSION='1.1.2',APP_NOTES=['Keno: every hit now pays something, no matter how many numbers you pick'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1538,12 +1538,12 @@ $('#bcg').onclick=()=>{const bet=getBet('bcb');if(!bet)return;BC.lastBet=bet;tak
 
 /* ===== KENO: pick up to 6 of 40, ten balls drawn ===== */
 const KN={pick:new Set(),drawn:[],lastBet:0,pend:null};
-const KDRAW=10,KPAY={1:[0,3.8],2:[0,1,9],3:[0,0,3.5,35],4:[0,0,2,9,75],5:[0,0,1,3.5,25,250],6:[0,0,.5,2.5,10,80,600],7:[0,0,0,2,6,30,200,1500],8:[0,0,0,1.2,4,16,80,600,4000],9:[0,0,0,1,3,8,40,200,1000,7500],10:[0,0,0,.8,2,6,20,100,500,2500,20000]};
+const KDRAW=10,KPAY={1:[0,3.8],2:[0,1,9.5],3:[0,.5,2.8,28],4:[0,.3,1.2,9.5,75],5:[0,.2,.8,4,24,250],6:[0,.2,.5,2.4,9.5,70,600],7:[0,.1,.5,1.6,5,25,200,1300],8:[0,.1,.4,1.2,3,12,75,500,3000],9:[0,.1,.3,1.1,2.2,6.5,32,160,1000,6500],10:[0,.1,.2,.9,1.7,4.3,16,85,430,2700,20000]};
 const kC=(n,r)=>{let v=1;for(let i=0;i<r;i++)v=v*(n-i)/(i+1);return v},kChance=(k,h)=>kC(KDRAW,h)*kC(40-KDRAW,k-h)/kC(40,k),kM=m=>m===0?'0×':m>=1000?m/1000+'K×':m>=100?m+'×':(m%1?m.toFixed(1):m)+'×';
 function knOpen(el){el.innerHTML=`<div class="felt kf grow"><div class="kgrid" id="kng">${Array.from({length:40},(_,i)=>`<button class="kn" data-k="${i+1}">${i+1}</button>`).join('')}</div></div>
 <div class="kpay2" id="knp"></div><div class="kinfo" id="kni"></div>
 <div class="row kbtns"><button class="btn sm" id="knq">Quick pick</button><button class="btn sm" id="knc">Clear</button></div>
-<div class="controls">${betBox('knb',KN.lastBet)}<button class="btn acc" id="kngo">Play</button></div><p class="note">Pick 1 to 10 numbers, then play. Ten of the 40 numbers are drawn every time. One pick pays 3.8× if it hits. Pick more for bigger top prizes: hit all 10 of 10 for 20,000×. The row under the board shows the multiplier for each number of hits; tap one to see its chance.</p>`;
+<div class="controls">${betBox('knb',KN.lastBet)}<button class="btn acc" id="kngo">Play</button></div><p class="note">Pick 1 to 10 numbers, then play. Ten of the 40 numbers are drawn every time. Every hit pays something. One pick pays 3.8× if it hits. Pick more for bigger top prizes: hit all 10 of 10 for 20,000×. The row under the board shows the multiplier for each number of hits; tap one to see its chance.</p>`;
 let sel=-1;
 const hitsNow=()=>KN.drawn.filter(n=>KN.pick.has(n)).length;
 const info=()=>{const k=KN.pick.size,i=$('#kni');if(!i)return;if(!k){i.innerHTML='Pick up to 10 numbers';return}const h=sel>=0?sel:null;
