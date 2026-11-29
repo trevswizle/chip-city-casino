@@ -2,6 +2,11 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.3.0
+- New games: Baccarat, Keno, Money wheel and Scratch cards.
+- Coming soon list: VIP high-limit room, bigger casino, credit line, after-hours jobs, jail, more tables.
+- Header drops cents on amounts of 1,000 or more so everything fits.
+
 ## 0.2.1
 - Header cash and chip counts fit and stay centered; big amounts drop the cents.
 - Style icons centered in the Shop.

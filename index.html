@@ -587,7 +587,33 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 /* dev tools */
 .devgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devgrid .btn{white-space:normal;font-size:14px;min-height:46px;padding:8px}
 /* brand: full name, wraps on narrow phones */
-.brand{min-width:0;flex:1 1 auto}.brand>span:first-child{white-space:nowrap;line-height:1.02;font-size:clamp(13px,4.1vw,20px);overflow:hidden;text-overflow:ellipsis}
+.brand{min-width:0;flex:1 1 auto}.brand>span:first-child{white-space:nowrap;line-height:1.02;font-size:clamp(12px,3.9vw,20px);overflow:hidden;text-overflow:ellipsis}
+/* baccarat */
+.bac{--chh:clamp(52px,calc((var(--vh) - 590px)/2),96px)}
+/* keno */
+.felt.kf{padding:10px;min-height:0;justify-content:center}
+.kgrid{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,minmax(30px,1fr));gap:5px;width:100%;flex:1 1 auto;max-height:340px}
+.kn{border:0;border-radius:9px;background:rgba(0,0,0,.28);color:var(--felt-ink,#fff);font:800 15px/1 var(--bf);cursor:pointer;box-shadow:inset 0 -2px 0 rgba(0,0,0,.3);min-height:30px;transition:transform .12s}
+.kn.pk{background:var(--acc);color:var(--acc-ink);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.kn.dr{background:#fff;color:#111;transform:scale(1.05)}
+.kn.hit{background:var(--good);color:#04230f;box-shadow:0 0 0 3px #fff,0 0 14px var(--good);transform:scale(1.1)}
+.kpay{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;margin:8px 0 0;font-size:13px;min-height:28px}
+.kpay span:not(.muted){background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-weight:800;font-variant-numeric:tabular-nums}.kpay b{color:var(--acc);margin-right:4px}
+.kbtns{gap:8px;margin-top:6px}.kbtns .btn{flex:1}
+/* wheel */
+.fig.whf{height:auto;min-height:140px}.fig.scf{height:auto;min-height:200px}.whf svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.whpick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.whpick button{border:2px solid transparent;border-radius:var(--r);background:var(--panel2);padding:6px 2px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;border-top:5px solid var(--wc)}
+.whpick b{font-size:16px}.whpick small{font-size:10px;color:var(--muted)}.whpick button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);background:var(--panel)}
+/* scratch */
+
+.ticket{position:absolute;inset:6px;max-width:440px;margin:0 auto;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,var(--acc),var(--acc2));box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.35)}
+.tkhead{text-align:center;font:var(--hw) 18px/1 var(--hf);color:var(--acc-ink);letter-spacing:.5px}
+.tkgrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0;background:#fffdf5;border-radius:12px}
+.tkc{display:grid;place-items:center;margin:4px;border-radius:10px;background:#f1f1ee;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.tkc b{font:900 clamp(18px,6vw,30px)/1 system-ui;color:var(--c)}
+.tkc.win{background:var(--c);animation:pup .9s}.tkc.win b{color:#fff}
+#scc{position:absolute;touch-action:none;cursor:crosshair}
 </style>
 </head>
 <body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
@@ -643,7 +669,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.2.1',APP_NOTES=['Cash and chip counts no longer get cut off at the top','Style icons centered in the Shop','My casino: no more screen twitch','My casino: items land just above your finger when dragging','Big goals moved to Coming soon (anything bought was refunded)'];
+const APP_VERSION='0.3.0',APP_NOTES=['4 new games: Baccarat, Keno, Money wheel and Scratch cards','Coming soon: VIP room, bigger casino, credit line, after-hours jobs and jail'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -751,7 +777,7 @@ const titleName=()=>{const t=SHOP.find(i=>i.id===S.eq.title);return t?t.name:'Ro
 const SHOWN={cash:null,chips:null},ANIMT={};
 function setNum(k,el,to,f,anim){const from=SHOWN[k];SHOWN[k]=to;const id=(ANIMT[k]||0)+1;ANIMT[k]=id;if(!anim||from===null||Math.abs(from-to)<.001){el.textContent=f(to);return}const p=el.closest('.pill');if(p){p.classList.remove('up','down');void p.offsetWidth;p.classList.add(to>from?'up':'down')}const t0=performance.now(),d=750;const st=now=>{if(ANIMT[k]!==id)return;const q=Math.min(1,(now-t0)/d),e=1-Math.pow(1-q,3);el.textContent=f(q<1?from+(to-from)*e:to);if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 let AVK='';
-const shortN=(v,f,p='')=>Math.abs(v)>=1e6?p+(v/1e6).toFixed(Math.abs(v)>=1e8?0:2)+'M':Math.abs(v)>=1e4?p+Math.floor(v).toLocaleString('en-US'):f(v);
+const shortN=(v,f,p='')=>Math.abs(v)>=1e6?p+(v/1e6).toFixed(Math.abs(v)>=1e8?0:2)+'M':Math.abs(v)>=1e3?p+Math.floor(v).toLocaleString('en-US'):f(v);
 function hud(anim){setNum('cash',$('#cash'),S.cash,v=>shortN(v,money,'$'),anim===true);setNum('chips',$('#chips'),S.chips,v=>shortN(v,fmt),anim===true);{const k=S.pic.length+'|'+S.pic.slice(-24)+'|'+S.eq.frame+'|'+S.name;if(k!==AVK){AVK=k;$('#hav').innerHTML=avHTML()}}czDot();$('#badge').innerHTML=(S.owned.includes('vip_card')?'<span class="vip">VIP</span>':'')+(S.owned.includes('lucky_coin')?'<span class="coin" title="Lucky coin"></span>':'');save()}
 let TT;function toast(m,k=''){const t=$('#toast');t.textContent=m;t.className='toast on '+k;clearTimeout(TT);TT=setTimeout(()=>t.className='toast',2300)}
 function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
@@ -820,14 +846,18 @@ function cleanup(){const c=CLEAN;CLEAN=[];c.forEach(f=>{try{f()}catch(e){}})}
 const navKey=v=>v==='game'?navKey(backTo):(v==='stats'||v==='activity')?'settings':v;
 let RET=null;
 function go(v){if(v==='cage'){if(CURG&&$('#v-game').classList.contains('on'))RET={gid:CURG,from:backTo}}else RET=null;cleanup();closePad();closeKb();closeSheet();CURG=null;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.body.classList.toggle('nofx',v==='tycoon');$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===navKey(v)));if(R[v])R[v]();window.scrollTo(0,0)}
-function openScreen(title,from,fn,gid){backTo=from;go('game');CURG=gid||null;if(gid)[BJ,VP,MN,CR,PL,HP,SL,DC,DB].forEach(o=>o.lastBet=0);$('#gtitle').textContent=title;$('#ginfo').style.display=gid?'':'none';const el=$('#gbody');el.innerHTML='';fn(el)}
+function openScreen(title,from,fn,gid){backTo=from;go('game');CURG=gid||null;if(gid)[BJ,VP,MN,CR,PL,HP,SL,DC,DB,BC,KN,WH,SC].forEach(o=>o.lastBet=0);$('#gtitle').textContent=title;$('#ginfo').style.display=gid?'':'none';const el=$('#gbody');el.innerHTML='';fn(el)}
 $('#ginfo').onclick=()=>{const n=$('#gbody .note');modal(`<h3>How to play</h3><p>${n?n.innerHTML:'Place a bet and play.'}</p><p class="muted">Minimum bet: ${gameMin()} chip${gameMin()===1?'':'s'}.</p><div class="row" style="margin-top:10px"><button class="btn acc" data-x>Got it</button></div>`)};
 $('#gback').onclick=()=>{sfx.tap();go(backTo)};
 $$('.nav button').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.go)});
 $('#hav').onclick=()=>{sfx.tap();go('settings')};
 
 /* ---------- art ---------- */
-const ART={derby:`<svg viewBox="0 0 64 64"><rect x="4" y="44" width="56" height="6" rx="2" fill="#a8743f"/><g fill="currentColor"><ellipse cx="30" cy="32" rx="13" ry="6"/><path d="M40 29 L49 18 L56 20 L56 24 L49 25 L45 34 Z"/><path d="M18 30 Q9 28 8 38 Q13 32 18 34Z"/></g><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M22 36 L18 45"/><path d="M26 36 L28 45"/><path d="M36 36 L33 45"/><path d="M39 35 L45 43"/></g><path d="M27 26 Q30 17 35 21 L35 28 Z" fill="#e63946"/><circle cx="34" cy="18" r="3.4" fill="#e63946"/><rect x="50" y="8" width="4" height="36" fill="#fff"/><rect x="50" y="8" width="4" height="4" fill="#111"/><rect x="50" y="16" width="4" height="4" fill="#111"/></svg>`,
+const ART={bac:`<svg viewBox="0 0 64 64"><rect x="8" y="14" width="26" height="36" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.5" transform="rotate(-10 21 32)"/><rect x="30" y="14" width="26" height="36" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.5" transform="rotate(10 43 32)"/><text x="19" y="38" font-size="16" font-weight="900" fill="#d7263d" text-anchor="middle" transform="rotate(-10 21 32)" font-family="system-ui">9</text><text x="44" y="38" font-size="16" font-weight="900" fill="#111" text-anchor="middle" transform="rotate(10 43 32)" font-family="system-ui">K</text></svg>`,
+keno:`<svg viewBox="0 0 64 64">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<circle cx="${14+c*12}" cy="${14+r*12}" r="5" fill="${[5,6,9,14].includes(r*4+c)?'currentColor':'none'}" stroke="currentColor" stroke-width="2"/>`).join('')).join('')}</svg>`,
+wheel:`<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="none" stroke="currentColor" stroke-width="3"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M32 34 L${(32+24*Math.sin(i*Math.PI/4)).toFixed(1)} ${(34-24*Math.cos(i*Math.PI/4)).toFixed(1)}" stroke="currentColor" stroke-width="2"/>`).join('')}<path d="M32 34 L32 10 A24 24 0 0 1 49 17 Z" fill="currentColor"/><circle cx="32" cy="34" r="6" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M26 4 L38 4 L32 13 Z" fill="currentColor"/></svg>`,
+scratch:`<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="7" fill="none" stroke="currentColor" stroke-width="3"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${14+c*13}" y="${14+r*13}" width="10" height="10" rx="2" fill="${r*3+c<4?'#fff':'currentColor'}" stroke="currentColor" stroke-width="1.5"/>`).join('')).join('')}<path d="M44 52 L58 38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+derby:`<svg viewBox="0 0 64 64"><rect x="4" y="44" width="56" height="6" rx="2" fill="#a8743f"/><g fill="currentColor"><ellipse cx="30" cy="32" rx="13" ry="6"/><path d="M40 29 L49 18 L56 20 L56 24 L49 25 L45 34 Z"/><path d="M18 30 Q9 28 8 38 Q13 32 18 34Z"/></g><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M22 36 L18 45"/><path d="M26 36 L28 45"/><path d="M36 36 L33 45"/><path d="M39 35 L45 43"/></g><path d="M27 26 Q30 17 35 21 L35 28 Z" fill="#e63946"/><circle cx="34" cy="18" r="3.4" fill="#e63946"/><rect x="50" y="8" width="4" height="36" fill="#fff"/><rect x="50" y="8" width="4" height="4" fill="#111"/><rect x="50" y="16" width="4" height="4" fill="#111"/></svg>`,
 bj:`<svg viewBox="0 0 64 64"><g transform="rotate(-12 22 34)"><rect x="9" y="14" width="26" height="38" rx="4" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="15" y="27" font-size="11" font-weight="700" fill="#111">K</text></g><g transform="rotate(10 40 32)"><rect x="27" y="12" width="26" height="38" rx="4" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="40" y="37" font-size="16" font-weight="700" text-anchor="middle" fill="#c8102e">A</text></g></svg>`,
 vp:`<svg viewBox="0 0 64 64">${[-24,-8,8,24].map(a=>`<rect x="22" y="12" width="20" height="30" rx="3" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(${a} 32 54)"/>`).join('')}<text x="32" y="30" font-size="12" text-anchor="middle" fill="#c8102e" font-weight="700" transform="rotate(24 32 54)">♥&#xFE0E;</text></svg>`,
 mines:`<svg viewBox="0 0 64 64">${[0,1,2].flatMap(r=>[0,1,2].map(c=>`<rect x="${8+c*17}" y="${8+r*17}" width="14" height="14" rx="3" fill="currentColor" opacity="${r===1&&c===1?1:.35}"/>`)).join('')}<path d="M27 28h10l3 4-8 9-8-9z" fill="#36d6c3"/></svg>`,
@@ -1062,6 +1092,83 @@ $('#dcg').onclick=()=>{if(DC.pend)return;const b=getBet('dcb');if(!b)return;DC.l
 const fin=()=>{clearInterval(iv);clearTimeout(tm);DC.pend=null;DC.roll=roll;settle(b,pay,{label:`Rolled ${roll.toFixed(2)}`});const rr=$('#dcr');if(rr){rr.textContent=roll.toFixed(2);rr.className='droll '+(win?'win':'lose')}const g=$('#dcg');if(g)g.disabled=false};const tm=setTimeout(fin,450);DC.pend=fin};
 onClean(()=>DC.pend&&DC.pend())}
 
+/* ===== BACCARAT: bet Player, Banker or Tie ===== */
+const BC={deck:[],p:[],b:[],side:'p',lastBet:0,msg:'Bet on Player, Banker or Tie'};
+const bcV=h=>h.reduce((t,c)=>t+(c.r==='A'?1:['10','J','Q','K'].includes(c.r)?0:+c.r),0)%10;
+function bcDraw(){if(BC.deck.length<20)BC.deck=deck(8);const c=mk(BC.deck.pop());DQ.push(c.id);return c}
+function bcOpen(el,o={}){const T=animMs(),vd=` style="--vd:${T/1000}s"`,ph='<div class="ph"></div><div class="ph" style="margin-left:8px"></div>',SD={p:'Player',b:'Banker',t:'Tie'};
+el.innerHTML=`<div class="felt bjf bac grow"><div class="hlbl">Banker ${BC.b.length?`<b${vd}>${bcV(BC.b)}</b>`:''}</div><div class="hand">${BC.b.length?BC.b.map(c=>cardHTML(c)).join(''):ph}</div><div class="print">Player 1 to 1 · Banker 0.95 to 1 · Tie 8 to 1</div><div class="tmsg"${vd}>${BC.msg}</div><div class="hand">${BC.p.length?BC.p.map(c=>cardHTML(c)).join(''):ph}</div><div class="hlbl">Player ${BC.p.length?`<b${vd}>${bcV(BC.p)}</b>`:''}</div></div>
+<div class="segc" style="margin-top:8px">${['p','b','t'].map(k=>`<button data-bs="${k}" class="${BC.side===k?'on':''}">${SD[k]}</button>`).join('')}</div>
+<div class="controls">${betBox('bcb',BC.lastBet)}<button class="btn acc" id="bcg">Deal</button></div><p class="note">Pick a side, then deal. Closest to 9 wins. Tens and face cards count 0, aces count 1, and only the last digit counts (7 + 8 = 5). A third card is drawn by the house rules automatically. A tie returns Player and Banker bets.</p>`;
+DQ=[];lockFor(el,T);
+$$('[data-bs]',el).forEach(b=>b.onclick=()=>{BC.side=b.dataset.bs;sfx.tap();$$('[data-bs]',el).forEach(x=>x.classList.toggle('on',x===b))});
+$('#bcg').onclick=()=>{const bet=getBet('bcb');if(!bet)return;BC.lastBet=bet;take(bet);sfx.tap();const P=[bcDraw()],B=[bcDraw()];P.push(bcDraw());B.push(bcDraw());
+ let pv=bcV(P),bv=bcV(B);
+ if(pv<8&&bv<8){let t=null;if(pv<=5){const c=bcDraw();P.push(c);t=bcV([c])}
+  const bd=t===null?bv<=5:bv<=2||(bv===3&&t!==8)||(bv===4&&t>=2&&t<=7)||(bv===5&&t>=4&&t<=7)||(bv===6&&(t===6||t===7));if(bd)B.push(bcDraw())}
+ pv=bcV(P);bv=bcV(B);const w=pv>bv?'p':bv>pv?'b':'t',SD={p:'Player',b:'Banker',t:'Tie'};
+ const pay=BC.side===w?(w==='p'?bet*2:w==='b'?bet*1.95:bet*9):(w==='t'?bet:0);
+ BC.p=P;BC.b=B;BC.msg=w==='t'?`Tie at ${pv}`:`${SD[w]} wins ${Math.max(pv,bv)} to ${Math.min(pv,bv)}`;
+ const T=animMs();bcOpen(el);settle(bet,pay,{label:BC.msg,delay:T})}}
+
+/* ===== KENO: pick up to 6 of 40, ten balls drawn ===== */
+const KN={pick:new Set(),drawn:[],lastBet:0,pend:null};
+const KPAY={1:[0,3.7],2:[0,1.1,9],3:[0,.6,2.8,26],4:[0,0,2,8,90],5:[0,0,1.1,4,22,250],6:[0,0,.5,2.5,10,80,800]};
+function knOpen(el){el.innerHTML=`<div class="felt kf grow"><div class="kgrid" id="kng">${Array.from({length:40},(_,i)=>`<button class="kn" data-k="${i+1}">${i+1}</button>`).join('')}</div></div>
+<div class="kpay" id="knp"></div>
+<div class="row kbtns"><button class="btn sm" id="knq">Quick pick</button><button class="btn sm" id="knc">Clear</button></div>
+<div class="controls">${betBox('knb',KN.lastBet)}<button class="btn acc" id="kngo">Play</button></div><p class="note">Pick 1 to 6 numbers, then play. Ten numbers are drawn. The more of your picks that come up, the bigger the payout. The pay table above shows what each hit count pays for the number of spots you picked.</p>`;
+const paint=()=>{$$('.kn',el).forEach(b=>{const n=+b.dataset.k,p=KN.pick.has(n),d=KN.drawn.includes(n);b.className='kn'+(p?' pk':'')+(d?' dr':'')+(p&&d?' hit':'')});const k=KN.pick.size,t=$('#knp');if(!t)return;
+ t.innerHTML=k?`<span class="muted">Hits</span>${KPAY[k].map((m,h)=>m?`<span><b>${h}</b>${m}×</span>`:'').join('')}`:'<span class="muted">Tap up to 6 numbers</span>'};paint();
+$$('.kn',el).forEach(b=>b.onclick=()=>{if(KN.pend)return;const n=+b.dataset.k;if(KN.drawn.length){KN.drawn=[]}if(KN.pick.has(n))KN.pick.delete(n);else{if(KN.pick.size>=6)return toast('Pick up to 6 numbers');KN.pick.add(n)}sfx.tap();paint()});
+$('#knq').onclick=()=>{if(KN.pend)return;const k=KN.pick.size||4;KN.pick=new Set(shuffle(Array.from({length:40},(_,i)=>i+1)).slice(0,k));KN.drawn=[];sfx.chip();paint()};
+$('#knc').onclick=()=>{if(KN.pend)return;KN.pick.clear();KN.drawn=[];sfx.tap();paint()};
+$('#kngo').onclick=()=>{if(KN.pend)return;const k=KN.pick.size;if(!k)return toast('Pick at least one number','bad');const bet=getBet('knb');if(!bet)return;KN.lastBet=bet;take(bet);
+ const draw=shuffle(Array.from({length:40},(_,i)=>i+1)).slice(0,10),hits=draw.filter(n=>KN.pick.has(n)).length,pay=bet*KPAY[k][hits];KN.drawn=[];paint();$('#kngo').disabled=true;let i=0;
+ const fin=()=>{clearInterval(iv);KN.pend=null;KN.drawn=draw;paint();settle(bet,pay,{label:`${hits} of ${k} hit`});const g=$('#kngo');if(g)g.disabled=false};
+ const iv=setInterval(()=>{if(i>=10)return fin();KN.drawn.push(draw[i++]);KN.pick.has(KN.drawn[KN.drawn.length-1])?sfx.chip():beep(500+i*40,.05);paint()},220);KN.pend=fin};
+onClean(()=>KN.pend&&KN.pend())}
+
+/* ===== MONEY WHEEL: bet on a multiplier, spin ===== */
+const WH={seg:[2,4,2,8,2,4,2,12,2,4,2,8,0,2,4,2,24,2,4,2,8,2,4,2,12],col:{2:'#3d8bff',4:'#2bb673',8:'#f2c14e',12:'#a24bd6',24:'#e63946',0:'#1b1b1b'},on:2,rot:0,lastBet:0,pend:null,last:null};
+function whSVG(){const n=WH.seg.length,a=360/n,pt=(d,r)=>[(Math.sin(d*Math.PI/180)*r).toFixed(2),(-Math.cos(d*Math.PI/180)*r).toFixed(2)];
+ return `<svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="98" fill="var(--rim,#3a2a12)"/><g id="whr" transform="rotate(${WH.rot.toFixed(2)})">${WH.seg.map((m,i)=>{const[x1,y1]=pt(i*a-a/2,90),[x2,y2]=pt(i*a+a/2,90),[tx,ty]=pt(i*a,70),[px,py]=pt(i*a+a/2,93);return `<path d="M0 0L${x1} ${y1}A90 90 0 0 1 ${x2} ${y2}Z" fill="${WH.col[m]}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><text x="${tx}" y="${ty}" transform="rotate(${i*a} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-size="${m>9?11:13}" font-weight="900" fill="${m===8?'#2a1a00':'#fff'}" font-family="system-ui">${m?m+'×':'✕'}</text><circle cx="${px}" cy="${py}" r="1.8" fill="#ffe9a8"/>`}).join('')}<circle r="26" fill="var(--panel2)" stroke="var(--acc)" stroke-width="3"/></g><text y="2" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="900" fill="var(--acc)" font-family="system-ui">SPIN</text><path d="M-9 -101 L9 -101 L0 -82 Z" fill="var(--acc)" stroke="#000" stroke-width="1"/></svg>`}
+function whOpen(el){el.innerHTML=`<div class="fig whf grow">${whSVG()}</div><div class="tmsg c" id="whm">${WH.last===null?'Pick a multiplier and spin':WH.last?`Landed on ${WH.last}×`:'Landed on ✕'}</div>
+<div class="whpick">${[2,4,8,12,24].map(m=>`<button data-w="${m}" class="${WH.on===m?'on':''}" style="--wc:${WH.col[m]}"><b>${m}×</b><small>${WH.seg.filter(x=>x===m).length} of 25</small></button>`).join('')}</div>
+<div class="controls">${betBox('whb',WH.lastBet)}<button class="btn acc" id="whg">Spin</button></div><p class="note">Pick a multiplier and spin. If the wheel stops on it, your bet is multiplied. Bigger multipliers have fewer spaces. The black ✕ space beats every pick.</p>`;
+$$('[data-w]',el).forEach(b=>b.onclick=()=>{if(WH.pend)return;WH.on=+b.dataset.w;sfx.tap();$$('[data-w]',el).forEach(x=>x.classList.toggle('on',x===b))});
+$('#whg').onclick=()=>{if(WH.pend)return;const bet=getBet('whb');if(!bet)return;WH.lastBet=bet;take(bet);const n=WH.seg.length,a=360/n,i=Math.floor(Math.random()*n),m=WH.seg[i],pickM=WH.on;
+ const r0=WH.rot,cur=((r0%360)+360)%360,want=((-i*a)%360+360)%360,r1=r0+360*5+((want-cur+360)%360)+(Math.random()-.5)*a*.6,t0=performance.now(),D=4200;let seg=Math.floor(r0/a),raf=0;
+ $('#whg').disabled=true;$('#whm').textContent='Spinning…';sfx.tap();
+ const step=now=>{const q=Math.min(1,(now-t0)/D),e=1-Math.pow(1-q,4);WH.rot=r0+(r1-r0)*e;const g=$('#whr');if(g)g.setAttribute('transform',`rotate(${WH.rot.toFixed(2)})`);const sg=Math.floor(WH.rot/a);if(sg!==seg){seg=sg;beep(900,.015,'square',.02)}if(q<1)raf=requestAnimationFrame(step);else fin()};raf=requestAnimationFrame(step);
+ const fin=()=>{cancelAnimationFrame(raf);clearTimeout(tm);WH.pend=null;WH.rot=r1;WH.last=m;const gg=$('#whr');if(gg)gg.setAttribute('transform',`rotate(${r1.toFixed(2)})`);const mm=$('#whm');if(mm)mm.textContent=m?`Landed on ${m}×`:'Landed on ✕';settle(bet,m===pickM?bet*m:0,{label:m?`Landed on ${m}×`:'Landed on ✕'});const b=$('#whg');if(b)b.disabled=false};
+ const tm=setTimeout(fin,D+600);WH.pend=fin};
+onClean(()=>WH.pend&&WH.pend())}
+
+/* ===== SCRATCH CARDS: match three amounts ===== */
+const SC={lastBet:0,t:null,pend:null};
+const SCM=[[1,.12],[2,.1],[3,.05],[5,.03],[10,.015],[25,.0036],[100,.0007]];
+function scTicket(){let r=Math.random(),win=0;for(const[m,p]of SCM){if(r<p){win=m;break}r-=p}const pool=[];SCM.forEach(([m])=>{if(m!==win)pool.push(m,m)});shuffle(pool);const g=win?shuffle([win,win,win,...pool.slice(0,6)]):pool.slice(0,9);return{g,win}}
+const scCol={1:'#3d8bff',2:'#2bb673',3:'#ff8c1a',5:'#a24bd6',10:'#e63946',25:'#d4a017',100:'#111'};
+function scOpen(el){el.innerHTML=`<div class="fig scf grow"><div class="ticket" id="sct"><div class="tkhead">Match 3 to win</div><div class="tkgrid" id="scg">${(SC.t?SC.t.g:Array(9).fill(0)).map((m,i)=>`<div class="tkc ${SC.t&&SC.t.win&&m===SC.t.win&&SC.t.done?'win':''}" style="--c:${scCol[m]||'#888'}">${m?`<b>${m}×</b>`:''}</div>`).join('')}</div><canvas id="scc"></canvas></div></div>
+<div class="tmsg c" id="scm">${SC.t?SC.t.done?(SC.t.win?`Three ${SC.t.win}× — winner!`:'No match this time'):'Scratch all nine spots':'Buy a ticket to play'}</div>
+<div class="controls" id="scctl"></div><p class="note">Your bet is the ticket price. Scratch the silver with your finger. Find three of the same multiplier and your ticket price is multiplied by it. Prizes go up to 100×.</p>`;
+const ctl=()=>{const c=$('#scctl');if(!c)return;const act=SC.t&&!SC.t.done;c.innerHTML=act?'<button class="btn acc" id="scr" style="flex:1">Reveal all</button>':`${betBox('scb',SC.lastBet)}<button class="btn acc" id="scbuy">Buy ticket</button>`;
+ if(act)$('#scr').onclick=()=>SC.pend&&SC.pend();else $('#scbuy').onclick=buy};
+const cv=$('#scc'),tk=$('#sct');let x,W,H,cnt=0,last=null;
+const coat=()=>{const d=Math.min(2,devicePixelRatio||1),g=$('#scg').getBoundingClientRect(),r=tk.getBoundingClientRect();Object.assign(cv.style,{left:(g.left-r.left)+'px',top:(g.top-r.top)+'px',width:g.width+'px',height:g.height+'px'});W=g.width;H=g.height;cv.width=W*d;cv.height=H*d;x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+ if(!SC.t||SC.t.done){x.clearRect(0,0,W,H);return}const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#c9ccd1');gr.addColorStop(.5,'#eef0f3');gr.addColorStop(1,'#a9adb4');const cw=W/3,ch=H/3;
+ for(let i=0;i<9;i++){const cx=(i%3)*cw,cy=(i/3|0)*ch;x.fillStyle=gr;x.beginPath();x.roundRect?x.roundRect(cx+4,cy+4,cw-8,ch-8,10):x.rect(cx+4,cy+4,cw-8,ch-8);x.fill();x.fillStyle='rgba(90,95,105,.55)';x.font=`900 ${Math.min(cw,ch)*.22}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText('$',cx+cw/2,cy+ch/2)}};
+const cleared=()=>{const img=x.getImageData(0,0,cv.width,cv.height).data,cw=cv.width/3,ch=cv.height/3;let all=true;for(let i=0;i<9;i++){let c=0,n=0;for(let a=1;a<6;a++)for(let b=1;b<6;b++){const px=((i%3)*cw+cw*a/6)|0,py=((i/3|0)*ch+ch*b/6)|0;n++;if(img[(py*cv.width+px)*4+3]<40)c++}if(c/n<.55){all=false;break}}return all};
+const scratch=(px,py)=>{x.globalCompositeOperation='destination-out';x.lineWidth=Math.max(22,W*.09);x.lineCap='round';x.beginPath();x.moveTo(last?last[0]:px,last?last[1]:py);x.lineTo(px,py);x.stroke();x.globalCompositeOperation='source-over';last=[px,py];if(++cnt%6===0){if(cnt%12===0)beep(2200+Math.random()*600,.02,'triangle',.012);if(cleared())SC.pend&&SC.pend()}};
+const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{if(!SC.t||SC.t.done)return;cv.setPointerCapture(e.pointerId);last=null;scratch(...rel(e))};cv.onpointermove=e=>{if(!SC.t||SC.t.done||!cv.hasPointerCapture(e.pointerId))return;scratch(...rel(e))};cv.onpointerup=()=>{last=null};
+function buy(){const bet=getBet('scb');if(!bet)return;SC.lastBet=bet;take(bet);sfx.chip();const t=scTicket();SC.t={...t,done:false,bet};
+ SC.pend=()=>{SC.pend=null;SC.t.done=true;const pay=t.win?bet*t.win:0;const ok=$('#scg');if(ok&&x)x.clearRect(0,0,W,H);$$('#scg .tkc').forEach((c,i)=>c.classList.toggle('win',!!t.win&&t.g[i]===t.win));const m=$('#scm');if(m)m.textContent=t.win?`Three ${t.win}× — winner!`:'No match this time';ctl();settle(bet,pay,{label:t.win?`Matched three ${t.win}×`:'No match',delay:250})};
+ scOpen(el)}
+requestAnimationFrame(()=>{if($('#scc'))coat()});ctl();
+onClean(()=>SC.pend&&SC.pend())}
+
 /* ---------- DERBY: pick one of four horses ---------- */
 const HNAMES=['Lucky Clover','Midnight Run','Golden Hoof','Thunder Jack','Silver Spur','Dusty Rose','Royal Flush','Wild Card','Neon Dancer','High Roller','Copper Penny','Big Blind','Rocket Mane','Sugar Rush','Last Call','Jackpot Joe','Velvet Ace','Prairie Fire','Snake Eyes','Cash Cow'];
 const HCOL=['#e63946','#1d6fe0','#f2c14e','#2bb673','#a24bd6','#ff8c1a','#f4f4f4','#ff5fa2'];
@@ -1101,7 +1208,11 @@ const GAMES=[
 {id:'roul',min:5,name:'Roulette',sub:'Single-zero wheel',art:()=>ART.roul,open:rlOpen},
 {id:'slots',min:1,name:'Slots',sub:'Three-reel classic',art:()=>ART.slots,open:slOpen},
 {id:'dice',min:5,name:'Dice',sub:'Roll over or under',art:()=>ART.dice,open:dcOpen},
-{id:'derby',min:5,name:'Derby',sub:'Pick one of four horses',art:()=>ART.derby,open:dbOpen}];
+{id:'derby',min:5,name:'Derby',sub:'Pick one of four horses',art:()=>ART.derby,open:dbOpen},
+{id:'bac',min:5,name:'Baccarat',sub:'Player, Banker or Tie',art:()=>ART.bac,open:bcOpen},
+{id:'keno',min:1,name:'Keno',sub:'Pick numbers, ten get drawn',art:()=>ART.keno,open:knOpen},
+{id:'wheel',min:1,name:'Money wheel',sub:'Spin for up to 24×',art:()=>ART.wheel,open:whOpen},
+{id:'scratch',min:1,name:'Scratch cards',sub:'Match three to win',art:()=>ART.scratch,open:scOpen}];
 const val=v=>typeof v==='function'?v():v;
 
 const firstName=()=>esc((S.name||'Player').trim().split(/\s+/)[0]);
@@ -1260,7 +1371,12 @@ const SHOP=[
 {id:'watch',cat:'Job gear',name:"Hustler's watch",price:2500,desc:'+10% pay at every job',fx:{job:'all',bonus:.1}},
 {id:'soon_lux',cat:'Coming soon',name:'Big goals',desc:'Sports car, penthouse, yacht and a private island',soon:true},
 {id:'soon_pets',cat:'Coming soon',name:'Lucky pets',desc:'Bring a companion to the tables',soon:true},
-{id:'soon_tables',cat:'Coming soon',name:'New tables',desc:'Baccarat, craps, keno and more',soon:true},
+{id:'soon_vip',cat:'Coming soon',name:'VIP high-limit room',desc:'Private tables with big minimums for high rollers',soon:true},
+{id:'soon_expand',cat:'Coming soon',name:'Bigger casino',desc:'Expand tile by tile, add hallways and themed rooms',soon:true},
+{id:'soon_credit',cat:'Coming soon',name:'Credit line',desc:'Borrow from the Cage. Interest adds up every hour',soon:true},
+{id:'soon_shady',cat:'Coming soon',name:'After-hours jobs',desc:'Risky jobs with bigger pay. Get caught and pay a fine',soon:true},
+{id:'soon_jail',cat:'Coming soon',name:'Jail',desc:'Too much heat lands you behind bars. Post bail or wait it out',soon:true},
+{id:'soon_tables',cat:'Coming soon',name:'More tables',desc:'Craps and the reworked Poker',soon:true},
 {id:'soon_rooms',cat:'Coming soon',name:'Hotel rooms',desc:'Decorate your own suite',soon:true}];
 const CATICON={'Badges':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>`,'Job gear':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`,'Luxury':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>`,'Coming soon':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`};
 const GROUPS=[['Styles',['Casino styles']],['Style',['Card backs','Table felt','Chip colors','Profile frames','Titles','Badges']],['Job gear',['Job gear']],['Coming soon',['Coming soon']]];let SGRP='Styles';
