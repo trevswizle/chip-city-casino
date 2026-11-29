@@ -2,6 +2,10 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.5.5
+- Keno reworked so fewer picks pay more: four numbers are drawn instead of ten. 1 pick pays 10× on a hit; 2 picks pay 3× / 50×; 3 picks 1.8× / 18× / 250×; 4 picks up to 1,000×. With more picks you hit more often (even 1 hit pays) but for less. Return stays about 92–100%.
+- Draw is slower (one ball every 0.45s) with a win sound on each hit.
+
 ## 0.5.4
 - Strikes are tracked per after-hours job. Each job card shows its own three marks, and the fine only hits on the third strike at that same job. Old shared strikes were cleared.
 

@@ -764,7 +764,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.5.4',APP_NOTES=['After-hours strikes are now counted per job. 3 strikes at the same job = that job\'s fine','My casino: no more text highlight or Copy menu when you hold an item','Jobs: leaving a shift early means no pay. You get asked first'];
+const APP_VERSION='0.5.5',APP_NOTES=['Keno: four numbers drawn. Fewer picks pay more: 1 pick pays 10×, 2 picks up to 50×, 4 picks up to 1,000×','After-hours strikes are now counted per job. 3 strikes at the same job = that job\'s fine'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1329,19 +1329,19 @@ $('#bcg').onclick=()=>{const bet=getBet('bcb');if(!bet)return;BC.lastBet=bet;tak
 
 /* ===== KENO: pick up to 6 of 40, ten balls drawn ===== */
 const KN={pick:new Set(),drawn:[],lastBet:0,pend:null};
-const KPAY={1:[0,3.7],2:[0,1.1,9],3:[0,.6,2.8,26],4:[0,0,2,8,90],5:[0,0,1.1,4,22,250],6:[0,0,.5,2.5,10,80,800],7:[0,0,.4,1.6,5.5,30,250,1000],8:[0,0,0,1.4,3.8,14,100,500,1000],9:[0,0,0,1.1,2.4,8,40,250,800,1000],10:[0,0,0,1.1,2,4,15,100,500,800,1000]};
-const kC=(n,r)=>{let v=1;for(let i=0;i<r;i++)v=v*(n-i)/(i+1);return v},kChance=(k,h)=>kC(10,h)*kC(30,k-h)/kC(40,k),kM=m=>m===0?'0×':m>=1000?m/1000+'K×':m>=100?m+'×':(m%1?m.toFixed(1):m)+'×';
+const KDRAW=4,KPAY={1:[0,10],2:[0,3,50],3:[0,1.8,18,250],4:[0,1.2,9,100,1000],5:[0,1,5,50,800],6:[0,.7,3.7,30,500],7:[0,.6,2.7,18,350],8:[0,.5,2,12,250],9:[0,.4,1.6,8,160],10:[0,.3,1.3,6,120]};
+const kC=(n,r)=>{let v=1;for(let i=0;i<r;i++)v=v*(n-i)/(i+1);return v},kChance=(k,h)=>kC(KDRAW,h)*kC(40-KDRAW,k-h)/kC(40,k),kM=m=>m===0?'0×':m>=1000?m/1000+'K×':m>=100?m+'×':(m%1?m.toFixed(1):m)+'×';
 function knOpen(el){el.innerHTML=`<div class="felt kf grow"><div class="kgrid" id="kng">${Array.from({length:40},(_,i)=>`<button class="kn" data-k="${i+1}">${i+1}</button>`).join('')}</div></div>
 <div class="kpay2" id="knp"></div><div class="kinfo" id="kni"></div>
 <div class="row kbtns"><button class="btn sm" id="knq">Quick pick</button><button class="btn sm" id="knc">Clear</button></div>
-<div class="controls">${betBox('knb',KN.lastBet)}<button class="btn acc" id="kngo">Play</button></div><p class="note">Pick 1 to 10 numbers, then play. Ten numbers are drawn. The row under the board shows the multiplier for each number of hits; tap one to see its chance. The more numbers you pick, the bigger the top prize.</p>`;
+<div class="controls">${betBox('knb',KN.lastBet)}<button class="btn acc" id="kngo">Play</button></div><p class="note">Pick 1 to 10 numbers, then play. Four numbers are drawn. Pick fewer numbers and each hit pays more: a single pick pays 10× if it hits. Pick more to hit more often for smaller pays. The row under the board shows the multiplier for each number of hits; tap one to see its chance.</p>`;
 let sel=-1;
 const hitsNow=()=>KN.drawn.filter(n=>KN.pick.has(n)).length;
 const info=()=>{const k=KN.pick.size,i=$('#kni');if(!i)return;if(!k){i.innerHTML='Pick up to 10 numbers';return}const h=sel>=0?sel:null;
- if(h===null){const top=KPAY[k][k];i.innerHTML=`${k} pick${k===1?'':'s'} · top prize <b>${kM(top)}</b>${KN.lastBet?` (${fmt(KN.lastBet*top)})`:''}`;return}
+ if(h===null){const top=KPAY[k][KPAY[k].length-1];i.innerHTML=`${k} pick${k===1?'':'s'} · top prize <b>${kM(top)}</b>${KN.lastBet?` (${fmt(KN.lastBet*top)})`:''}`;return}
  const m=KPAY[k][h],c=kChance(k,h)*100;i.innerHTML=`${h} hit${h===1?'':'s'} pays <b>${kM(m)}</b> · ${c<.01?'<0.01':c<1?c.toFixed(2):c.toFixed(1)}% chance`};
 const paint=()=>{$$('.kn',el).forEach(b=>{const n=+b.dataset.k,p=KN.pick.has(n),d=KN.drawn.includes(n);b.className='kn'+(p?' pk':'')+(d?' dr':'')+(p&&d?' hit':'')});const k=KN.pick.size,t=$('#knp');if(!t)return;
- const h=KN.drawn.length?hitsNow():-1,done=KN.drawn.length===10&&!KN.pend;
+ const h=KN.drawn.length?hitsNow():-1,done=KN.drawn.length===KDRAW&&!KN.pend;
  t.style.setProperty('--n',Math.max(k+1,2));t.classList.toggle('many',k>=8);
  t.innerHTML=k?KPAY[k].map((m,i)=>`<button class="kp ${i===h?(done?(m>0?'won':'lost'):'now'):''} ${i===sel?'sel':''} ${m>0?'pays':''}" data-kh="${i}"><b>${kM(m)}</b><small>${i}<i></i></small></button>`).join(''):'<div class="kpempty">Payouts show here</div>';
  $$('[data-kh]',t).forEach(b=>b.onclick=()=>{sel=sel===+b.dataset.kh?-1:+b.dataset.kh;sfx.tap();paint()});info()};paint();
@@ -1349,10 +1349,10 @@ $$('.kn',el).forEach(b=>b.onclick=()=>{if(KN.pend)return;const n=+b.dataset.k;if
 $('#knq').onclick=()=>{if(KN.pend)return;const k=KN.pick.size||5;KN.pick=new Set(shuffle(Array.from({length:40},(_,i)=>i+1)).slice(0,k));KN.drawn=[];sel=-1;sfx.chip();paint()};
 $('#knc').onclick=()=>{if(KN.pend)return;KN.pick.clear();KN.drawn=[];sel=-1;sfx.tap();paint()};
 $('#kngo').onclick=()=>{if(KN.pend)return;const k=KN.pick.size;if(!k)return toast('Pick at least one number','bad');const bet=getBet('knb');if(!bet)return;KN.lastBet=bet;take(bet);sel=-1;
- const draw=shuffle(Array.from({length:40},(_,i)=>i+1)).slice(0,10),hits=draw.filter(n=>KN.pick.has(n)).length,pay=bet*KPAY[k][hits];KN.drawn=[];$('#kngo').disabled=true;let i=0;
+ const draw=shuffle(Array.from({length:40},(_,i)=>i+1)).slice(0,KDRAW),hits=draw.filter(n=>KN.pick.has(n)).length,pay=bet*KPAY[k][hits];KN.drawn=[];$('#kngo').disabled=true;let i=0;
  const fin=()=>{clearInterval(iv);KN.pend=null;KN.drawn=draw;paint();settle(bet,pay,{label:`${hits} of ${k} hit · ${kM(KPAY[k][hits])}`});const g=$('#kngo');if(g)g.disabled=false};
  KN.pend=fin;paint();
- const iv=setInterval(()=>{if(i>=10)return fin();KN.drawn.push(draw[i++]);KN.pick.has(KN.drawn[KN.drawn.length-1])?sfx.chip():beep(500+i*40,.05);paint()},220)};
+ const iv=setInterval(()=>{if(i>=KDRAW)return fin();KN.drawn.push(draw[i++]);KN.pick.has(KN.drawn[KN.drawn.length-1])?sfx.win():beep(500+i*60,.06);paint()},450)};
 onClean(()=>KN.pend&&KN.pend())}
 
 /* ===== MONEY WHEEL: bet on a multiplier, spin ===== */
@@ -1436,7 +1436,7 @@ const GAMES=[
 {id:'dice',min:5,name:'Dice',sub:'Roll over or under',art:()=>ART.dice,open:dcOpen},
 {id:'derby',min:5,name:'Derby',sub:'Pick one of four horses',art:()=>ART.derby,open:dbOpen},
 {id:'bac',min:5,name:'Baccarat',sub:'Player, Banker or Tie',art:()=>ART.bac,open:bcOpen},
-{id:'keno',min:1,name:'Keno',sub:'Pick numbers, ten get drawn',art:()=>ART.keno,open:knOpen},
+{id:'keno',min:1,name:'Keno',sub:'Pick numbers, four get drawn',art:()=>ART.keno,open:knOpen},
 {id:'wheel',min:1,name:'Money wheel',sub:'Spin for up to 24×',art:()=>ART.wheel,open:whOpen},
 {id:'scratch',min:1,name:'Scratch cards',sub:'Match three to win',art:()=>ART.scratch,open:scOpen}];
 const val=v=>typeof v==='function'?v():v;
