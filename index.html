@@ -630,6 +630,49 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .chipico::after{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%)}
 .chipsel button.on{box-shadow:inset 0 -3px 5px rgba(0,0,0,.3),0 0 0 3px var(--acc),0 0 14px var(--acc),0 6px 10px rgba(0,0,0,.35)}
 body[data-skin=medieval]:not(.haschip) .chipico::before,body[data-skin=medieval] .rchips button::before,body[data-skin=cyber]:not(.haschip) .chipico::before,body[data-skin=cyber] .rchips button::before,body[data-skin=cyber]:not(.haschip) .chipico::after,body[data-skin=cyber] .rchips button::after{display:none}
+/* 0.8.0 hotel tower */
+.twh{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;margin:0 2px 6px}.twbad{color:#ff8a8a!important;opacity:1!important}.twh small{opacity:.7;font-weight:600}.twrate{color:var(--acc)}
+.twbody{position:relative;flex:1 1 0;min-height:240px;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:var(--rail);background:linear-gradient(#2c4f86,#6f9fd6 60%,#b9d8f2)}
+.twsc{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 8px 0}
+.twsign{margin:auto auto 8px;max-width:100%;text-align:center;font:var(--hw) 20px var(--hf);color:#ffe08a;text-shadow:0 0 6px #ffb300,0 0 14px rgba(255,170,0,.7),0 2px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+.tower{position:relative;margin:0 auto;width:100%;max-width:440px;flex:none;background:#2a2320;border:3px solid #1a1412;border-bottom:0;border-radius:8px 8px 0 0;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.twfl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 24px repeat(3,minmax(0,1fr));grid-template-rows:76px;border-top:3px solid #1a1412}
+.twfl:first-child{border-top:0}
+.twsh{grid-row:1;background:repeating-linear-gradient(90deg,#171212 0 2px,#2c2522 2px 11px);display:grid;place-items:start center;font:800 10px/1 system-ui;color:#9a8a80;padding-top:4px}
+.twcar{position:absolute;top:0;left:calc(50% - 10px);width:20px;height:68px;border-radius:3px;background:linear-gradient(#e3c16a,#a8812f);border:2px solid #5a4214;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18);transition:transform 1.6s ease-in-out;pointer-events:none;z-index:3}
+.twr{grid-row:1;position:relative;overflow:hidden;border:0;padding:0;margin:0;cursor:pointer;background:var(--c);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 62%,#000));box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 -12px 0 rgba(0,0,0,.3);color:#fff;text-align:left;font:inherit;-webkit-tap-highlight-color:transparent}
+.twr::before{content:'';position:absolute;left:0;right:0;top:0;height:62%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 7px,transparent 7px 14px);pointer-events:none}
+.twr.lv2{box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 3px 0 #c9971a,inset 0 -12px 0 rgba(0,0,0,.3)}
+.twr.lv3{box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 3px 0 #ffe08a,inset 0 0 18px rgba(255,224,138,.35),inset 0 -12px 0 rgba(0,0,0,.3)}
+.twi{position:absolute;left:3px;right:3px;bottom:13px;display:flex;justify-content:space-around;align-items:flex-end;font-size:19px;line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45));pointer-events:none}
+.twi b{font-weight:400}
+.twn{position:absolute;left:4px;top:3px;right:4px;font:800 10px/1.15 system-ui;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.twn small{color:#ffe08a;font-size:9px}.twr.w1 .twn{font-size:9px;letter-spacing:-.2px;left:3px;right:2px}
+.twst{position:absolute;inset:0;pointer-events:none}
+.twp{position:absolute;bottom:3px;left:var(--o);width:13px;height:20px;animation:twwalk var(--d) ease-in-out infinite alternate;z-index:1}.twp svg{width:100%;height:100%;display:block}
+@keyframes twwalk{to{left:calc(var(--o) + 32%)}}
+.twpg{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.5);pointer-events:none}.twpg b{display:block;height:100%;background:var(--acc);transition:width .4s}
+.twbub{position:absolute;right:3px;top:15px;padding:2px 6px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font:900 11px/1.25 system-ui;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.55);animation:twbob 1.2s ease-in-out infinite;z-index:2;white-space:nowrap}
+@keyframes twbob{50%{transform:translateY(-3px)}}
+.twr.inc{animation:twred 1s infinite}@keyframes twred{50%{box-shadow:inset 0 0 0 3px #ff3b3b,inset 0 0 24px rgba(255,0,0,.6)}}
+.twinc{position:absolute;left:3px;right:3px;top:15px;font:800 10px/1.2 system-ui;background:rgba(130,0,0,.88);border-radius:6px;padding:2px 4px;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.twinc i{display:block;height:3px;background:rgba(0,0,0,.5);margin-top:2px;border-radius:2px;overflow:hidden}.twinc b{display:block;height:100%;background:#ff7b7b}
+.twe{grid-row:1;border:0;background:#1d1816;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);color:var(--acc);font:900 22px system-ui;cursor:pointer;padding:0}
+.twe.can{background:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px),#2b2522;outline:2px dashed var(--acc);outline-offset:-6px}
+.twpop{position:absolute;left:50%;top:28%;transform:translateX(-50%);font:900 14px system-ui;color:#ffe08a;text-shadow:0 1px 3px #000;animation:twpop 1.1s ease-out forwards;font-style:normal;z-index:4;pointer-events:none;white-space:nowrap}@keyframes twpop{to{transform:translate(-50%,-30px);opacity:0}}
+.twroof{display:block;grid-template-rows:none}
+.twph{width:100%;height:68px;border:0;cursor:pointer;background:linear-gradient(#3a2f4a,#251d30);color:#fff;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;align-content:center;padding:6px 14px;text-align:left;font:inherit}.twph span{grid-row:1/3;font-size:20px}.twph b{font:var(--hw) 16px var(--hf)}.twph small{color:#c9b8e0;font-size:12px}.twph.own{background:linear-gradient(#6a4a1a,#3a2a10)}
+.twadd{display:flex;grid-template-rows:none;padding:8px;justify-content:center;background:#1d1816}
+.twlob .twn,.twdesk .twn{font-size:11px}
+.twstreet{height:20px;flex:none;background:linear-gradient(#5b5b5b 0 5px,#333 5px);margin:0 -8px}
+.twbar{display:flex;gap:6px;margin-top:8px}.twbar .btn{flex:1 1 0;min-width:0;min-height:42px;padding:0 6px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.twlist{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.twli{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:inherit;font:inherit;cursor:pointer}.twli.lock{opacity:.45}.twli b{display:block}.twli small{color:var(--muted);font-size:12px}.twli em{font-style:normal;font-weight:800;color:var(--acc)}
+.twle{width:40px;height:40px;border-radius:10px;background:var(--c);display:grid;place-items:center;font-size:22px}
+.twsl{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow:auto}
+.twsr{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:inherit;font:inherit;text-align:left}.twsr.pick{cursor:pointer;grid-template-columns:30px 1fr}.twsr small{color:var(--muted)}
+.twav svg{width:24px;height:36px;display:block}
+.twsbs{display:flex;gap:8px;margin-top:3px}.twsb{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:800}.twsb small{color:var(--muted);font-size:9px}.twsb i{width:26px;height:4px;border-radius:2px;background:rgba(127,127,127,.3);overflow:hidden}.twsb i b{display:block;height:100%;background:var(--muted)}.twsb.hi,.twsb.hi small{color:var(--acc)}.twsb.hi i b{background:var(--acc)}
+.twalert{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(200,30,30,.18);border:1px solid rgba(255,80,80,.5);margin-bottom:8px;font-size:13px}
+
 .pkmin{text-align:right;font-size:11px;color:var(--muted);line-height:1.2}.pkmin b{font:800 15px var(--bf);color:var(--acc)}
 .felt.pkf{--h:clamp(46px,calc((var(--vh) - 560px)/2.6),78px);padding:8px;gap:4px;min-height:0;border-radius:min(var(--fr),26px);justify-content:space-between}
 .pkf .card,.pkf .ph{height:var(--h);width:calc(var(--h)*.7)}.pkf .cs{font-size:calc(var(--h)*.36)}.pkf .cr,.pkf .cr2{font-size:calc(var(--h)*.18)}
@@ -798,7 +841,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.7.4',APP_NOTES=['After-hours jobs eased back to a fair middle ground','New casino chip look','Poker is now Texas Hold\'em','Classic and Classy styles play your new music'];
+const APP_VERSION='0.8.0',APP_NOTES=['My casino is now a hotel tower: build floors and rooms, merge them, upgrade them and tap to collect','Hire staff with Charm, Luck and Sharp, and send them to rooms','Watch for trouble: card counters, brawls and jams. Your staff handle it','Your old casino floor is now the Lobby at the bottom of the tower'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1542,14 +1585,14 @@ function floorPitch(){const ready=S.chips>=5,canBuy=S.cash>=1;
 if(ready)return{h:pick([`The tables are hot tonight, ${firstName()}.`,`Feeling lucky, ${firstName()}?`,`Lady Luck saved you a seat, ${firstName()}.`,`Big night ahead, ${firstName()}.`]),a:['jobs','Pick up a shift'],b:['cage','Top up chips'],pri:'b'};
 if(canBuy)return{h:pick(['Cash in and get back on the felt.','Your seat is warm. Grab some chips.']),a:['cage','Get chips'],b:['jobs','Pick up a shift'],pri:'a'};
 return{h:pick(['Empty pockets? Clock in and earn your way back.','Out of chips. Time to work the floor.']),a:['jobs','Work a shift'],b:['cage','Visit the cage'],pri:'a'}}
-R.floor=()=>{czTick();const f=floorPitch(),open=GAMES.filter(g=>!g.closed).length,closed=GAMES.length-open;
+R.floor=()=>{czTick();if(S.tw)twTick(false);const f=floorPitch(),open=GAMES.filter(g=>!g.closed).length,closed=GAMES.length-open;
 $('#v-floor').innerHTML=`<section class="vipcard"><div class="bulbs"></div>
 <div class="vrow">${avHTML('lg')}<div class="vwho"><b class="pname">${esc(S.name)}</b><span class="ptitle">${esc(titleName())}</span></div><button class="mini vedit" data-to="settings" aria-label="Edit your profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button></div>
 <h1 class="vhead">${f.h}</h1>
 <div class="vbank"><div><span><i class="chipico"></i>Chips</span><b>${fmt(S.chips)}</b></div><div><span>Wallet</span><b>${money(S.cash)}</b></div></div>
 <div class="vact"><button class="btn ${f.pri==='a'?'acc':''}" data-to="${f.a[0]}">${f.a[1]}</button><button class="btn ${f.pri==='b'?'acc':''}" data-to="${f.b[0]}">${f.b[1]}</button></div>
 <p class="vfine">Play money only. Nothing here is real cash.</p><div class="bulbs b2"></div></section>
-${S.cz.owned?`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>${esc(S.cz.name)}</b>${money(fl2(S.cz.bank))} in the vault · ${money2((czStats().rate)*60)}/hr</span><i>&rsaquo;</i></button>`:`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>Own a casino</b>Build it your way and earn while you're away. ${money(CZ_PRICE)}</span><i>&rsaquo;</i></button>`}
+${S.cz.owned?`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>${esc(S.cz.name)}</b>${twReady()?'Rooms ready to collect · ':''}${money2(czStats().rate*60+(S.tw?twStats().rate:0))}/hr</span><i>&rsaquo;</i></button>`:`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>Own a casino</b>Build it your way and earn while you're away. ${money(CZ_PRICE)}</span><i>&rsaquo;</i></button>`}
 <div class="sech"><h2>Tonight's tables</h2><span>${open} open${closed?` · ${closed} closed`:''}</span></div>
 <div class="tiles">${GAMES.map(g=>`<button class="tile ${g.closed?'closed':''}" data-g="${g.id}" ${g.closed?'aria-disabled="true"':''}>${g.closed?'':`<span class="minb">Min ${g.min}</span>`}${val(g.art)}<b>${val(g.name)}</b><span>${val(g.sub)}</span>${g.closed?'<span class="ooo"><i>Out of order</i></span>':''}</button>`).join('')}</div>`;
 $$('#v-floor [data-to]').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.to)});
@@ -1896,7 +1939,7 @@ else if(k==='billion'){S.cash=r2(S.cash+1e9);toast('+$1,000,000,000 cash','good'
 else if(k==='chips'){S.chips=r2(S.chips+10000);toast('+10,000 chips','good')}
 else if(k==='skins'){SKINS.forEach(x=>{if(x.id!=='classic'&&!S.owned.includes('sk_'+x.id))S.owned.push('sk_'+x.id)});toast('All styles unlocked','good')}
 else if(k==='items'){SHOP.forEach(i=>{if(!i.soon&&!S.owned.includes(i.id))S.owned.push(i.id)});toast('All shop items unlocked','good')}
-else if(k==='vault'||k==='hour'){if(!c.owned)return toast('Buy your casino first (My casino tab)','bad');if(k==='vault'){c.bank=czCap();toast('Vault filled','good')}else{czTick();c.last=Date.now()-3600000;const got=czTick();toast(`An hour passed: +${money(got)}`,'good')}czDot()}
+else if(k==='vault'||k==='hour'){if(!c.owned)return toast('Buy your casino first (My casino tab)','bad');if(k==='vault'){c.bank=czCap();toast('Vault filled','good')}else{czTick();c.last=Date.now()-3600000;let got=czTick();if(S.tw){twTick(false);S.tw.last=Date.now()-3600000;got+=twTick(false)}toast(`An hour passed: +${money(got)}`,'good')}if(k==='vault'&&S.tw){twStats();S.tw.rooms.forEach(r=>{r.inc=null;r.bank=twCapOf(r)})}czDot()}
 else if(k==='ah'){S.ahOpen=true;toast('After-hours jobs unlocked','good')}
 else if(k==='strk'){S.stk={};S.strikes=0;if(S.cash<0)S.cash=0;toast('Strikes and debt cleared','good')}
 else if(k==='stats'){S.gs={};S.stats=DEF().stats;toast('Game stats cleared')}
@@ -2275,12 +2318,13 @@ function czMenu(){const ph=CV.kind==='ph';const opts=ph?[{v:'help',l:'How the pe
   ask(ph?'Clear the penthouse?':'Start fresh?',ph?`Everything goes: furniture, pets, floors and walls. You get ${money(back)} back, half of what the items and pets cost.`:`Your casino goes back to an empty 6×6 floor. Items, rooms, walls, floors and extra land are sold for ${money(back)} (half price). Your vault and name stay.`,ph?'Clear it':'Start fresh',()=>{czTick();S.cash=r2(S.cash+back);if(ph)Object.assign(V,{fl:phStart(),wl:{},items:[],pets:[]});else{const fl={};for(let x=6;x<12;x++)for(let y=6;y<12;y++)fl[K(x,y)]='c0';Object.assign(V,{fl,wl:{},items:[],door:[9,11]})}V._ver=(V._ver||0)+1;logIt(ph?'Penthouse: cleared':'Casino: started fresh',back);sfx.win();hud(true);toast(`Fresh start. ${money(back)} back in your wallet`,'good');R.tycoon()},true)}
  else if(v==='rooms'){const rs=czRooms(S.cz);modal(`<h3>Your rooms</h3>${rs.length?`<div class="rmlist">${rs.map(r=>`<div><b>${r.type?ROOMT[r.type][0]:'Empty room'}</b><span>${r.n} tiles</span><em class="${r.type&&r.door?'ok':'no'}">${!r.door?'Needs a door':r.type?`+${ROOMT[r.type][1]}%${r.type==='vip'?' · games +25%':''}`:'Add the right items'}</em></div>`).join('')}</div>`:'<p class="muted">No rooms yet. Close off an area with walls, add a door frame, and fill it.</p>'}<p class="muted" style="text-align:left;font-size:13px">Restroom: a restroom stall. Cashier room: a cashier cage. Bar lounge: a bar. Night club: a DJ booth and 4+ dance floor tiles. VIP lounge: mostly VIP gold carpet and a game.</p><div class="row"><button class="btn acc" data-x>Close</button></div>`)}
  else if(v==='help')modal(ph?`<h3>Your penthouse</h3><p style="text-align:left">This floor is all yours. Buy furniture, fun stuff and pets, paint the floors and put up walls. It does not earn money, it's just for you.</p><div class="row"><button class="btn acc" data-x>Got it</button></div>`:`<h3>How your casino works</h3><p style="text-align:left">Games earn cash every hour. Amenities, decor, nice floors and finished rooms raise all income by a percentage. Money piles up in your vault, even while the app is closed, for up to ${CZ_HOURS} hours. Tap Collect to move it to your wallet.</p><p style="text-align:left"><b>Build like a tycoon:</b> buy land in patches, paint floors, draw rooms with walls and door frames. A walled-off area with a door and the right items becomes a room with its own bonus.</p><div class="row"><button class="btn acc" data-x>Got it</button></div>`)},1)}
-R.tycoon=()=>{czMig();CZ.cut=!!S.czCut;BR=S.czBrush||1;const v=$('#v-tycoon');czTick();SEL=null;PLACE=null;DRAG=null;POPS=[];BUB=null;GUESTS=[];TOOL=null;HOV=null;const view=S.czView,c=S.cz;
- const sw=`<div class="czsw segc"><button data-vw="cz" class="${view==='cz'?'on':''}">Casino floor</button><button data-vw="ph" class="${view==='ph'?'on':''}">Penthouse${S.ph.owned?'':' 🔒&#xFE0E;'}</button></div>`;
+R.tycoon=()=>{czMig();CZ.cut=!!S.czCut;BR=S.czBrush||1;const v=$('#v-tycoon');czTick();SEL=null;PLACE=null;DRAG=null;POPS=[];BUB=null;GUESTS=[];TOOL=null;HOV=null;if(!S.twSeen&&S.cz.owned){S.czView='tw';S.twSeen=1}if(!S.czView)S.czView='tw';if(S.czView==='tw'&&!S.cz.owned)S.czView='cz';const view=S.czView,c=S.cz;
+ const sw=`<div class="czsw segc"><button data-vw="tw" class="${view==='tw'?'on':''}">Tower</button><button data-vw="cz" class="${view==='cz'?'on':''}">Lobby</button><button data-vw="ph" class="${view==='ph'?'on':''}">Penthouse${S.ph.owned?'':' 🔒&#xFE0E;'}</button></div>`;
  const bindSw=()=>$$('[data-vw]',v).forEach(b=>b.onclick=()=>{if(S.czView===b.dataset.vw)return;cleanup();S.czView=b.dataset.vw;sfx.tap();R.tycoon()});
+ if(view==='tw'){twView(v,sw,bindSw);return}
  if(view==='cz'&&!c.owned){CV=czDemo();CZ.demo=true;const can=S.cash>=CZ_PRICE;
   v.innerHTML=`${sw}<div class="czstage"><canvas id="czc"></canvas><div class="forsale">For sale</div></div><section class="panel czbuy"><h2>Own the floor</h2><p>Buy a small casino of your own and build it up like a tycoon. It earns cash every hour, even while the app is closed.</p><ul class="czlist"><li>Games, amenities, decor and rooms you build yourself</li><li>Buy land tile by tile, paint floors, build walls and doors</li><li>Your vault fills for up to ${CZ_HOURS} hours while you're away</li></ul><button class="btn acc big" id="czbuyb" ${can?'':'disabled'}>${can?`Buy it for ${money(CZ_PRICE)}`:`Save up ${money(CZ_PRICE-S.cash)} more`}</button></section>`;
-  $('#czbuyb').onclick=()=>ask('Buy your own casino?',`${money(CZ_PRICE)} comes out of your wallet. A slot machine and a potted palm come free.`,'Buy it',()=>{if(S.cash<CZ_PRICE)return;S.cash=r2(S.cash-CZ_PRICE);const fl={};for(let x=6;x<12;x++)for(let y=6;y<12;y++)fl[K(x,y)]='c0';Object.assign(S.cz,{owned:true,name:S.cz.name||`${(S.name||'Player').trim().split(/\s+/)[0]}'s Casino`,fl,wl:{},door:[9,11],last:Date.now(),bank:0,kind:'cz',items:[{id:S.cz.nid++,t:'slot',x:6,y:7,w:1,d:1,lvl:1,spent:250},{id:S.cz.nid++,t:'plant',x:6,y:6,w:1,d:1,lvl:1,spent:60}]});logIt('Bought a casino',-CZ_PRICE);sfx.win();hud(true);toast(`Welcome to ${S.cz.name}!`,'good');R.tycoon()})}
+  $('#czbuyb').onclick=()=>ask('Buy your own casino?',`${money(CZ_PRICE)} comes out of your wallet. A slot machine and a potted palm come free.`,'Buy it',()=>{if(S.cash<CZ_PRICE)return;S.cash=r2(S.cash-CZ_PRICE);const fl={};for(let x=6;x<12;x++)for(let y=6;y<12;y++)fl[K(x,y)]='c0';Object.assign(S.cz,{owned:true,name:S.cz.name||`${(S.name||'Player').trim().split(/\s+/)[0]}'s Casino`,fl,wl:{},door:[9,11],last:Date.now(),bank:0,kind:'cz',items:[{id:S.cz.nid++,t:'slot',x:6,y:7,w:1,d:1,lvl:1,spent:250},{id:S.cz.nid++,t:'plant',x:6,y:6,w:1,d:1,lvl:1,spent:60}]});logIt('Bought a casino',-CZ_PRICE);sfx.win();hud(true);toast(`Welcome to ${S.cz.name}!`,'good');S.czView='tw';S.twSeen=1;R.tycoon()})}
  else if(view==='ph'&&!S.ph.owned){CV=phDemo();CZ.demo=true;const can=c.owned&&S.cash>=PH_PRICE;
   v.innerHTML=`${sw}<div class="czstage"><canvas id="czc"></canvas><div class="forsale">${c.owned?'For sale':'Casino owners only'}</div></div><section class="panel czbuy"><h2>The penthouse</h2><p>The top floor of your casino, all yours. It starts empty. Fill it with furniture, a hot tub, a piano and pets that roam around.</p><button class="btn acc big" id="phbuy" ${can?'':'disabled'}>${!c.owned?'Buy your casino first':can?`Buy it for ${money(PH_PRICE)}`:`Save up ${money(PH_PRICE-S.cash)} more`}</button></section>`;
   $('#phbuy').onclick=()=>ask('Buy the penthouse?',`${money(PH_PRICE)} comes out of your wallet. It's just for fun and doesn't earn money.`,'Buy it',()=>{if(S.cash<PH_PRICE)return;S.cash=r2(S.cash-PH_PRICE);Object.assign(S.ph,{owned:true,fl:phStart(),wl:{},items:[],pets:[],kind:'ph'});logIt('Bought the penthouse',-PH_PRICE);sfx.win();hud(true);toast('Welcome home!','good');R.tycoon()})}
@@ -2320,7 +2364,134 @@ function czDemo(){const fl={};for(let x=0;x<8;x++)for(let y=0;y<6;y++)fl[K(x,y)]
  ['v,5,0','v,5,2','h,5,3','h,6,3'].forEach(k=>V.wl[k]=1);V.wl['h,7,3']=2;V.wl['v,5,1']=1;
  [['slot',0,1],['slot',0,2],['vpk',0,3],['bjt',2,0],['rlt',2,3],['plant',0,0],['toilet',5,0],['toilet',6,0],['sink',7,0],['neon',4,5],['statue',7,5]].forEach(([t,x,y])=>{const it=CZM[t];V.items.push({t,x,y,w:it.w,d:it.d,lvl:1})});return V}
 function phDemo(){const V={kind:'ph',fl:phStart(),wl:{},items:[],pets:['dog','cat'],_elev:'v,0,3'};[['psofa',2,4],['ctab',3,3],['tv',2,1],['rug',2,2],['bed',6,0],['plant',0,0],['piano',6,4],['tub',4,5]].forEach(([t,x,y])=>{const it=CZM[t];V.items.push({t,x,y,w:it.w,d:it.d,lvl:1})});V.items=V.items.filter(o=>o.x+o.w<=9&&o.y+o.d<=7);return V}
-function czDot(){const d=$('#czdot');if(d)d.style.display=S.cz.owned&&S.cz.bank>=1?'block':'none'}
+/* ---------- 0.8.0 hotel tower (Fallout Shelter style) ---------- */
+const TW_MAXF=12,TW_BASEG=8,TW_LV=[0,1,1.6,2.4],TW_MERGE=[0,1,2.2,3.6],TW_GUEST=[0,5,8,12],TW_UPC=[0,1,2.5,5.5];
+const TWT={
+ slots:{sn:"Slots",n:'Slots hall',e:'🎰',c:'#8a2a40',cost:1000,r:15,st:'lk',need:0,k:'game',min:5},
+ suite:{sn:"Suites",n:'Hotel suites',e:'🛏️',c:'#3d4f8f',cost:1500,r:4,st:'ch',need:0,k:'suite',min:10},
+ bar:{sn:"Bar",n:'Bar',e:'🍸',c:'#7a4a1c',cost:1800,r:6,st:'ch',need:0,k:'mood',mood:12,min:8},
+ bj:{sn:"21 Pit",n:'Blackjack pit',e:'🃏',c:'#1f6b40',cost:2500,r:35,st:'sh',need:10,k:'game',min:6},
+ sec:{sn:"Guards",n:'Security office',e:'📹',c:'#3a4450',cost:3500,r:0,st:'sh',need:12,k:'sec'},
+ keno:{sn:"Keno",n:'Keno lounge',e:'🎱',c:'#25507f',cost:4000,r:52,st:'lk',need:18,k:'game',min:8},
+ buffet:{sn:"Buffet",n:'Buffet',e:'🍽️',c:'#8a6a1c',cost:4500,r:12,st:'ch',need:22,k:'mood',mood:20,min:10},
+ roul:{sn:"Roulette",n:'Roulette room',e:'🎡',c:'#6e1f2a',cost:6000,r:70,st:'lk',need:30,k:'game',min:10},
+ poker:{sn:"Hold'em",n:"Hold'em room",e:'♠️',c:'#174f3a',cost:10000,r:120,st:'sh',need:45,k:'game',min:12},
+ bacc:{sn:"Baccarat",n:'Baccarat salon',e:'💎',c:'#4a2a6e',cost:25000,r:280,st:'ch',need:80,k:'game',min:20}};
+const TW_ORDER=['slots','suite','bar','bj','sec','keno','buffet','roul','poker','bacc'];
+const STN={ch:'Charm',lk:'Luck',sh:'Sharp'};
+const TW_NAMES=['Rosa','Dusty','Big Mike','Lena','Vic','Marco','Jules','Tess','Benny','Ivy','Sal','Nadia','Otis','Gwen','Rico','Mae','Hank','Zoe','Lou','Pearl','Gus','Faye','Dex','Kit','Arlo','June','Moe','Cleo','Ray','Bea'];
+const TW_COL=['#e63946','#1d6fe0','#2bb673','#a24bd6','#ff8c1a','#14a3a8','#d4a017','#ff5fa2','#6c757d','#8d5a3b'];
+const TWS={build:null,iv:0,el:0,elv:0,sig:''};
+function twStaffNew(){const t=S.tw,st={ch:rand(1,3),lk:rand(1,3),sh:rand(1,3)},sp=pick(['ch','lk','sh']);st[sp]=Math.min(10,st[sp]+rand(2,4));
+ const used=new Set(t.staff.map(s=>s.n)),free=TW_NAMES.filter(n=>!used.has(n));return{id:t.nid++,n:free.length?pick(free):pick(TW_NAMES)+' '+(t.staff.length+1),c:pick(TW_COL),...st,lv:1,xp:0,r:null}}
+function twInit(){if(S.tw&&S.tw.v)return S.tw;S.tw={v:1,floors:1,rooms:[],staff:[],nid:1,last:Date.now(),name:''};const t=S.tw;
+ t.rooms.push({id:t.nid++,t:'slots',f:1,s:0,w:1,lvl:1,bank:0,spent:0,heat:0});const s=twStaffNew();s.lk=Math.max(s.lk,4);s.r=t.rooms[0].id;t.staff.push(s);return t}
+const twRoom=id=>S.tw.rooms.find(r=>r.id===id);
+const twStaffIn=r=>S.tw.staff.filter(s=>s.r===r.id);
+const twCap=()=>Math.min(40,3+S.tw.floors*2+S.tw.rooms.filter(r=>r.t==='suite').reduce((a,r)=>a+r.w,0));
+const twHire=()=>Math.round(400*Math.pow(1.4,Math.max(0,S.tw.staff.length-1)));
+const twFloorCost=()=>Math.round(1500*Math.pow(1.75,S.tw.floors-1)/50)*50;
+function twStats(){const t=S.tw;let guests=TW_BASEG,mood=TW_BASEG,demand=0,secRed=0,secPow=0;
+ for(const r of t.rooms){const T=TWT[r.t],sf=twStaffIn(r),stat=sf.reduce((a,s)=>a+s[T.st],0);
+  if(T.k==='suite')guests+=Math.round(r.w*TW_GUEST[r.lvl]*(1+stat/30));
+  if(T.k==='mood')mood+=Math.round(r.w*T.mood*TW_LV[r.lvl]*(1+stat/30));
+  if(T.k==='game')demand+=r.w*4;
+  if(T.k==='sec'){secRed+=r.w*.1*TW_LV[r.lvl];secPow+=sf.reduce((a,s)=>a+s.sh+s.lv,0)*.12}}
+ const occ=demand?Math.min(1,guests/demand):1,md=Math.min(1,mood/guests),mult=occ*(.6+.4*md);
+ const st={guests,demand,occ,mood:md,mult,secRed:Math.min(.6,secRed),secPow};let tot=0;for(const r of t.rooms){r._rate=twRate(r,st);tot+=r._rate}st.rate=tot;return st}
+function twRate(r,st){const T=TWT[r.t];if(!T.r)return 0;const stat=twStaffIn(r).reduce((a,s)=>a+s[T.st]+(s.lv-1)*.5,0);return T.r*TW_MERGE[r.w]*TW_LV[r.lvl]*(1+stat/20)*(T.k==='game'?st.mult:1)}
+const twBatch=r=>(r._rate||0)*(TWT[r.t].min||10)/60;
+const twCapOf=r=>(r._rate||0)*3;/* trays hold up to three hours */
+function twTick(online){const t=S.tw;if(!t)return 0;const now=Date.now();let dt=Math.max(0,(now-(t.last||now))/1000);t.last=now;if(!dt)return 0;const st=twStats();let got=0;
+ for(const r of t.rooms){if(r.inc){if(online){const pw=twStaffIn(r).reduce((a,s)=>a+s.sh+s.lv,0)*.4+st.secPow;if(pw>0){r.inc.hp-=pw*Math.min(dt,2);if(r.inc.hp<=0){const k=r.inc.k;r.inc=null;twStaffIn(r).forEach(s=>twXp(s,2,r));toast(`${TWT[r.t].n}: ${k} handled`,'good')}}}continue}
+  if(r._rate>0){const before=r.bank;r.bank=Math.min(twCapOf(r),r.bank+r._rate/3600*dt);got+=r.bank-before}
+  if(r.heat>0)r.heat=Math.max(0,r.heat-dt/300);
+  if(online&&dt<5&&TWT[r.t].k!=='sec'&&Math.random()<dt/1500*(1-st.secRed))twIncident(r)}
+ return got}
+const TW_INC={game:['Card counter','Sore loser','Machine jam','Drunk brawl'],suite:['Noisy party','Flooded bathroom'],mood:['Bar fight','Spilled tray'],slots:['Machine jam','Drunk brawl'],keno:['Ticket mix-up','Drunk brawl']};
+function twIncident(r){const T=TWT[r.t],l=TW_INC[r.t]||TW_INC[T.k]||TW_INC.game;r.inc={k:pick(l),hp:25+r.f*6,max:25+r.f*6};sfx.lose&&sfx.lose();if(TWS.el)twDraw()}
+function twXp(s,n,r){s.xp+=n;if(s.xp>=s.lv*4&&s.lv<10){s.xp=0;s.lv++;const k=r?TWT[r.t].st:pick(['ch','lk','sh']);if(s[k]<10)s[k]++;toast(`${s.n} reached level ${s.lv}! ${STN[k]} ${s[k]}`,'good')}}
+function twCollect(r,quiet){const a=fl2(r.bank);if(a<.01)return 0;r.bank=r2(r.bank-a);S.cash=r2(S.cash+a);twStaffIn(r).forEach(s=>twXp(s,1,r));if(!quiet){logIt(TWT[r.t].n,a);sfx.win();hud(true);twPop(r,'+'+money(a))}return a}
+function twPop(r,txt){const el=TWS.el&&TWS.el.querySelector(`[data-r="${r.id}"]`);if(!el)return;const p=document.createElement('em');p.className='twpop';p.textContent=txt;el.appendChild(p);setTimeout(()=>p.remove(),1100)}
+const twSide=s=>s<3?0:1;
+function twAt(f,s){return S.tw.rooms.find(r=>r.f===f&&s>=r.s&&s<r.s+r.w)}
+function twBuild(type,f,s){const T=TWT[type],t=S.tw;if(twAt(f,s))return;const st=twStats();if(st.guests<T.need)return toast(`Needs ${T.need} guests. Build hotel suites`,'bad');
+ const L=s-1>=0&&twSide(s-1)===twSide(s)?twAt(f,s-1):null,Rr=s+1<6&&twSide(s+1)===twSide(s)?twAt(f,s+1):null;
+ let tgt=null;const ok=x=>x&&x.t===type&&!x.inc;if(ok(L)&&ok(Rr)&&L.lvl===Rr.lvl&&L.w+Rr.w+1<=3)tgt='both';else if(ok(L)&&L.w<3)tgt=L;else if(ok(Rr)&&Rr.w<3)tgt=Rr;
+ const lvl=tgt==='both'?L.lvl:tgt?tgt.lvl:1,cost=Math.round(T.cost*TW_UPC[lvl]);if(S.cash<cost)return toast(`You need ${money(cost-S.cash)} more`,'bad');
+ S.cash=r2(S.cash-cost);
+ if(tgt==='both'){L.w+=1+Rr.w;L.spent+=cost+Rr.spent;L.bank+=Rr.bank;t.staff.forEach(x=>{if(x.r===Rr.id)x.r=L.id});t.rooms=t.rooms.filter(x=>x!==Rr);toast(`Merged into a ${L.w}-wide ${T.n}`,'good')}
+ else if(tgt){if(tgt===Rr)tgt.s=s;tgt.w++;tgt.spent+=cost;toast(`${T.n} is now ${tgt.w} wide`,'good')}
+ else{t.rooms.push({id:t.nid++,t:type,f,s,w:1,lvl:1,bank:0,spent:cost,heat:0});toast(`${T.n} built`,'good')}
+ logIt('Tower: '+T.n,-cost);sfx.win();hud(true);save();twDraw()}
+function twUpCost(r){return r.lvl>=3?0:Math.round(TWT[r.t].cost*r.w*(r.lvl===1?1.5:3))}
+const twRushOdds=r=>{const ch=twStaffIn(r).reduce((a,s)=>a+s.ch,0);return Math.max(.1,Math.min(.85,.3+.15*Math.floor(r.heat||0)-ch*.015))};
+function twRush(r){if(r.inc||!(r._rate>0))return;const f=twRushOdds(r);r.heat=(r.heat||0)+1;if(Math.random()<f){twIncident(r);toast('Rush failed! Trouble in the room','bad')}else{const b=twBatch(r)*2;r.bank=Math.min(twCapOf(r),r.bank+b);sfx.win();toast(`Rushed! ${money(fl2(b))} ready`,'good')}save();twDraw()}
+function twDraw(){if(!TWS.el)return;const st=twStats(),t=S.tw,v=TWS.el;
+ const fig=s=>`<i class="twp" style="--d:${(4+(s.id%5)).toFixed(1)}s;--o:${(s.id*37%50)}%">${pplSVG(s.c)}</i>`;
+ const roomHTML=r=>{const T=TWT[r.t],sf=twStaffIn(r),col=r.s<3?r.s+1:r.s+2,ready=r._rate>0&&r.bank>=Math.max(.01,twBatch(r)),pr=r._rate>0?Math.min(1,r.bank/Math.max(.01,twBatch(r))):0;
+  return `<button class="twr lv${r.lvl} w${r.w} ${r.inc?'inc':''}" data-r="${r.id}" style="grid-column:${col}/span ${r.w};--c:${T.c}"><span class="twi">${Array.from({length:r.w*2},()=>`<b>${T.e}</b>`).join('')}</span><span class="twst">${sf.map(fig).join('')}</span><span class="twn">${r.w===1?T.sn:T.n}${r.lvl>1?` <small>Lv ${r.lvl}</small>`:''}</span>${r._rate>0?`<i class="twpg"><b style="width:${(pr*100).toFixed(0)}%"></b></i>`:''}${ready&&!r.inc?`<em class="twbub" data-c="${r.id}">${money(fl2(r.bank))}</em>`:''}${r.inc?`<span class="twinc">🚨 ${r.inc.k}<i><b style="width:${Math.max(0,r.inc.hp/r.inc.max*100).toFixed(0)}%"></b></i></span>`:''}</button>`};
+ const empty=(f,s)=>`<button class="twe ${TWS.build?'can':''}" data-f="${f}" data-s="${s}" style="grid-column:${s<3?s+1:s+2}">${TWS.build?'+':''}</button>`;
+ let rows='';const ph=S.ph&&S.ph.owned;
+ rows+=`<div class="twfl twroof"><button class="twph ${ph?'own':''}" data-go2="ph"><span>${ph?'🛋️ 🎹 🐶':'🔒&#xFE0E;'}</span><b>Penthouse</b><small>${ph?'Your place up top':'For sale'}</small></button></div>`;
+ if(t.floors<TW_MAXF)rows+=`<div class="twfl twadd"><button class="btn sm" id="twaddf">Build floor ${t.floors+1} · ${money(twFloorCost())}</button></div>`;
+ for(let f=t.floors;f>=1;f--){let cells='';for(let s=0;s<6;s++){const r=twAt(f,s);if(r){if(r.s===s)cells+=roomHTML(r)}else cells+=empty(f,s)}rows+=`<div class="twfl" data-fl="${f}">${cells}<span class="twsh" style="grid-column:4">${f}</span></div>`}
+ rows+=`<div class="twfl twg"><button class="twr twlob" data-go2="cz" style="grid-column:1/span 3;--c:#1d5c3a"><span class="twi"><b>🎰</b><b>🪴</b><b>🎲</b></span><span class="twn">Lobby</span>${S.cz.bank>=1?`<em class="twbub">${money(fl2(S.cz.bank))}</em>`:''}</button><span class="twsh" style="grid-column:4"></span><button class="twr twdesk" id="twdesk" style="grid-column:5/span 3;--c:#5a3a22"><span class="twi"><b>🛎️</b><b>🗝️</b></span><span class="twn">Front desk · Staff</span></button></div>`;
+ const sig=JSON.stringify([t.floors,!!TWS.build,t.rooms.map(r=>[r.id,r.t,r.f,r.s,r.w,r.lvl,!!r.inc,twStaffIn(r).map(s=>s.id)]),ph,S.cz.bank>=1]);
+ const sc=$('#twsc',v),keep=sc?sc.scrollTop:null,fromBottom=sc?sc.scrollHeight-sc.scrollTop:0;
+ if(sig!==TWS.sig||!sc){TWS.sig=sig;$('#twbody',v).innerHTML=`<div class="twsc" id="twsc"><div class="twsign">${esc(S.cz.name||'Your Casino')}</div><div class="tower" id="twtower">${rows}<i class="twcar" id="twcar"></i></div><div class="twstreet"></div></div>`;const n=$('#twsc',v);n.scrollTop=keep===null?n.scrollHeight:n.scrollHeight-fromBottom;twBind();const c=$('#twcar',v),g=$('.twg',v);if(c&&g){c.style.transition='none';c.style.transform=`translateY(${g.offsetTop+4}px)`;void c.offsetWidth;c.style.transition=''}}
+ else twLive(st);
+ $('#twh',v).innerHTML=`<span>👥 ${st.guests} guests${st.occ<1?` <small class="twbad">need ${st.demand}</small>`:''}</span><span>😊 ${Math.round(st.mood*100)}%</span><span>🧑‍💼 ${t.staff.length}/${twCap()}</span><span class="twrate">${money2(st.rate)}/hr</span>`;
+ const bb=$('#twbuild',v);if(bb){bb.classList.toggle('acc',!!TWS.build);bb.textContent=TWS.build?`Placing ${TWT[TWS.build].n} · Done`:'Build'}}
+function twLive(st){const v=TWS.el;for(const r of S.tw.rooms){const el=v.querySelector(`[data-r="${r.id}"]`);if(!el)continue;const pg=el.querySelector('.twpg b');const b=twBatch(r);if(pg)pg.style.width=(Math.min(1,r.bank/Math.max(.01,b))*100).toFixed(0)+'%';
+  let bub=el.querySelector('.twbub');const ready=r._rate>0&&r.bank>=Math.max(.01,b)&&!r.inc;if(ready){if(!bub){bub=document.createElement('em');bub.className='twbub';bub.dataset.c=r.id;el.appendChild(bub)}bub.textContent=money(fl2(r.bank))}else if(bub)bub.remove();
+  if(r.inc){const h=el.querySelector('.twinc i b');if(h)h.style.width=Math.max(0,r.inc.hp/r.inc.max*100).toFixed(0)+'%'}}}
+function twBind(){const v=TWS.el;
+ $$('.twe',v).forEach(b=>b.onclick=()=>{if(!TWS.build)return twBuildSheet();twBuild(TWS.build,+b.dataset.f,+b.dataset.s)});
+ $$('.twr[data-r]',v).forEach(b=>b.onclick=e=>{const r=twRoom(+b.dataset.r);if(!r)return;if(e.target.closest('.twbub')){twCollect(r);save();twDraw();return}twSheet(r)});
+ $$('[data-go2]',v).forEach(b=>b.onclick=e=>{if(b.dataset.go2==='cz'&&e.target.closest('.twbub')){const a=fl2(S.cz.bank);S.cz.bank=r2(S.cz.bank-a);S.cash=r2(S.cash+a);logIt('Casino vault',a);sfx.win();hud(true);toast(`Collected ${money(a)} from the lobby vault`,'good');save();TWS.sig='';twDraw();return}cleanup();S.czView=b.dataset.go2;sfx.tap();R.tycoon()});
+ const af=$('#twaddf',v);if(af)af.onclick=()=>{const c=twFloorCost();ask(`Build floor ${S.tw.floors+1}?`,`${money(c)} adds a new floor with 6 empty room spaces.`,'Build it',()=>{if(S.cash<c)return toast(`You need ${money(c-S.cash)} more`,'bad');S.cash=r2(S.cash-c);S.tw.floors++;logIt('Tower: new floor',-c);sfx.win();hud(true);save();twDraw()})};
+ $('#twdesk',v).onclick=twStaffModal}
+function twBuildSheet(){const st=twStats();modal(`<h3>Build a room</h3><p class="muted" style="font-size:13px;margin:-4px 0 8px">Pick one, then tap an empty space. Build next to the same room to merge it (up to 3 wide). Merged rooms earn more.</p><div class="twlist">${TW_ORDER.map(k=>{const T=TWT[k],lock=st.guests<T.need;return `<button class="twli ${lock?'lock':''}" data-b="${k}" ${lock?'disabled':''}><span class="twle" style="--c:${T.c}">${T.e}</span><span><b>${T.n}</b><small>${lock?`Needs ${T.need} guests`:twWhat(k)}</small></span><em>${money(T.cost)}</em></button>`}).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" data-x>Close</button></div>`);
+ $$('[data-b]',$('#mbox')).forEach(b=>b.onclick=()=>{TWS.build=b.dataset.b;closeModal();sfx.tap();toast('Tap an empty space to build');twDraw()})}
+function twWhat(k){const T=TWT[k];return T.k==='game'?`${money2(T.r)}/hr per space · ${STN[T.st]}`:T.k==='suite'?`+${TW_GUEST[1]} guests per space · ${STN[T.st]}`:T.k==='mood'?`Keeps ${T.mood} guests happy per space · ${STN[T.st]}`:`Fewer incidents, guards help everywhere · ${STN[T.st]}`}
+function twStatBars(s,hi){return ['ch','lk','sh'].map(k=>`<span class="twsb ${k===hi?'hi':''}"><small>${STN[k].slice(0,2).toUpperCase()}</small><i><b style="width:${s[k]*10}%"></b></i>${s[k]}</span>`).join('')}
+function twSheet(r){twStats();const T=TWT[r.t],sf=twStaffIn(r),slots=r.w*2,up=twUpCost(r),odds=twRushOdds(r),fix=Math.max(25,Math.round(twBatch(r)*3));
+ const pw=sf.reduce((a,s)=>a+s.sh+s.lv,0)+twStats().secPow;
+ modal(`<h3>${T.e} ${T.n} <small class="muted">Lv ${r.lvl} · ${r.w} wide</small></h3>
+ <p class="muted" style="font-size:13px;margin:-2px 0 8px">${T.k==='game'||r._rate>0?`Earns ${money2(r._rate)}/hr · fills every ${T.min} min · `:''}${twWhat(r.t).split(' · ')[0]}. ${STN[T.st]} staff work best here.</p>
+ ${r.inc?`<div class="twalert">🚨 <b>${r.inc.k}</b>. ${pw>0?'Your staff are handling it.':'Nobody here can handle it. Assign staff or pay to sort it out.'}${pw>0?'':`<button class="btn sm red" id="twfix">Pay ${money(fix)}</button>`}</div>`:''}
+ <div class="twsl">${sf.map(s=>`<div class="twsr"><span class="twav">${pplSVG(s.c)}</span><span><b>${esc(s.n)}</b> <small>Lv ${s.lv}</small><span class="twsbs">${twStatBars(s,T.st)}</span></span><button class="mini" data-un="${s.id}" aria-label="Remove">✕</button></div>`).join('')}${sf.length<slots?`<button class="btn sm" id="twas">+ Assign staff (${sf.length}/${slots})</button>`:''}</div>
+ <div class="row" style="margin-top:10px;flex-wrap:wrap">${r._rate>0&&!r.inc?`<button class="btn" id="twrush">Rush · ${Math.round(odds*100)}% risk</button>`:''}${up?`<button class="btn acc" id="twup">Upgrade · ${money(up)}</button>`:''}</div>
+ <div class="row" style="margin-top:8px"><button class="btn red" id="twsell">Sell</button><button class="btn" data-x>Close</button></div>`);
+ const m=$('#mbox');$$('[data-un]',m).forEach(b=>b.onclick=()=>{const s=S.tw.staff.find(x=>x.id===+b.dataset.un);if(s)s.r=null;save();twDraw();twSheet(r)});
+ const as=$('#twas',m);if(as)as.onclick=()=>twAssign(r);
+ const ru=$('#twrush',m);if(ru)ru.onclick=()=>{closeModal();twRush(r)};
+ const fx=$('#twfix',m);if(fx)fx.onclick=()=>{if(S.cash<fix)return toast(`You need ${money(fix-S.cash)} more`,'bad');S.cash=r2(S.cash-fix);r.inc=null;logIt('Tower: fixed trouble',-fix);hud(true);closeModal();save();twDraw()};
+ const ub=$('#twup',m);if(ub)ub.onclick=()=>{if(S.cash<up)return toast(`You need ${money(up-S.cash)} more`,'bad');S.cash=r2(S.cash-up);r.lvl++;r.spent+=up;logIt(`Tower: ${T.n} to Lv ${r.lvl}`,-up);sfx.win();hud(true);save();closeModal();toast(`${T.n} upgraded to level ${r.lvl}`,'good');twDraw()};
+ $('#twsell',m).onclick=()=>{const back=Math.round(r.spent/2);ask(`Sell ${T.n}?`,`You get ${money(back)} back, half of what you put in. Staff go back to the front desk.${r.bank>=.01?` The ${money(fl2(r.bank))} inside is collected first.`:''}`,'Sell',()=>{twCollect(r,true);S.cash=r2(S.cash+back);S.tw.staff.forEach(s=>{if(s.r===r.id)s.r=null});S.tw.rooms=S.tw.rooms.filter(x=>x!==r);logIt('Tower: sold '+T.n,back);hud(true);save();twDraw()},true)}}
+function twAssign(r){const T=TWT[r.t],list=[...S.tw.staff].filter(s=>s.r!==r.id).sort((a,b)=>(a.r===null?0:1)-(b.r===null?0:1)||b[T.st]-a[T.st]);
+ if(!list.length){modal(`<h3>No staff free</h3><p class="muted">Hire more at the front desk on the ground floor.</p><div class="row" style="margin-top:10px"><button class="btn" data-x>Close</button><button class="btn acc" id="twgo">Front desk</button></div>`);$('#twgo').onclick=twStaffModal;return}
+ modal(`<h3>Assign to ${T.n}</h3><p class="muted" style="font-size:13px;margin:-4px 0 8px">Best ${STN[T.st]} first.</p><div class="twsl">${list.map(s=>{const w=s.r?twRoom(s.r):null;return `<button class="twsr pick" data-a="${s.id}"><span class="twav">${pplSVG(s.c)}</span><span><b>${esc(s.n)}</b> <small>Lv ${s.lv}${w?' · in '+TWT[w.t].n:' · free'}</small><span class="twsbs">${twStatBars(s,T.st)}</span></span></button>`}).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" id="twbk">Back</button></div>`);
+ $('#twbk').onclick=()=>twSheet(r);$$('[data-a]',$('#mbox')).forEach(b=>b.onclick=()=>{const s=S.tw.staff.find(x=>x.id===+b.dataset.a);if(twStaffIn(r).length>=r.w*2)return;s.r=r.id;sfx.chip();save();twDraw();twSheet(r)})}
+function twStaffModal(){const t=S.tw,cost=twHire(),full=t.staff.length>=twCap();
+ modal(`<h3>Staff <small class="muted">${t.staff.length}/${twCap()}</small></h3><p class="muted" style="font-size:13px;margin:-4px 0 8px">Charm helps suites, bars and the baccarat salon. Luck helps slots, keno and roulette. Sharp helps blackjack, Hold'em and security, and handles trouble. Staff level up as they work.</p>
+ <button class="btn acc" id="twhire" style="width:100%" ${full?'disabled':''}>${full?'Staff is full. More floors and suites raise it':`Hire someone new · ${money(cost)}`}</button>
+ <div class="twsl" style="margin-top:8px">${t.staff.map(s=>{const w=s.r?twRoom(s.r):null;return `<div class="twsr"><span class="twav">${pplSVG(s.c)}</span><span><b>${esc(s.n)}</b> <small>Lv ${s.lv} · ${w?TWT[w.t].n:'Free'}</small><span class="twsbs">${twStatBars(s)}</span></span><button class="mini" data-fire="${s.id}" aria-label="Let go">✕</button></div>`}).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" data-x>Close</button></div>`);
+ const m=$('#mbox');$('#twhire',m).onclick=()=>{if(S.cash<cost)return toast(`You need ${money(cost-S.cash)} more`,'bad');S.cash=r2(S.cash-cost);const s=twStaffNew();t.staff.push(s);logIt('Tower: hired '+s.n,-cost);sfx.win();hud(true);save();twDraw();twStaffModal();const best=['ch','lk','sh'].sort((a,b)=>s[b]-s[a])[0];toast(`${s.n} joined. Best at ${STN[best]}`,'good')};
+ $$('[data-fire]',m).forEach(b=>b.onclick=()=>{const s=t.staff.find(x=>x.id===+b.dataset.fire);ask(`Let ${esc(s.n)} go?`,'They leave for good. Hiring again costs the going rate.','Let go',()=>{t.staff=t.staff.filter(x=>x!==s);save();twDraw();twStaffModal()},true)})}
+function twView(v,sw,bindSw){const t=twInit();twTick(false);TWS.build=null;TWS.sig='';
+ v.innerHTML=`${sw}<div class="twh" id="twh"></div><div class="twbody" id="twbody"></div><div class="twbar"><button class="btn" id="twbuild">Build</button><button class="btn" id="twstaff">Staff</button><button class="btn acc" id="twall">Collect all</button></div>`;
+ TWS.el=v;bindSw();twDraw();
+ $('#twbuild',v).onclick=()=>{if(TWS.build){TWS.build=null;twDraw()}else twBuildSheet()};
+ $('#twstaff',v).onclick=twStaffModal;
+ $('#twall',v).onclick=()=>{twTick(true);let a=0;S.tw.rooms.forEach(r=>{if(!r.inc)a+=twCollect(r,true)});if(a<.01)return toast('Nothing ready yet');logIt('Tower rooms',a);sfx.win();hud(true);toast(`Collected ${money(a)}`,'good');save();TWS.sig='';twDraw()};
+ clearInterval(TWS.iv);let n=0;TWS.iv=setInterval(()=>{twTick(true);czTick();twDraw();if(++n%20===0)save()},500);
+ const mv=TWS.mv=()=>{const c=$('#twcar',v),tw=$('#twtower',v);if(!c||!tw)return;const fl=$$('.twfl[data-fl],.twg',tw);const f=pick(fl);c.style.transform=`translateY(${f.offsetTop+4}px)`};clearInterval(TWS.elv);TWS.elv=setInterval(mv,2600);setTimeout(mv,50);
+ onClean(()=>{clearInterval(TWS.iv);clearInterval(TWS.elv);TWS.el=0;TWS.build=null;save()})}
+const twReady=()=>!!(S.tw&&S.tw.rooms.some(r=>!r.inc&&r.bank>=.01&&r.bank>=twBatch(r)));
+
+function czDot(){const d=$('#czdot');if(d)d.style.display=S.cz.owned&&(S.cz.bank>=1||twReady())?'block':'none'}
 
 
 /* ---------- theme particles (snow, bats, petals, bubbles, rain, embers) ---------- */

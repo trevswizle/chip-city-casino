@@ -2,6 +2,17 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.8.0
+My casino is now a hotel tower, Fallout Shelter style:
+- Side view of your tower: the Lobby (your old tile casino) and the Front desk are on the ground, the penthouse is on top, and there's an elevator up the middle.
+- Build floors (6 room spaces each, up to 12 floors) and rooms: Slots hall, Hotel suites, Bar, Blackjack pit, Security office, Keno lounge, Buffet, Roulette room, Hold'em room, Baccarat salon.
+- Build the same room next to itself to merge it (up to 3 wide). Merged rooms earn more. Rooms upgrade to level 3.
+- Rooms fill with cash over time (trays hold 3 hours). Tap the coin bubble or Collect all.
+- Guests come from hotel suites and gaming rooms need them. Bars and buffets keep guests happy. New room types unlock with more guests.
+- Hire staff with Charm, Luck and Sharp. Assign them to rooms where their best stat counts. Staff level up as they work.
+- Trouble happens: card counters, brawls, machine jams. Staff with Sharp handle it, security helps everywhere, or pay to sort it out.
+- Rush a room for an instant payout, with a risk of trouble.
+
 ## 0.7.4
 After-hours jobs eased to a middle ground between 0.5.5 and 0.5.6:
 - Pickpocket: guests walk a bit slower, longer warnings, fewer surprise turns, bigger wallet target.
