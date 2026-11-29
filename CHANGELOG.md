@@ -2,6 +2,12 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.4.1
+- My casino income cut by another 10× (100× lower than 0.3.0). Jobs are the main early income; the casino is a long-term investment.
+- Casino earnings shown per hour instead of per minute.
+- Poker amounts drop .00 on whole dollars.
+- Dice icon redrawn so the dice don't overlap.
+
 ## 0.4.0
 - Poker reworked as Texas Hold'em against three computer players.
 - Five tables with different buy-ins and blinds: Penny lounge ($20), Main floor ($100), High stakes ($1,000), Whale room ($10,000), Legends table ($100,000).
