@@ -2,6 +2,10 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.6.2
+- My casino: Move entrance tool in the Land tab. Tap any empty tile on the front or right edge; guests spawn there and the red carpet and posts follow it.
+- Dev tools: +$1,000,000,000 cash button.
+
 ## 0.6.1
 - Land: new Sell land tool (empty edge tiles, half price back; can't cut the casino in two or sell the entrance).
 - Menu: Start fresh (casino back to an empty 6×6, items and extra land sold at half) and Clear the penthouse.
