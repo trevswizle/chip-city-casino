@@ -2,6 +2,14 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.4.0
+- Poker reworked as Texas Hold'em against three computer players.
+- Five tables with different buy-ins and blinds: Penny lounge ($20), Main floor ($100), High stakes ($1,000), Whale room ($10,000), Legends table ($100,000).
+- Two hole cards, then the flop (3), turn (1) and river (1) with a betting round each. Fold, check, call, or raise (min, half pot, pot, all in).
+- Side pots, split pots and showdowns; your best hand is named as the cards come out.
+- Poker hands chart from royal flush down to high card.
+- Leaving the table cashes your stack back into chips and records the session in your stats.
+
 ## 0.3.1
 - My casino earns 10 times slower (every game item's income cut to a tenth).
 
