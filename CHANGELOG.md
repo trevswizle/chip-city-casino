@@ -2,6 +2,16 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.5.6
+After-hours jobs are much harder:
+- Pickpocket: you must tap the wallet itself, guests move faster, warnings are shorter, and about 1 in 3 guests sometimes turns with no warning.
+- Car parts: parts take about 70% longer to unscrew, progress slips back when you let go, the camera turns more often and sometimes without warning or with fake-outs.
+- Smuggling: you walk slower, the guard turns more often with shorter warnings, fake-outs and occasional sudden turns.
+- Fake chips: six chips per round, subtler flaws (7 vs 8 edge stripes, slightly off colors), less time, and two wrong tosses gets you caught. Pay $10 per fake.
+- Card counting: more cards, faster flashes, answer choices closer together, and the pit boss throws you out after 2 wrong counts.
+- Slot hacking: six wires, longer patterns, faster playback.
+- Safe cracking: each number must be dialed in the right direction (right, left, right), the listen meter is jumpy and peaks near the number, one wrong number trips the alarm, and the shift is 60 seconds.
+
 ## 0.5.5
 - Keno reworked so fewer picks pay more: four numbers are drawn instead of ten. 1 pick pays 10× on a hit; 2 picks pay 3× / 50×; 3 picks 1.8× / 18× / 250×; 4 picks up to 1,000×. With more picks you hit more often (even 1 hit pays) but for less. Return stays about 92–100%.
 - Draw is slower (one ball every 0.45s) with a win sound on each hit.
