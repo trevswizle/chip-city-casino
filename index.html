@@ -411,7 +411,7 @@ input[type=range]{height:36px;margin:2px 0}
 .board2{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(3,36px) 32px 32px;gap:3px;padding:6px;margin-top:10px;border-radius:14px;background:var(--felt);border:var(--rail);box-shadow:var(--feltx)}
 .board2 .bs{min-height:0;padding:0;border-radius:5px;font-size:13px}
 .board2 .bs .amt{top:-6px;right:-4px;font-size:10px;padding:0 4px;border-width:1px}
-.rchips{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px}.chipsel.rchips button{width:44px;height:44px;font-size:13px}
+.rchips{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px}.chipsel.rchips button{width:44px;height:44px;font-size:12px;letter-spacing:-.3px}
 .rctl{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;margin-top:10px}
 @media(min-width:700px){.rtop{grid-template-columns:240px 1fr}.board2{grid-template-rows:repeat(3,46px) 40px 40px}.board2 .bs{font-size:16px}}
 /* mines keycaps */
@@ -618,7 +618,18 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .pklobby{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
 .pktbl{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:calc(var(--r) + 4px);border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;flex:1 1 0;min-height:58px;max-height:96px}
 .pktbl b{display:block;font:var(--hw) 18px/1.15 var(--hf)}.pktbl small{color:var(--muted);font-size:13px}.pktbl.off{opacity:.45}
-.pkchip{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:900 13px/1 system-ui;color:#fff;background:var(--c);border:4px dashed rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.pkchip{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:900 11px/1 system-ui;letter-spacing:-.3px;color:#fff;background:var(--c);border:4px dashed rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+/* 0.7.3 casino chips: edge stripes, inner ring, gloss, thick edge */
+.chipico,.pchip,.pkchip,.bigchip,.chipsel button{position:relative;isolation:isolate;border:2px solid rgba(0,0,0,.28);box-shadow:inset 0 -3px 5px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.25),0 3px 0 rgba(0,0,0,.45),0 6px 10px rgba(0,0,0,.3);text-shadow:0 1px 2px rgba(0,0,0,.75)}
+.cstack .pchip{position:absolute}
+.chipico::before,.pchip::before,.pkchip::before,.bigchip::before,.chipsel button::before,.chipico::after,.pchip::after,.pkchip::after,.bigchip::after,.chipsel button::after{content:'';position:absolute;inset:0;border-radius:50%;z-index:-1;pointer-events:none}
+.chipico::before,.pchip::before,.pkchip::before,.bigchip::before,.chipsel button::before{background:repeating-conic-gradient(from 8deg,rgba(255,255,255,.95) 0 20deg,transparent 20deg 45deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 73%,#000 74%);mask:radial-gradient(circle closest-side,transparent 0 73%,#000 74%)}
+.chipico::after,.pchip::after,.pkchip::after,.bigchip::after,.chipsel button::after{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 42%),radial-gradient(circle closest-side,rgba(0,0,0,.16) 0 62%,rgba(255,255,255,.85) 63% 68%,transparent 69%)}
+.chipico{width:18px;height:18px;border-width:1px;box-shadow:inset 0 -1px 2px rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.45)}
+.chipico::before{background:repeating-conic-gradient(rgba(255,255,255,.95) 0 22deg,transparent 22deg 60deg);-webkit-mask:radial-gradient(circle,transparent 0 56%,#000 57%);mask:radial-gradient(circle,transparent 0 56%,#000 57%)}
+.chipico::after{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%)}
+.chipsel button.on{box-shadow:inset 0 -3px 5px rgba(0,0,0,.3),0 0 0 3px var(--acc),0 0 14px var(--acc),0 6px 10px rgba(0,0,0,.35)}
+body[data-skin=medieval]:not(.haschip) .chipico::before,body[data-skin=medieval] .rchips button::before,body[data-skin=cyber]:not(.haschip) .chipico::before,body[data-skin=cyber] .rchips button::before,body[data-skin=cyber]:not(.haschip) .chipico::after,body[data-skin=cyber] .rchips button::after{display:none}
 .pkmin{text-align:right;font-size:11px;color:var(--muted);line-height:1.2}.pkmin b{font:800 15px var(--bf);color:var(--acc)}
 .felt.pkf{--h:clamp(46px,calc((var(--vh) - 560px)/2.6),78px);padding:8px;gap:4px;min-height:0;border-radius:min(var(--fr),26px);justify-content:space-between}
 .pkf .card,.pkf .ph{height:var(--h);width:calc(var(--h)*.7)}.pkf .cs{font-size:calc(var(--h)*.36)}.pkf .cr,.pkf .cr2{font-size:calc(var(--h)*.18)}
@@ -787,7 +798,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.7.2',APP_NOTES=['Classic style plays your new Classic casino theme','New music for every style with real-sounding instruments','16 new pieces of job gear'];
+const APP_VERSION='0.7.3',APP_NOTES=['Classic style plays your new Classic casino theme','New music for every style with real-sounding instruments','16 new pieces of job gear'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1322,7 +1333,7 @@ function pkHand(){PK.tm.forEach(clearTimeout);PK.tm=[];
  PK.seats.forEach((s,i)=>{if(s.bot&&s.stack<PK.t.bb){PK.seats[i]=pkBot(s);PK.seats[i].act='Just sat down'}});
  const me=PK.seats[0];if(me.stack<PK.t.bb){PK.phase='broke';PK.msg='You are out of chips at this table';return pkDraw()}
  PK.deck=deck(1);PK.board=[];PK.street=0;PK.win=[];PK.raiseOpen=false;PK.showAll=false;PK.raises=0;
- PK.seats.forEach(s=>Object.assign(s,{cards:[],bet:0,inv:0,fold:false,allin:false,acted:false,act:s.act==='Just sat down'?s.act:'',res:''}));
+ PK.seats.forEach(s=>Object.assign(s,{cards:[],ev:null,bet:0,inv:0,fold:false,allin:false,acted:false,act:s.act==='Just sat down'?s.act:'',res:''}));
  PK.btn=pkNext(PK.btn);const sb=pkNext(PK.btn),bb=pkNext(sb);pkPut(sb,PK.t.sb);PK.seats[sb].act='Small blind';pkPut(bb,PK.t.bb);PK.seats[bb].act='Big blind';
  PK.cur=PK.t.bb;PK.minR=PK.t.bb;DQ=[];for(let r=0;r<2;r++)for(let k=1;k<=4;k++){const s=PK.seats[(PK.btn+k)%4];const c=mk(PK.deck.pop());s.cards.push(c);DQ.push(c.id)}
  PK.turn=pkNext(bb);PK.msg='Cards are out';const T=animMs();pkDraw();pkLater(pkGo,T)}
@@ -1511,7 +1522,7 @@ onClean(()=>{if(DB.pend)DB.pend();clearTimeout(DB.fresh);if(DB.done){DB.done=0;d
 /* ---------- game list (add new games here) ---------- */
 const GAMES=[
 {id:'bj',min:5,name:'Blackjack',sub:'Beat the dealer to 21',art:()=>ART.bj,open:bjOpen},
-{id:'poker',min:20,name:'Poker',sub:"Texas Hold'em, 5 tables",art:()=>ART.vp,open:pkOpen},
+{id:'poker',min:20,name:"Texas Hold'em",sub:"Poker, 5 tables",art:()=>ART.vp,open:pkOpen},
 {id:'mines',min:5,name:'Mines',sub:'Find gems, dodge mines',art:()=>ART.mines,open:mnOpen},
 {id:'crash',min:5,name:crName,sub:()=>crT(1),art:()=>S.skin==='medieval'?ART.dragon:ART.crash,open:crOpen},
 {id:'plinko',min:1,name:'Plinko',sub:'Drop balls through pegs',art:()=>ART.plinko,open:plOpen},

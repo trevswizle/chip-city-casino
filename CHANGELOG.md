@@ -2,6 +2,11 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.7.3
+- Fix: winning when everyone folds no longer shows a hand name left over from the previous hand.
+- Poker renamed to Texas Hold'em on the floor.
+- New chip look everywhere: striped edge spots, inner ring, gloss and a thick edge.
+
 ## 0.7.2
 - Classy style now plays the new Classy casino theme track (normalized to -18 LUFS).
 
