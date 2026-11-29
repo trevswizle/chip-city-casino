@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chip City Casino</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Double Down Casino</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#063a22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Chip City">
+<meta name="apple-mobile-web-app-title" content="Double Down">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -449,7 +449,9 @@ body[data-skin=club] .mt:not(:disabled){box-shadow:inset 0 2px 0 rgba(255,255,25
 #v-cage .cagebox{flex:1 1 auto;justify-content:space-evenly;width:100%;margin-bottom:0}
 #v-cage .flow b{font-size:30px}#v-cage .inp.amt{min-height:64px;font-size:32px}#v-cage .qgrid .mini{min-height:50px}
 /* win/loss banner: blurred backdrop, no rays */
-.banner{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.banner.on{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* no double-tap or pinch zoom on the page (stops blurry, zoomed-in screens) */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}button,input,.kbr button,.padgrid button{touch-action:manipulation}
 .rays,.banner.win .rays{display:none!important}
 /* mines: tighter table corners so tiles never get clipped */
 .felt.mf{border-radius:min(var(--fr),30px);padding:16px}
@@ -531,7 +533,7 @@ body.kbon .modal{place-items:start center;padding-top:calc(24px + env(safe-area-
 <body data-skin="classic">
 <header class="top">
   <button class="hav" id="hav" aria-label="Your profile"></button>
-  <div class="brand"><span>Chip City</span><span id="badge"></span></div>
+  <div class="brand"><span>Double Down</span><span id="badge"></span></div>
   <button class="mbtn" id="mbtn" aria-label="Music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
   <div class="pill" title="Cash in your wallet"><small>Cash</small><span id="cash">$0</span></div>
   <div class="pill" title="Chips to play with"><span class="chipico"></span><span id="chips">0</span></div>
@@ -1343,6 +1345,7 @@ R.tycoon=()=>{const v=$('#v-tycoon');czTick();SEL=null;PLACE=null;DRAG=null;POPS
 function czDot(){const d=$('#czdot');if(d)d.style.display=S.cz.owned&&S.cz.bank>=1?'block':'none'}
 
 /* ---------- start ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.body.dataset.skin=S.skin;applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
 }

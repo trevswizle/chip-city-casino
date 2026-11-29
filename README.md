@@ -1,4 +1,4 @@
-# Chip City Casino
+# Double Down Casino
 
 A play-money casino app for your phone. No real money, ever.
 
@@ -13,7 +13,7 @@ A play-money casino app for your phone. No real money, ever.
 
 1. Open the GitHub Pages link for this repo in **Safari** on your iPhone.
 2. Tap **Share**, then **Add to Home Screen**.
-3. Open Chip City from your home screen. It runs full screen and works offline after the first visit.
+3. Open Double Down from your home screen. It runs full screen and works offline after the first visit.
 
 ## Files
 
