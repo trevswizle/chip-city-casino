@@ -2,6 +2,16 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.9.0
+My casino is all tower now:
+- The old tile lobby floor and the penthouse are removed. Existing players get the lobby vault back in full plus half of what they spent on lobby items, the penthouse and its furniture and pets.
+- No more Tower / Lobby / Penthouse tabs. My casino opens straight to the tower.
+- Rooms take up half a floor each (the size the lobby and front desk were), so each floor holds 2 rooms. Merging is gone. Old rooms are converted: on each side of a floor the biggest room stays and the rest are refunded in full.
+- Rooms are easier to tap: rounded cards with a border, name label, earnings and staff count, and a press effect. Every empty space shows "Build a room". Tap it to pick a room for that spot.
+- The ground floor has the Front desk (hire staff) plus a space for one room.
+- Rooms hold 4 staff. Room prices and earnings rebalanced for the bigger rooms.
+- Rename button under the tower.
+
 ## 0.8.0
 My casino is now a hotel tower, Fallout Shelter style:
 - Side view of your tower: the Lobby (your old tile casino) and the Front desk are on the ground, the penthouse is on top, and there's an elevator up the middle.
