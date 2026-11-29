@@ -2,6 +2,10 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.5.7
+- Leaving a gambling game never costs you: Poker returns what you put into the current hand along with your stack (no more 'fold and lose' prompt); Mines and Frog hop cash out at the current multiplier (or return the bet if you hadn't started); Rocket already cashed out; spinning games still finish and pay.
+- Jobs keep the confirm-and-warn prompt: quitting a shift early pays nothing.
+
 ## 0.5.6
 After-hours jobs are much harder:
 - Pickpocket: you must tap the wallet itself, guests move faster, warnings are shorter, and about 1 in 3 guests sometimes turns with no warning.
