@@ -2,6 +2,16 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.7.4
+After-hours jobs eased to a middle ground between 0.5.5 and 0.5.6:
+- Pickpocket: guests walk a bit slower, longer warnings, fewer surprise turns, bigger wallet target.
+- Car parts: parts unscrew faster, progress slips back half as fast, fewer fake-outs and surprise turns.
+- Smuggling: faster walk, longer gaps and warnings, fewer fake-outs and surprise turns.
+- Fake chips: more time per round, flaws a bit easier to spot, three wrong tosses before you are caught.
+- Card counting: fewer and slower cards, answer choices further apart, three wrong counts allowed.
+- Slot hacking: shorter patterns, slower playback.
+- Safe cracking: 75 seconds, calmer meter, one mistake allowed per safe.
+
 ## 0.7.3
 - Fix: winning when everyone folds no longer shows a hand name left over from the previous hand.
 - Poker renamed to Texas Hold'em on the floor.
