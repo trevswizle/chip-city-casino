@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.5.4
+- Strikes are tracked per after-hours job. Each job card shows its own three marks, and the fine only hits on the third strike at that same job. Old shared strikes were cleared.
+
 ## 0.5.3
 - Text selection and the long-press callout are now blocked on every element (not just buttons and job screens), fixing the highlight and Copy menu when holding items in My casino.
 
