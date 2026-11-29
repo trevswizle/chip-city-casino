@@ -2,6 +2,14 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.6.1
+- Land: new Sell land tool (empty edge tiles, half price back; can't cut the casino in two or sell the entrance).
+- Menu: Start fresh (casino back to an empty 6×6, items and extra land sold at half) and Clear the penthouse.
+- Walls: taller, thinner walls with baseboard, trim and posts at the ends, so hallways read as real walls; door frames have a gold threshold. New see-through walls button (under zoom) lowers all inside walls so you can see in.
+- Rugs can't be stacked on top of each other (furniture can still sit on a rug).
+- Rotated TV, aquarium (fish now swim along the tank), DJ booth, pool table, kitchen counter and bench draw correctly.
+- The casino name sign is drawn right after the back walls, so machines along the back wall sit in front of it.
+
 ## 0.6.0 — My casino overhaul
 - Tile world: casinos convert to a 24×24 lot with your current floor in the middle. Buy land one tile at a time in any direction (price rises slowly per tile).
 - Floors: paint tiles with carpets, marble, hardwood, restroom tile, an animated dance floor, VIP gold carpet or black velvet. Nicer floors add a little income.
