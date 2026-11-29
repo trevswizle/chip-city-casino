@@ -2,6 +2,12 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.0.1
+- After-hours jobs removed. The After hours section stays with a "Coming soon" card. Their 14 pieces of job gear were taken out of the Shop and refunded in full.
+- Bartender: fixed the drink ticket covering the whole screen (Scratch cards had a style with the same name).
+- Texas Hold'em: SB and BB markers on whoever posts the blinds, a "You post the small/big blind" message, and "Small blind · In: $1" under your cards.
+- Cage cashier: chip numbers are centered on the chips again.
+
 ## 1.0.0
 My casino is now passive, good-looking and customizable:
 - Staff, trouble and rushing are removed (half of hiring costs refunded). Every game room pays into one vault, even with the app closed. The vault holds 8 hours.

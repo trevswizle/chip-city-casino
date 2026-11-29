@@ -460,7 +460,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 .bhint{display:block;margin-top:10px;font-size:13px;color:var(--muted);font-weight:700}
 /* chips for the cashier job */
 .cstack{position:relative;width:calc(50px + (var(--n) - 1)*38px);height:56px}
-.cstack .pchip{position:absolute;left:calc(var(--i)*38px);top:0;place-items:center start;padding-left:6px;font-size:13px;box-shadow:-3px 2px 4px rgba(0,0,0,.45)}
+.cstack .pchip{position:absolute;left:calc(var(--i)*38px);top:0;place-items:center;padding-left:0;font-size:13px;box-shadow:-3px 2px 4px rgba(0,0,0,.45)}
 /* view change: fade only, so the shop's pinned tabs don't jump */
 @keyframes fade{from{opacity:0}}
 /* backdrop lives on its own fixed layer (smooth on iPhone) */
@@ -607,7 +607,7 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .whpick b{font-size:16px}.whpick small{font-size:10px;color:var(--muted)}.whpick button.on{border-color:var(--wc);background:var(--panel);background:color-mix(in srgb,var(--wc) 38%,var(--panel2));box-shadow:0 0 0 2px #fff,0 6px 14px rgba(0,0,0,.35);transform:translateY(-2px)}.whpick button.on small{color:var(--ink)}
 /* scratch */
 
-.ticket{position:absolute;inset:6px;max-width:440px;margin:0 auto;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,var(--acc),var(--acc2));box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.35)}
+.scticket{position:absolute;inset:6px;max-width:440px;margin:0 auto;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,var(--acc),var(--acc2));box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.35)}
 .tkhead{text-align:center;font:var(--hw) 18px/1 var(--hf);color:var(--acc-ink);letter-spacing:.5px}
 .tkgrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0;background:#fffdf5;border-radius:12px}
 .tkc{display:grid;place-items:center;margin:4px;border-radius:10px;background:#f1f1ee;background:color-mix(in srgb,var(--c) 14%,#fff)}
@@ -719,7 +719,7 @@ body[data-skin=medieval]:not(.haschip) .chipico::before,body[data-skin=medieval]
 .pseat{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px 4px;border-radius:14px;background:rgba(0,0,0,.25);border:2px solid transparent;transition:border-color .2s,opacity .2s;min-width:0}
 .pseat b{font-size:12px;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pst{font:800 12px var(--bf);opacity:.9;font-variant-numeric:tabular-nums}
 .pav{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 system-ui;color:#fff;border:2px solid rgba(255,255,255,.7)}
-.dbtn{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#111;font:900 10px/1 system-ui;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.5);vertical-align:middle}.pav .dbtn{position:absolute;right:-9px;bottom:-5px}
+.dbtn{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#111;font:900 10px/1 system-ui;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.5);vertical-align:middle}.pav .dbtn{position:absolute;right:-9px;bottom:-5px}.dbtn.bl{width:auto;padding:0 4px;border-radius:9px;background:#4fc3ff;color:#06233a;font-size:9px}.pav .dbtn.bl{right:auto;left:-11px}
 .pcards{display:flex;justify-content:center;margin:3px 0 1px}.pseat .card,.pseat .ph{--h:40px;height:40px;width:28px;border-radius:4px}.pseat .card .cs{font-size:14px}.pseat .card .cr{font-size:9px}.pseat .card .cr2{display:none}.pseat .card+.card{margin-left:-6px}
 .pact{font-size:11px;font-weight:800;color:var(--acc);text-align:center;line-height:1.15;min-height:1.15em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pbet{font:800 11px var(--bf);background:rgba(0,0,0,.45);border-radius:999px;padding:1px 7px;margin-top:1px;font-variant-numeric:tabular-nums}
@@ -880,11 +880,11 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='1.0.0',APP_NOTES=['My casino earns on its own now: one vault, one Collect button that shows exactly what you get','Rooms are drawn and get fancier at level 2 and 3. The sky follows your clock, day to night','Paint rooms, pick your building and sign color, and add rooftop features','Room combos and a 5-star rating boost income automatically'];
+const APP_VERSION='1.0.1',APP_NOTES=['After-hours jobs are gone for now, with new ones coming. Their job gear was refunded in full','Bartender: the drink ticket no longer covers the screen','Texas Hold\'em shows SB and BB markers and tells you when you post a blind','Cage cashier chip numbers are centered'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
-const RETIRED={hoodie:200,vest:600,leather:900,tux:3000,sequin:4500,gold:12000,robe:20000,cap:150,visor:250,fedora:500,cowboy:800,tophat:2000,crown:15000,stache:250,shades:300,phones:600,monocle:900,chain:1200};
+const RETIRED={g_pick2:2500,g_parts2:3000,g_smug2:3500,g_fake2:3500,g_count2:3000,g_hack2:4500,g_safe2:9000,g_pick:800,g_parts:1000,g_smug:1200,g_fake:1200,g_count:1000,g_hack:1500,g_safe:3000,hoodie:200,vest:600,leather:900,tux:3000,sequin:4500,gold:12000,robe:20000,cap:150,visor:250,fedora:500,cowboy:800,tophat:2000,crown:15000,stache:250,shades:300,phones:600,monocle:900,chain:1200};
 let S=DEF(),REFUND=0;
 try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw){S=Object.assign(DEF(),raw);S.stats=Object.assign(DEF().stats,raw.stats||{});S.cz=Object.assign(DEF().cz,raw.cz||{});S.gs=raw.gs||{};const e=raw.eq||{};S.eq={...DEFEQ};for(const k in DEFEQ)if(e[k])S.eq[k]=e[k];if(raw.owned&&raw.owned.includes('gold_chips')&&!raw.eq)S.eq.chip='gold_chips';S.owned=(S.owned||[]).filter(id=>{if(RETIRED[id]){REFUND+=RETIRED[id];return false}return true});S.cash=r2(S.cash+REFUND);delete S.look;delete S.xp}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -1416,9 +1416,9 @@ function pkHand(){PK.tm.forEach(clearTimeout);PK.tm=[];
  const me=PK.seats[0];if(me.stack<PK.t.bb){PK.phase='broke';PK.msg='You are out of chips at this table';return pkDraw()}
  PK.deck=deck(1);PK.board=[];PK.street=0;PK.win=[];PK.raiseOpen=false;PK.showAll=false;PK.raises=0;
  PK.seats.forEach(s=>Object.assign(s,{cards:[],ev:null,bet:0,inv:0,fold:false,allin:false,acted:false,act:s.act==='Just sat down'?s.act:'',res:''}));
- PK.btn=pkNext(PK.btn);const sb=pkNext(PK.btn),bb=pkNext(sb);pkPut(sb,PK.t.sb);PK.seats[sb].act='Small blind';pkPut(bb,PK.t.bb);PK.seats[bb].act='Big blind';
+ PK.btn=pkNext(PK.btn);const sb=pkNext(PK.btn),bb=pkNext(sb);PK.sbI=sb;PK.bbI=bb;pkPut(sb,PK.t.sb);PK.seats[sb].act='Small blind';pkPut(bb,PK.t.bb);PK.seats[bb].act='Big blind';
  PK.cur=PK.t.bb;PK.minR=PK.t.bb;DQ=[];for(let r=0;r<2;r++)for(let k=1;k<=4;k++){const s=PK.seats[(PK.btn+k)%4];const c=mk(PK.deck.pop());s.cards.push(c);DQ.push(c.id)}
- PK.turn=pkNext(bb);PK.msg='Cards are out';const T=animMs();pkDraw();pkLater(pkGo,T)}
+ PK.turn=pkNext(bb);PK.msg=sb===0?`You post the small blind (${mz(PK.t.sb)})`:bb===0?`You post the big blind (${mz(PK.t.bb)})`:'Cards are out';const T=animMs();pkDraw();pkLater(pkGo,T)}
 function pkGo(){if(PK.phase!=='hand')return;const live=pkLive();if(live.length===1)return pkEnd();
  const act=pkCanAct(),done=act.length===0||act.every(s=>s.acted&&r2(s.bet)>=r2(PK.cur))||(act.length===1&&r2(act[0].bet)>=r2(PK.cur));
  if(done)return pkStreet();
@@ -1455,7 +1455,7 @@ function pkAward(live){PK.phase='over';PK.turn=-1;const all=PK.seats.filter(s=>s
 function pkCash(label){PK.tm.forEach(clearTimeout);PK.tm=[];if(PK.phase==='lobby')return;const st=PK.seats[0]?PK.seats[0].stack:0,b=PK.buy;PK.phase='lobby';PK.seats=[];PK.buy=0;settle(b,st,{label,g:'poker'})}
 /* ---- drawing ---- */
 function pkSeat(s,i){const turn=PK.turn===i&&PK.phase==='hand',win=PK.win.includes(s),show=PK.showAll&&!s.fold;
- const D=PK.btn===i?'<em class="dbtn">D</em>':'';
+ const D=(PK.btn===i?'<em class="dbtn">D</em>':'')+(PK.phase==='hand'&&PK.sbI===i?'<em class="dbtn bl">SB</em>':PK.phase==='hand'&&PK.bbI===i?'<em class="dbtn bl">BB</em>':'');
  if(!s.bot)return '';return `<div class="pseat ${turn?'turn':''} ${s.fold?'fold':''} ${win?'win':''}"><div class="pav" style="background:${s.col}">${esc(s.name[0])}${D}</div><b>${esc(s.name)}</b><span class="pst">${mz(s.stack)}</span><div class="pcards">${s.cards.map(c=>cardHTML(c,!show)).join('')}</div><span class="pact">${s.res||s.act||(turn?'Thinking…':'&nbsp;')}</span>${s.bet>0?`<span class="pbet">${mz(s.bet)}</span>`:''}</div>`}
 function pkLobby(el){el.innerHTML=`<div class="pklobby grow"><p class="muted" style="margin:0 2px 6px">Pick a table. You buy in with chips and play Texas Hold'em against three other players. Leave any time to cash out your stack.</p>${PKT.map(t=>{const can=S.chips>=t.min;return `<button class="pktbl ${can?'':'off'}" data-pt="${t.id}"><span class="pkchip" style="${t.min>=1e5?'font-size:11px;letter-spacing:-.5px;':''}--c:${t.min>=1e5?'#111':t.min>=1e4?'#a24bd6':t.min>=1e3?'#1d6fe0':t.min>=100?'#2bb673':'#e63946'}">${t.min>=1e3?'$'+t.min/1e3+'K':mz(t.min)}</span><span><b>${t.name}</b><small>Blinds ${mz(t.sb)} / ${mz(t.bb)}</small></span><span class="pkmin">Buy in<br><b>${mz(t.min)}+</b></span></button>`}).join('')}</div>
 <button class="btn" id="pkhr" style="width:100%;margin-top:8px">Poker hands, best to worst</button><p class="note">Texas Hold'em. Everyone gets 2 cards. Bet, then 3 shared cards are dealt (the flop). Bet again, then a 4th (the turn), bet, then the 5th (the river) and a last round of betting. Best 5-card hand using your 2 cards and the 5 shared cards wins the pot. Fold to quit a hand, Check or Call to stay in, Raise to bet more.</p>`;
@@ -1468,7 +1468,7 @@ function pkDraw(){const el=$('#gbody');if(!el||CURG!=='poker')return;if(PK.phase
  const ev=me.cards.length&&!me.fold?pkEval([...me.cards,...PK.board]):null,T=animMs();
  el.innerHTML=`<div class="felt pkf grow"><div class="pseats">${[1,2,3].map(i=>pkSeat(PK.seats[i],i)).join('')}</div>
 <div class="pmid"><div class="pboard">${[0,1,2,3,4].map(k=>PK.board[k]?cardHTML(PK.board[k]):'<div class="ph"></div>').join('')}</div><div class="ppot">Pot <b>${mz(pot)}</b><span>${esc(t.name)} · ${mz(t.sb)}/${mz(t.bb)}</span></div><div class="tmsg" style="--vd:${T/1000}s">${esc(PK.msg)}</div></div>
-<div class="pme ${myTurn?'turn':''} ${PK.win.includes(me)?'win':''} ${me.fold?'fold':''}"><div class="pcards me">${me.cards.map(c=>cardHTML(c)).join('')}</div><div class="pmi"><b>${PK.btn===0?'<em class="dbtn">D</em> ':''}You · ${mz(me.stack)}</b><span class="phn">${me.res?me.res:ev&&PK.board.length?pkName(ev):me.cards.length?(me.cards[0].r===me.cards[1].r?'Pocket pair':'Your hole cards'):''}</span>${me.bet>0?`<span class="pbet">In: ${mz(me.bet)}</span>`:me.act?`<span class="pact">${esc(me.act)}</span>`:''}</div></div></div>
+<div class="pme ${myTurn?'turn':''} ${PK.win.includes(me)?'win':''} ${me.fold?'fold':''}"><div class="pcards me">${me.cards.map(c=>cardHTML(c)).join('')}</div><div class="pmi"><b>${PK.btn===0?'<em class="dbtn">D</em> ':''}${PK.phase==='hand'&&PK.sbI===0?'<em class="dbtn bl">SB</em> ':PK.phase==='hand'&&PK.bbI===0?'<em class="dbtn bl">BB</em> ':''}You · ${mz(me.stack)}</b><span class="phn">${me.res?me.res:ev&&PK.board.length?pkName(ev):me.cards.length?(me.cards[0].r===me.cards[1].r?'Pocket pair':'Your hole cards'):''}</span>${me.bet>0?`<span class="pbet">${PK.street===0&&!me.acted&&(PK.sbI===0||PK.bbI===0)?(PK.sbI===0?'Small blind · ':'Big blind · '):''}In: ${mz(me.bet)}</span>`:me.act?`<span class="pact">${esc(me.act)}</span>`:''}</div></div></div>
 <div class="row pkbar"><button class="btn sm" id="pkl">Leave table</button><button class="btn sm" id="pkh">Hands</button><span class="muted" style="margin-left:auto;font-size:13px">Bought in ${mz(PK.buy)}</span></div>
 <div class="controls pkc">${PK.phase==='broke'?`<button class="btn" id="pkx">Leave</button><button class="btn acc" id="pkrb" ${S.chips>=t.min?'':'disabled'}>Rebuy ${mz(t.min)}</button>`:PK.phase==='over'?`<button class="btn acc" id="pknx" style="flex:1">Next hand</button>`:PK.raiseOpen&&myTurn?pkRaiseBtns(me,call,pot):`<button class="btn" id="pkf" ${myTurn?'':'disabled'}>Fold</button><button class="btn" id="pkk" ${myTurn?'':'disabled'}>${!myTurn?'Waiting…':call<=0?'Check':call>=me.stack?`All in ${mz(me.stack)}`:`Call ${mz(call)}`}</button><button class="btn acc" id="pkr" ${myTurn&&me.stack>call&&PK.raises<4?'':'disabled'}>${PK.cur>0?'Raise':'Bet'}</button>`}</div>
 <p class="note">Texas Hold'em. Make your best 5-card hand from your 2 cards plus the 5 shared cards. Check or Call to stay in, Raise to bet more, Fold to give up the hand. Leave the table any time to cash out your stack as chips.</p>`;
@@ -1554,7 +1554,7 @@ const SC={lastBet:0,t:null,pend:null};
 const SCM=[[1,.12],[2,.1],[3,.05],[5,.03],[10,.015],[25,.0036],[100,.0007]];
 function scTicket(){let r=Math.random(),win=0;for(const[m,p]of SCM){if(r<p){win=m;break}r-=p}const pool=[];SCM.forEach(([m])=>{if(m!==win)pool.push(m,m)});shuffle(pool);const g=win?shuffle([win,win,win,...pool.slice(0,6)]):pool.slice(0,9);return{g,win}}
 const scCol={1:'#3d8bff',2:'#2bb673',3:'#ff8c1a',5:'#a24bd6',10:'#e63946',25:'#d4a017',100:'#111'};
-function scOpen(el){el.innerHTML=`<div class="fig scf grow"><div class="ticket" id="sct"><div class="tkhead">Match 3 to win</div><div class="tkgrid" id="scg">${(SC.t?SC.t.g:Array(9).fill(0)).map((m,i)=>`<div class="tkc ${SC.t&&SC.t.win&&m===SC.t.win&&SC.t.done?'win':''}" style="--c:${scCol[m]||'#888'}">${m?`<b>${m}×</b>`:''}</div>`).join('')}</div><canvas id="scc"></canvas></div></div>
+function scOpen(el){el.innerHTML=`<div class="fig scf grow"><div class="scticket" id="sct"><div class="tkhead">Match 3 to win</div><div class="tkgrid" id="scg">${(SC.t?SC.t.g:Array(9).fill(0)).map((m,i)=>`<div class="tkc ${SC.t&&SC.t.win&&m===SC.t.win&&SC.t.done?'win':''}" style="--c:${scCol[m]||'#888'}">${m?`<b>${m}×</b>`:''}</div>`).join('')}</div><canvas id="scc"></canvas></div></div>
 <div class="tmsg c" id="scm">${SC.t?SC.t.done?(SC.t.win?`Three ${SC.t.win}× — winner!`:'No match this time'):'Scratch all nine spots':'Buy a ticket to play'}</div>
 <div class="controls" id="scctl"></div><p class="note">Your bet is the ticket price. Scratch the silver with your finger. Find three of the same multiplier and your ticket price is multiplied by it. Prizes go up to 100×.</p>`;
 const ctl=()=>{const c=$('#scctl');if(!c)return;const act=SC.t&&!SC.t.done;c.innerHTML=act?'<button class="btn acc" id="scr" style="flex:1">Reveal all</button>':`${betBox('scb',SC.lastBet)}<button class="btn acc" id="scbuy">Buy ticket</button>`;
@@ -1783,12 +1783,11 @@ function jobSafe(a,ctx){let safes=0,rot=0,target=[],got=0,wrong=0,lastN=-1,dir=0
   const s=$('#sfs',a);if(s)s.innerHTML=[0,1,2].map(i=>`<span class="${i<got?'ok':i===got?'cur':''}">${i<got?target[i]:'?'}</span>`).join('')};
  newSafe()}
 
-R.jobs=()=>{const open=ahOpen(),day=(S.stats.shifts||0)-(S.stats.shady||0);$('#v-jobs').innerHTML=`<header class="vh"><h1>Jobs</h1><p>Short on cash? Work a shift. Pay goes straight to your wallet. Buy job gear in the Shop to earn more per shift.</p></header>
+R.jobs=()=>{$('#v-jobs').innerHTML=`<header class="vh"><h1>Jobs</h1><p>Short on cash? Work a shift. Pay goes straight to your wallet. Buy job gear in the Shop to earn more per shift.</p></header>
 ${S.cash<0?`<div class="panel debtc"><span>!</span><div><b>You owe ${money(-S.cash)}</b><p class="muted" style="margin:2px 0 0;font-size:14px">You can't buy chips or anything in the Shop until it's paid. Every shift's pay goes to your debt first.</p></div></div>`:''}
 <h3 class="jsec">Day jobs</h3><div class="jobs">${JOBS.map(j=>{const p=perk(j.id);return `<button class="job panel" data-j="${j.id}"><span class="jart">${JART[j.id]}</span><span class="jt"><b>${j.name}</b><small>${money(rate(j))} per ${j.unit}${p?` · gear +${Math.round(p*100)}%`:''}</small></span></button>`}).join('')}</div>
-<h3 class="jsec">After hours</h3>${open?`<p class="muted" style="margin:-2px 2px 10px;font-size:14px">Bigger pay, but get caught and you lose the shift and take a strike. Three strikes at the same job and you are fined, even if it puts you in debt.</p><div class="jobs">${SHADY.map(j=>`<button class="job panel shady" data-sj="${j.id}"><span class="jart">${JART[j.id]}</span><span class="jt"><b>${j.name}</b><small>${money(rate(j))} per ${j.unit} · <b>fine ${money(j.fine)}</b></small></span>${strikesHTML(stk(j.id))}</button>`).join('')}</div>`:`<div class="panel lockc"><span class="lk">🔒&#xFE0E;</span><div style="flex:1"><b>Locked</b><div class="muted" style="font-size:14px">Work ${AH_NEED-day} more day shift${AH_NEED-day===1?'':'s'} to unlock 7 risky jobs that pay more.</div><div class="pb"><i style="width:${Math.min(100,day/AH_NEED*100)}%"></i></div></div></div>`}`;
-$$('[data-j]').forEach(b=>b.onclick=()=>{const j=JOBS.find(x=>x.id===b.dataset.j);sfx.tap();openScreen(j.name,'jobs',el=>jobIntro(el,j))});
-$$('[data-sj]').forEach(b=>b.onclick=()=>{const j=SHADY.find(x=>x.id===b.dataset.sj);sfx.tap();openScreen(j.name,'jobs',el=>shadyIntro(el,j))})};
+<h3 class="jsec">After hours</h3><div class="panel lockc ahsoon"><span class="lk">🌙</span><div style="flex:1"><b>Coming soon</b><div class="muted" style="font-size:14px">New after-hours jobs are on the way.</div></div></div>`;
+$$('[data-j]').forEach(b=>b.onclick=()=>{const j=JOBS.find(x=>x.id===b.dataset.j);sfx.tap();openScreen(j.name,'jobs',el=>jobIntro(el,j))});};
 function jobIntro(el,j){const p=perk(j.id),gear=SHOP.filter(i=>i.fx&&(i.fx.job===j.id||i.fx.job==='all'));el.innerHTML=`<div class="panel jintro"><div class="jart">${JART[j.id]}</div><h2>${j.name}</h2><p>${j.desc}</p><div class="stats-row"><div class="stat"><span>Pay per ${j.unit}</span><b>${money(rate(j))}</b></div><div class="stat"><span>Gear bonus</span><b>+${Math.round(p*100)}%</b></div><div class="stat"><span>Shift</span><b>${j.time}s</b></div></div><p class="muted">Gear for this job: ${gear.map(g=>`${g.name}${S.owned.includes(g.id)?' (owned)':''}`).join(', ')}</p><button class="btn acc big" id="jgo">Start shift</button></div>`;$('#jgo').onclick=()=>{sfx.tap();shift(el,j)}}
 function shift(el,j){let score=0,done=false;const ends=[],rt=rate(j);el.innerHTML=`<div class="jbar"><span id="jsc"></span><span id="jt">${j.time}s</span></div><div class="tbar"><i id="tb"></i></div><div class="jarea" id="ja"></div>`;const t0=performance.now();
 const upd=()=>{const e=$('#jsc');if(e)e.textContent=`${score} ${plu(score,j.unit)} · ${money(score*rt)}`};
@@ -1890,21 +1889,21 @@ const SHOP=[
 {id:'bodycam',cat:'Job gear',name:'Body camera',price:1300,desc:'+25% more Security pay',fx:{job:'security',bonus:.25}},
 {id:'shoes',cat:'Job gear',name:'Comfy work shoes',price:1500,desc:'+5% pay at every job',fx:{job:'all',bonus:.05}},
 {id:'rolex',cat:'Job gear',name:'Gold wristwatch',price:12000,desc:'+15% pay at every job',fx:{job:'all',bonus:.15}},
-{id:'g_pick2',cat:'Job gear',name:'Distraction props',price:2500,desc:'+25% more Pickpocket pay',fx:{job:'pick',bonus:.25}},
-{id:'g_parts2',cat:'Job gear',name:'Impact wrench',price:3000,desc:'+25% more Car parts pay',fx:{job:'parts',bonus:.25}},
-{id:'g_smug2',cat:'Job gear',name:'Fake staff badge',price:3500,desc:'+25% more Smuggling pay',fx:{job:'smug',bonus:.25}},
-{id:'g_fake2',cat:'Job gear',name:'Hologram stamper',price:3500,desc:'+25% more Fake chips pay',fx:{job:'fake',bonus:.25}},
-{id:'g_count2',cat:'Job gear',name:'Hidden earpiece',price:3000,desc:'+25% more Card counting pay',fx:{job:'count',bonus:.25}},
-{id:'g_hack2',cat:'Job gear',name:'Laptop rig',price:4500,desc:'+25% more Slot hacking pay',fx:{job:'hack',bonus:.25}},
-{id:'g_safe2',cat:'Job gear',name:'Diamond drill',price:9000,desc:'+25% more Safe cracking pay',fx:{job:'safe',bonus:.25}},
+
+
+
+
+
+
+
 {id:'g_shady',cat:'Job gear',name:'Getaway sneakers',price:6000,desc:'+10% pay at every job',fx:{job:'all',bonus:.1}},
-{id:'g_pick',cat:'Job gear',name:'Quiet gloves',price:800,desc:'+25% Pickpocket pay',fx:{job:'pick',bonus:.25}},
-{id:'g_parts',cat:'Job gear',name:'Cordless driver',price:1000,desc:'+25% Car parts pay',fx:{job:'parts',bonus:.25}},
-{id:'g_smug',cat:'Job gear',name:'Hidden-lining bag',price:1200,desc:'+25% Smuggling pay',fx:{job:'smug',bonus:.25}},
-{id:'g_fake',cat:'Job gear',name:'Chip press',price:1200,desc:'+25% Fake chips pay',fx:{job:'fake',bonus:.25}},
-{id:'g_count',cat:'Job gear',name:'Mirrored shades',price:1000,desc:'+25% Card counting pay',fx:{job:'count',bonus:.25}},
-{id:'g_hack',cat:'Job gear',name:'Pocket decoder',price:1500,desc:'+25% Slot hacking pay',fx:{job:'hack',bonus:.25}},
-{id:'g_safe',cat:'Job gear',name:'Stethoscope',price:3000,desc:'+25% Safe cracking pay',fx:{job:'safe',bonus:.25}},
+
+
+
+
+
+
+
 {id:'soon_lux',cat:'Coming soon',name:'Big goals',desc:'Sports car, penthouse, yacht and a private island',soon:true},
 {id:'soon_pets',cat:'Coming soon',name:'Lucky pets',desc:'Bring a companion to the tables',soon:true},
 {id:'soon_vip',cat:'Coming soon',name:'VIP high-limit room',desc:'Private tables with big minimums for high rollers',soon:true},
@@ -2570,7 +2569,7 @@ function fxDraw(cv,dt,now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const LUX={sports_car:25000,penthouse:75000,yacht:250000,own_casino:1000000};let rf=0;S.owned=S.owned.filter(id=>{if(LUX[id]){rf+=LUX[id];return false}return true});if(rf){S.cash=r2(S.cash+rf);setTimeout(()=>toast(`Big goals are coming soon. ${money(rf)} refunded to your wallet`,'good'),700)}}
-if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin,trk:()=>[!!TRK.src,MZ.trk,!!MZ.timer,Object.keys(TRK.fail)],czP:(a,b)=>{const r=document.querySelector('#czc').getBoundingClientRect(),q=P(a,b);return[r.left+q[0],r.top+q[1]]}};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
+if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin,trk:()=>[!!TRK.src,MZ.trk,!!MZ.timer,Object.keys(TRK.fail)],czP:(a,b)=>{const r=document.querySelector('#czc').getBoundingClientRect(),q=P(a,b);return[r.left+q[0],r.top+q[1]]}};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Some items were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
 }
 </script>
 </body>
