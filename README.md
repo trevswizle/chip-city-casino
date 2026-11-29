@@ -27,3 +27,9 @@ A play-money casino app for your phone. No real money, ever.
 ## Making changes
 
 Edit `index.html`, then bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` to the same number (for example `0.1.1`) and add a line to `CHANGELOG.md`. Installed copies pick up the update on their next launch. Progress is saved in the browser on each device.
+
+## Music tracks
+
+Drop an mp3 in `music/` and add it to `TRACKS` in `index.html` (for example `club:{url:'music/club.mp3',name:'Night club theme',gain:1}`).
+Normalize it first so it isn't too loud: `ffmpeg -i in.mp3 -af loudnorm=I=-18:TP=-2:LRA=7 -b:a 128k music/club.mp3`.
+Styles without a track use the built-in music.

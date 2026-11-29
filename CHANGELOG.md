@@ -2,6 +2,10 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.7.1
+- Recorded music support: styles can play a track from the music/ folder (looped seamlessly, fades in, follows the music volume slider). Falls back to the built-in music if a file is missing.
+- Classic style now plays "Classic casino theme". The file was trimmed of its silent start and end so it loops cleanly and normalized from -7.9 to -18 LUFS (peak -10 dBFS) so it sits at the same level as the other music instead of blasting.
+
 ## 0.7.0
 - Music overhaul: chiptune voices replaced by modeled acoustic instruments with a reverb hall. Piano (additive strings with hammer), upright and electric bass, guitar, lute, harp, ukulele, harpsichord and pizzicato (plucked-string models), bowed strings, cello, horn, flute, clarinet, fiddle, pipe organ, muted trumpet, glockenspiel, celesta, vibraphone, steel pan, sleigh bells, and real-sounding drums (ride, brushes, hats, snare, clap, timpani, frame drum, congas, shaker, tambourine, woodblock).
   - Classic: swing jazz trio (walking bass, ride and brushes, piano comping and solo).
