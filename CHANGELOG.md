@@ -2,6 +2,12 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.4.3
+- Keno: a multiplier box for every hit count (0 to your picks) under the board. The box for your current hits lights up as numbers are drawn, then turns green (win) or red (no pay).
+- Keno: tap a box to see what it pays and its chance; the line under the row shows the top prize for your pick count.
+- Keno: pick up to 10 numbers (was 6); pay tables for 7 to 10 picks added.
+- Keno: corner numbers no longer clipped by the table edge.
+
 ## 0.4.2
 - Mines: Multiplier, Next gem and You win moved down above the Cash out button during a round; the empty space under the button is gone.
 - Mines: bigger tile board.
