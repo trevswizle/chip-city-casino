@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.5.3
+- Text selection and the long-press callout are now blocked on every element (not just buttons and job screens), fixing the highlight and Copy menu when holding items in My casino.
+
 ## 0.5.2
 - Jobs: leaving a shift before the timer ends pays nothing. Tapping back or any tab mid-shift asks to confirm first. Quitting an after-hours job is not a strike.
 - After-hours jobs no longer need 15 day shifts to unlock.

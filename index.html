@@ -707,7 +707,7 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .sfread{display:flex;flex-direction:column;align-items:center;gap:6px}.sfread b{font:900 28px var(--bf);font-variant-numeric:tabular-nums}.sfread small{font-size:11px;color:var(--muted)}
 .meter{width:22px;height:min(120px,calc(var(--vh) - 580px));min-height:70px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:flex-end;overflow:hidden}.meter i{display:block;width:100%;transition:height .08s}
 /* no text selection or callout on long press (iOS) */
-body,button,.jarea,.jarea *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
+*,*::before,*::after{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}input,textarea{-webkit-user-select:text;user-select:text}canvas,img,svg{-webkit-touch-callout:none;-webkit-user-select:none}
 </style>
 </head>
 <body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
@@ -763,7 +763,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.5.2',APP_NOTES=['Jobs: leaving a shift early means no pay. You get asked first','After-hours jobs are open from the start','No more text highlight when you hold a button'];
+const APP_VERSION='0.5.3',APP_NOTES=['My casino: no more text highlight or Copy menu when you hold an item','Jobs: leaving a shift early means no pay. You get asked first','After-hours jobs are open from the start'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
