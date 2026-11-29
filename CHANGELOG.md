@@ -2,6 +2,13 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.5.0
+- After-hours jobs (unlock after 15 day shifts): Pickpocket, Car parts, Smuggling, Fake chips, Card counting, Slot hacking, Safe cracking. Each is its own mini-game and pays 2 to 3 times more than day jobs.
+- Strike system: getting caught ends the shift with no pay and adds a strike. The third strike charges that job's fine and resets strikes. Fines can push your cash below zero.
+- Debt: negative cash shows in red. You can't buy chips or Shop items until it's paid; all shift pay and chip cash-outs go to the debt first.
+- Seven new pieces of job gear (+25% pay) for the after-hours jobs.
+- Dev tools: unlock after-hours jobs; clear strikes and debt.
+
 ## 0.4.4
 - Money wheel: the selected multiplier is filled with its own wheel color and outlined in white, instead of a gold border that hid the color.
 
