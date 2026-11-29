@@ -2,6 +2,12 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.6.3
+- Land and Floors: brush size picker (1×1, 2×2, 3×3). Land shows the tile count and total price before you tap.
+- Walls, made for phones: new Draw a room tool. Drag from one corner tile to the other; walls go around the box and a door frame is added at the front if it has none. A live preview shows the size and cost. Door frame and Remove now snap to the closest wall around the tile you tap.
+- Ready-made rooms removed. The Rooms tab is now a guide listing each room type, what it needs, its bonus, and how many you've built; tapping one jumps to Draw a room.
+- Dining table redrawn: four chairs with backrests and legs, table legs, plates and a flower centerpiece.
+
 ## 0.6.2
 - My casino: Move entrance tool in the Land tab. Tap any empty tile on the front or right edge; guests spawn there and the red carpet and posts follow it.
 - Dev tools: +$1,000,000,000 cash button.
