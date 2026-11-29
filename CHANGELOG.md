@@ -2,6 +2,10 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.4.2
+- Mines: Multiplier, Next gem and You win moved down above the Cash out button during a round; the empty space under the button is gone.
+- Mines: bigger tile board.
+
 ## 0.4.1
 - My casino income cut by another 10× (100× lower than 0.3.0). Jobs are the main early income; the casino is a long-term investment.
 - Casino earnings shown per hour instead of per minute.

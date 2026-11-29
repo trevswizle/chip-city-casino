@@ -397,7 +397,7 @@ main{padding-top:12px;padding-bottom:14px}
 .bjf .card,.bjf .ph{height:var(--chh);width:calc(var(--chh)*.7)}.bjf .hand{min-height:var(--chh)}.bjf .cs{font-size:calc(var(--chh)*.36)}.bjf .cr,.bjf .cr2{font-size:calc(var(--chh)*.18)}.bjf .hand .card+.card{margin-left:calc(var(--chh)*-.2)}
 .bjf .tmsg{font-size:clamp(16px,4vw,21px);min-height:1.2em}.bjf .print{font-size:12px;padding:2px 10px}
 .felt.mf,.felt.df{padding:12px;min-height:0;gap:6px}
-.mgrid{gap:9px;width:min(100%,400px,max(170px,calc(var(--vh) - 500px)));padding-bottom:4px}
+.mgrid{gap:9px;width:min(100%,400px,max(170px,calc(var(--vh) - 430px)));padding-bottom:4px}
 .fig.crfig{height:clamp(170px,calc(var(--vh) - 432px),360px)}
 .plk{width:min(100%,560px,max(220px,calc(var(--vh) - 446px)))}
 .road{height:clamp(130px,calc(var(--vh) - 520px),230px)}
@@ -645,6 +645,7 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .hrank div{display:grid;grid-template-columns:22px 1fr auto;grid-template-rows:auto auto;gap:0 8px;align-items:center;padding:5px 8px;border-radius:10px;background:var(--panel2)}
 .hrank i{grid-row:span 2;font-style:normal;font-weight:900;color:var(--acc);text-align:center}.hrank b{font-size:14px}.hrank small{grid-column:2/4;font-size:11px;color:var(--muted)}
 .hc{font:800 13px/1 system-ui;letter-spacing:.5px;white-space:nowrap;background:#fff;color:#111;border-radius:6px;padding:3px 6px}.hc em{color:#d7263d;font-style:normal}
+.controls.mlive{flex-direction:column;align-items:stretch;gap:8px}.controls.mlive .btn.big{flex:none;min-height:56px}.mnst{margin:0;width:100%}.mnst .stat.win b{color:var(--acc)}
 </style>
 </head>
 <body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
@@ -700,7 +701,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.4.1',APP_NOTES=['My casino earns 10 times slower again. Jobs are your main income early on','Casino earnings now show per hour','Poker: no more .00 on whole dollar amounts','Cleaner dice icon',"Poker is open: Texas Hold'em against three players"];
+const APP_VERSION='0.4.2',APP_NOTES=['Mines: multiplier and what you win now sit right above Cash out','Mines: bigger board','My casino earns 10 times slower again. Jobs are your main income early on','Poker: no more .00 on whole dollar amounts'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -953,9 +954,8 @@ else $('#vpdl').onclick=()=>{const b=getBet('vpb');if(!b)return;VP.lastBet=b;tak
 const MN={on:false,m:3,mines:new Set(),open:new Set(),bet:0,boom:-1,lastBet:10};
 function mnMult(k,m){let x=1;for(let i=0;i<k;i++)x*=(25-i)/(25-m-i);return k?fl2(x*.99):1}
 function mnOpen(el){const k=MN.open.size,mult=mnMult(k,MN.m),next=mnMult(k+1,MN.m),shown=!MN.on&&MN.mines.size>0;
-el.innerHTML=`<div class="stats-row"><div class="stat"><span>Multiplier</span><b>${mult.toFixed(2)}×</b></div><div class="stat"><span>Next gem</span><b>${MN.on?next.toFixed(2)+'×':'—'}</b></div><div class="stat"><span>Cash out now</span><b>${MN.on&&k?fmt(MN.bet*mult):'—'}</b></div></div>
-<div class="felt mf grow"><div class="mgrid">${Array.from({length:25},(_,i)=>{const o=MN.open.has(i),isM=MN.mines.has(i);let c='mt',inner='';if(o){c+=' gem';inner=ICON.gem}else if(shown){if(isM){c+=i===MN.boom?' boom':' mine';inner=ICON.bomb}else{c+=' dim';inner=ICON.gem}}return `<button class="${c}" data-i="${i}" ${MN.on&&!o?'':'disabled'} aria-label="Tile ${i+1}">${inner}</button>`}).join('')}</div></div>
-<div class="controls">${MN.on?`<button class="btn acc big" id="mnco" ${k?'':'disabled'}>${k?'Cash out '+fmt(MN.bet*mult):'Pick a tile'}</button>`:`${betBox('mnb',MN.lastBet)}<div class="bet"><label for="mnm">Mines</label><button class="pickbtn" id="mnm" type="button">${MN.m} mine${MN.m===1?'':'s'}</button></div><button class="btn acc" id="mnst">Start</button>`}</div><p class="note">More mines means bigger multipliers. Hit a mine and the bet is gone.</p>`;
+el.innerHTML=`<div class="felt mf grow"><div class="mgrid">${Array.from({length:25},(_,i)=>{const o=MN.open.has(i),isM=MN.mines.has(i);let c='mt',inner='';if(o){c+=' gem';inner=ICON.gem}else if(shown){if(isM){c+=i===MN.boom?' boom':' mine';inner=ICON.bomb}else{c+=' dim';inner=ICON.gem}}return `<button class="${c}" data-i="${i}" ${MN.on&&!o?'':'disabled'} aria-label="Tile ${i+1}">${inner}</button>`}).join('')}</div></div>
+<div class="controls ${MN.on?'mlive':''}">${MN.on?`<div class="stats-row mnst"><div class="stat"><span>Multiplier</span><b>${mult.toFixed(2)}×</b></div><div class="stat"><span>Next gem</span><b>${next.toFixed(2)}×</b></div><div class="stat win"><span>You win</span><b>${k?fmt(MN.bet*mult):'—'}</b></div></div><button class="btn acc big" id="mnco" ${k?'':'disabled'}>${k?'Cash out '+fmt(MN.bet*mult):'Pick a tile'}</button>`:`${betBox('mnb',MN.lastBet)}<div class="bet"><label for="mnm">Mines</label><button class="pickbtn" id="mnm" type="button">${MN.m} mine${MN.m===1?'':'s'}</button></div><button class="btn acc" id="mnst">Start</button>`}</div><p class="note">More mines means bigger multipliers. Hit a mine and the bet is gone.</p>`;
 if(MN.on){$$('.mt',el).forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(MN.mines.has(i)){MN.on=false;MN.boom=i;settle(MN.bet,0,{label:'Boom! You hit a mine',delay:250});return mnOpen(el)}MN.open.add(i);beep(900+MN.open.size*40,.06,'triangle');if(MN.open.size===25-MN.m)return mnCash(el);mnOpen(el)});$('#mnco').onclick=()=>mnCash(el)}
 else{$('#mnm').onclick=()=>openSheet('How many mines?',Array.from({length:24},(_,i)=>({v:i+1,l:i+1})),MN.m,v=>{MN.m=+v;$('#mnm').textContent=v+(MN.m===1?' mine':' mines')});$('#mnst').onclick=()=>{const b=getBet('mnb');if(!b)return;MN.lastBet=b;take(b);MN.bet=b;MN.on=true;MN.open=new Set();MN.boom=-1;MN.mines=new Set();while(MN.mines.size<MN.m)MN.mines.add(rand(0,24));sfx.tap();mnOpen(el)}}}
 function mnCash(el){const mult=mnMult(MN.open.size,MN.m);MN.on=false;settle(MN.bet,MN.bet*mult,{label:`Cashed out at ${mult.toFixed(2)}× with ${MN.open.size} gem${MN.open.size===1?'':'s'}`});mnOpen(el)}
