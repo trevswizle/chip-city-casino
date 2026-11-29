@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Audiowide&family=Cinzel:wght@600;800&family=EB+Garamond:wght@400;600;700&family=Inter:wght@400;600;700&family=Lato:wght@400;700;900&family=Nunito:wght@400;700;800;900&family=Outfit:wght@400;600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Audiowide&family=Bodoni+Moda:wght@700;800&family=Cinzel:wght@600;800&family=Creepster&family=Fredoka:wght@500;700&family=EB+Garamond:wght@400;600;700&family=Inter:wght@400;600;700&family=Lato:wght@400;700;900&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&family=Orbitron:wght@700;900&family=Outfit:wght@400;600;800&family=Pacifico&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a play-money casino resort you carry in your pocket — warm, a little showy
    IDEA: the casino floor itself; the table felt is the picture on every game screen
@@ -66,7 +66,7 @@ button,input,select{font:inherit;color:inherit}
 .pill small{font-weight:600;color:var(--muted);font-size:13px}
 .chipico{width:16px;height:16px;border-radius:50%;flex:none;background:var(--chipc,var(--acc2));border:3px dashed #fff}
 @media(max-width:440px){.pill small{display:none}.brand{font-size:17px}.pill{padding:6px 9px}}
-@media(max-width:370px){.brand>span:first-child{display:none}}
+
 main{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 24px}
 .view{display:none}.view.on{display:block;animation:fade .25s ease-out}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
@@ -529,12 +529,69 @@ body.kbon .modal{place-items:start center;padding-top:calc(24px + env(safe-area-
 .modal .panel{max-width:400px;width:100%;background:var(--bg);text-align:center;margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== unlockable styles (Shop → Styles) ===== */
+body[data-skin=cyber]{--good:#39ff88;--bad:#ff3b6b;--bg:#0b0d17;--bgi:linear-gradient(180deg,rgba(0,255,234,.07),transparent 45%),radial-gradient(70% 40% at 100% 0%,rgba(252,238,10,.08),transparent);--bar:rgba(8,10,20,.95);--panel:#12152a;--panel2:#1a1e3a;--inp:#080a14;--ink:#e6f7ff;--muted:#8aa0b8;--line:rgba(0,255,234,.25);--acc:#fcee0a;--acc-ink:#0b0d17;--acc2:#00ffea;
+--felt:repeating-linear-gradient(90deg,rgba(0,255,234,.09) 0 1px,transparent 1px 24px),repeating-linear-gradient(0deg,rgba(0,255,234,.09) 0 1px,transparent 1px 24px),linear-gradient(160deg,#121c40,#0a0f24);--rail:2px solid #fcee0a;--feltx:0 0 0 1px #00ffea,0 0 24px rgba(252,238,10,.25);--print:rgba(0,255,234,.85);--fr:8px;
+--cbg:#0f1428;--cink:#00ffea;--cred:#ff3b6b;--cfont:'Orbitron',system-ui,sans-serif;--cr:4px;--cbd:inset 0 0 0 1px #00ffea,0 0 10px rgba(0,255,234,.3);--cback:repeating-linear-gradient(135deg,#fcee0a 0 4px,#0b0d17 4px 10px);--cbkbd:2px solid #00ffea;
+--tr:#ff3b6b;--tk:#0f1428;--tz:#00a596;--rim:#0b0d17;--hf:'Orbitron',system-ui,sans-serif;--hw:800;--bf:'Inter',system-ui,sans-serif;--r:4px;--glow:0 0 10px rgba(0,255,234,.8);--gbox:0 0 0 1px #fcee0a,0 0 16px rgba(252,238,10,.35);--sky:linear-gradient(#05060f,#1b0b33 60%,#3a0b3f);--bar-solid:#080a14;--t1:#2a3160;--t2:#161a3a;--t3:#05060f;--tb:#00ffea}
+body[data-skin=agent]{--good:#7ee081;--bad:#ff6b6b;--bg:#08080a;--bgi:radial-gradient(60% 50% at 50% -10%,rgba(255,255,255,.09),transparent);--bar:rgba(5,5,6,.95);--panel:#141417;--panel2:#1d1d22;--inp:#050506;--ink:#f4f4f4;--muted:#a3a3aa;--line:rgba(255,255,255,.14);--acc:#e2e2e2;--acc-ink:#0a0a0a;--acc2:#b3121f;
+--felt:radial-gradient(circle at 50% 30%,#2b2b31,#121216 75%);--rail:3px solid #c0c0c0;--feltx:0 0 0 5px #08080a,0 0 0 6px #8a8a8a,0 14px 30px rgba(0,0,0,.6);--print:rgba(255,255,255,.6);--fr:30px;
+--cbg:#fff;--cink:#111;--cred:#b3121f;--cfont:'Bodoni Moda',Georgia,serif;--cr:6px;--cbd:inset 0 0 0 3px #fff,inset 0 0 0 4px #111;--cback:repeating-linear-gradient(45deg,#111 0 3px,#2e2e2e 3px 6px);--cbkbd:3px solid #c0c0c0;
+--tr:#b3121f;--tk:#111;--tz:#1f5f3a;--rim:#111;--hf:'Bodoni Moda',Georgia,serif;--hw:800;--bf:'Lato',system-ui,sans-serif;--r:3px;--glow:none;--gbox:0 3px 0 #8a8a8a;--sky:linear-gradient(#0a0a12,#1a1a2e);--bar-solid:#050506;--t1:#dcdcdc;--t2:#9e9e9e;--t3:#4a4a4a;--tb:#fff}
+body[data-skin=winter]{--good:#a7ffb5;--bad:#ff8a8a;--bg:#0e2a20;--bgi:radial-gradient(90% 50% at 50% -10%,rgba(255,255,255,.12),transparent),radial-gradient(60% 40% at 0% 100%,rgba(193,18,31,.18),transparent);--bar:rgba(10,32,24,.95);--panel:rgba(0,0,0,.25);--panel2:rgba(0,0,0,.36);--inp:rgba(0,0,0,.3);--ink:#fffaf0;--muted:#cfe3d6;--line:rgba(255,255,255,.18);--acc:#e63946;--acc-ink:#fff;--acc2:#f2c14e;
+--felt:radial-gradient(circle at 50% 30%,#1f7a50,#0f4a30 75%);--rail:8px solid #b22234;--feltx:0 0 0 2px #fff,0 10px 24px rgba(0,0,0,.35);--print:rgba(255,255,255,.8);--fr:60px;
+--cbg:#fffdf7;--cink:#1a1a1a;--cred:#c1121f;--cfont:Georgia,serif;--cr:8px;--cbd:inset 0 0 0 3px #fffdf7,inset 0 0 0 4px #2d6a4f;--cback:repeating-linear-gradient(45deg,#c1121f 0 6px,#fff 6px 12px);--cbkbd:3px solid #fff;
+--tr:#c1121f;--tk:#13241c;--tz:#1f7a50;--rim:#6b1f1f;--hf:'Mountains of Christmas',Georgia,serif;--hw:700;--bf:'Nunito',system-ui,sans-serif;--r:14px;--glow:none;--gbox:0 3px 0 #8d1b25;--sky:linear-gradient(#081a2e,#21456b);--bar-solid:#0a2018;--t1:#ffffff;--t2:#dfe9ef;--t3:#8fa6b3;--tb:#fff}
+body[data-skin=spooky]{--good:#9bff6b;--bad:#ff5a5a;--bg:#120a1c;--bgi:radial-gradient(60% 40% at 85% 0%,rgba(255,140,0,.2),transparent),radial-gradient(50% 40% at 0% 100%,rgba(138,43,226,.2),transparent);--bar:rgba(12,6,20,.95);--panel:#1c1029;--panel2:#26163a;--inp:#0c0614;--ink:#f6eee3;--muted:#b8a3c9;--line:rgba(255,140,0,.28);--acc:#ff8c1a;--acc-ink:#1a0b00;--acc2:#8a2be2;
+--felt:radial-gradient(circle at 50% 30%,#2e1b44,#140b20 75%);--rail:6px solid #3a2a12;--feltx:0 0 0 2px #ff8c1a,0 0 22px rgba(255,140,0,.25);--print:rgba(255,140,0,.8);--fr:40px;
+--cbg:#f4ecd8;--cink:#1a0f22;--cred:#c2410c;--cfont:Georgia,serif;--cr:6px;--cbd:inset 0 0 0 3px rgba(80,40,0,.35);--cback:radial-gradient(circle at 50% 50%,#ff8c1a 0 8px,transparent 9px),repeating-linear-gradient(45deg,#2b1a3f 0 6px,#1a0f26 6px 12px);--cbkbd:3px solid #ff8c1a;
+--tr:#c2410c;--tk:#1a0f22;--tz:#4a6b1f;--rim:#1a0f22;--hf:'Creepster',system-ui,sans-serif;--hw:400;--bf:'Nunito',system-ui,sans-serif;--r:10px;--glow:0 0 12px rgba(255,140,0,.6);--gbox:0 3px 0 #a8550c;--sky:linear-gradient(#0d0716,#2b1145 60%,#5a2a0a);--bar-solid:#0c0614;--t1:#ffa53d;--t2:#e0761a;--t3:#7a3a06;--tb:rgba(255,220,150,.5)}
+body[data-skin=spring]{--good:#9bffb0;--bad:#ff8a8a;--bg:#233b33;--bgi:radial-gradient(70% 45% at 100% 0%,rgba(255,143,184,.22),transparent),radial-gradient(60% 40% at 0% 10%,rgba(255,209,102,.14),transparent);--bar:rgba(27,48,41,.96);--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);--inp:rgba(0,0,0,.25);--ink:#fdf6f8;--muted:#cfe0d6;--line:rgba(255,255,255,.16);--acc:#ff8fb8;--acc-ink:#3a0a1e;--acc2:#ffd166;
+--felt:radial-gradient(circle at 50% 30%,#62b277,#3a7d52 75%);--rail:7px solid #f5d0dc;--feltx:0 10px 24px rgba(0,0,0,.3);--print:rgba(255,255,255,.8);--fr:48px;
+--cbg:#fff;--cink:#2d2d2d;--cred:#e0457b;--cfont:'Fredoka',system-ui,sans-serif;--cr:12px;--cbd:0 0 0 1px #f2d6e0;--cback:radial-gradient(circle,#ffd166 0 3px,#ff8fb8 3.5px 6px,transparent 6.5px) 0 0/14px 14px,#a8e6cf;--cbkbd:3px solid #fff;
+--tr:#e0457b;--tk:#2d3a33;--tz:#5fae74;--rim:#c97f99;--hf:'Fredoka',system-ui,sans-serif;--hw:700;--bf:'Nunito',system-ui,sans-serif;--r:16px;--glow:none;--gbox:0 3px 0 #c9577f;--sky:linear-gradient(#6fb8d6,#c6ecff);--bar-solid:#1b3029;--t1:#ffd1e1;--t2:#ff9dbf;--t3:#b8577c;--tb:#fff}
+body[data-skin=summer]{--good:#9bffb0;--bad:#ff8a8a;--bg:#0b3a4a;--bgi:radial-gradient(70% 45% at 90% 0%,rgba(255,183,3,.25),transparent),linear-gradient(180deg,transparent 60%,rgba(233,201,143,.12));--bar:rgba(8,48,61,.96);--panel:rgba(0,0,0,.22);--panel2:rgba(0,0,0,.32);--inp:rgba(0,0,0,.3);--ink:#fffaf0;--muted:#bfe3ea;--line:rgba(255,255,255,.16);--acc:#ffb703;--acc-ink:#2a1a00;--acc2:#ff6b6b;
+--felt:radial-gradient(circle at 50% 30%,#19aab0,#0b6f78 75%);--rail:8px solid #e9c98f;--feltx:0 0 0 2px rgba(255,255,255,.4),0 10px 24px rgba(0,0,0,.3);--print:rgba(255,255,255,.8);--fr:60px;
+--cbg:#fffaf0;--cink:#13323a;--cred:#e85d3f;--cfont:'Fredoka',system-ui,sans-serif;--cr:12px;--cbd:none;--cback:repeating-linear-gradient(0deg,#ff6b6b 0 8px,#fffaf0 8px 16px);--cbkbd:3px solid #fff;
+--tr:#e85d3f;--tk:#13323a;--tz:#16a3a8;--rim:#c49a5a;--hf:'Pacifico',cursive;--hw:400;--bf:'Nunito',system-ui,sans-serif;--r:16px;--glow:none;--gbox:0 3px 0 #c98a00;--sky:linear-gradient(#4fb8ef,#ffd6a5);--bar-solid:#08303d;--t1:#ffe3a3;--t2:#f2c46d;--t3:#a0762e;--tb:#fff}
+/* themed chips: medieval gold coins and friends (an equipped chip color still wins) */
+body[data-skin=medieval]:not(.haschip) .chipico,body[data-skin=medieval] .rchips button{background:radial-gradient(circle at 35% 35%,#fff0a8,#e0b23a 50%,#8a6410)!important;border:2px solid #8a6410!important;color:#3a2a00!important}
+body[data-skin=cyber]:not(.haschip) .chipico,body[data-skin=cyber] .rchips button{background:#00ffea!important;border:0!important;border-radius:0!important;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);color:#0b0d17!important}
+body[data-skin=agent]:not(.haschip) .chipico,body[data-skin=agent] .rchips button{background:linear-gradient(135deg,#ffffff,#a9a9a9 60%,#6d6d6d)!important;border-color:#222!important;color:#111!important}
+body[data-skin=winter]:not(.haschip) .chipico,body[data-skin=winter] .rchips button{background:repeating-linear-gradient(45deg,#c1121f 0 4px,#fff 4px 8px)!important;border:2px solid #fff!important;color:#1a1a1a!important;text-shadow:0 0 3px #fff}
+body[data-skin=spooky]:not(.haschip) .chipico,body[data-skin=spooky] .rchips button{background:radial-gradient(circle at 40% 35%,#ffc06a,#e0761a 60%,#9a4a08)!important;border:2px solid #3a6b1f!important;color:#1a0b00!important}
+body[data-skin=spring]:not(.haschip) .chipico,body[data-skin=spring] .rchips button{background:radial-gradient(circle,#ffd166 0 32%,#ff8fb8 34%)!important;border:3px dotted #fff!important;color:#3a0a1e!important}
+body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips button{background:radial-gradient(circle at 40% 35%,#ffe3c4,#ff8a6b 60%,#d9534f)!important;border:3px dashed #fff!important;color:#3a0a00!important}
+/* theme particles layer */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
+/* shop style previews */
+.skinpv{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);position:relative;overflow:hidden}
+.skinpv b{font-size:22px;line-height:1}.skinpv i{position:absolute;bottom:5px;width:9px;height:9px;border-radius:50%}
+/* derby */
+.track{position:relative;min-height:150px;border-radius:min(var(--fr),18px);overflow:hidden;border:var(--rail);box-shadow:var(--feltx);background:linear-gradient(90deg,#3d8b3d,#2f7a2f);display:flex;flex-direction:column}
+.lane2{position:relative;flex:1 1 0;border-bottom:3px solid rgba(255,255,255,.85);background:linear-gradient(#a8743f,#8f5f30);margin:0 0 0 0}
+.lane2:nth-child(even){background:linear-gradient(#9c6b38,#87592c)}.lane2:last-of-type{border-bottom:0}
+.lane2 .ln{position:absolute;left:4px;top:50%;transform:translateY(-50%);font:900 12px var(--bf);color:#fff;background:rgba(0,0,0,.45);border-radius:999px;width:20px;height:20px;display:grid;place-items:center;z-index:2}
+.finish{position:absolute;top:0;bottom:0;right:22px;width:12px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/12px 12px;z-index:1;opacity:.9}
+.horse{position:absolute;left:24px;top:50%;width:62px;height:40px;margin-top:-22px;z-index:3;will-change:transform}
+.horse svg{width:100%;height:100%;overflow:visible}.horse.run svg{animation:gallop .28s ease-in-out infinite}
+@keyframes gallop{50%{transform:translateY(-4px) rotate(-3deg)}}
+.dmsg{text-align:center;font:var(--hw) 18px/1.2 var(--hf);margin:8px 0 2px;min-height:1.2em}
+.hpick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.hcard{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:2px 8px;text-align:left;padding:6px 10px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel2);cursor:pointer;min-height:48px}
+.hcard i{width:14px;height:14px;border-radius:4px;grid-row:span 2;border:1px solid rgba(255,255,255,.5)}.hcard b{font-size:13px;line-height:1.1;overflow-wrap:anywhere}.hcard span{font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}.hcard small{grid-column:2/4;font-size:11px;color:var(--muted)}
+.hcard.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.hcard:disabled{opacity:.6;cursor:default}
+#v-shop .skins{grid-template-columns:1fr 1fr;gap:8px}#v-shop .skin{padding:10px;min-height:150px}#v-shop .skin b{font-size:16px}#v-shop .skin small{font-size:12px}
+/* dev tools */
+.devgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devgrid .btn{white-space:normal;font-size:14px;min-height:46px;padding:8px}
+/* brand: full name, wraps on narrow phones */
+.brand>span:first-child{white-space:normal;line-height:1.02;font-size:clamp(14px,4.4vw,21px);max-width:9.5em}
 </style>
 </head>
-<body data-skin="classic">
+<body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
 <header class="top">
   <button class="hav" id="hav" aria-label="Your profile"></button>
-  <div class="brand"><span>Double Down</span><span id="badge"></span></div>
+  <div class="brand"><span>Double Down Casino</span><span id="badge"></span></div>
   <button class="mbtn" id="mbtn" aria-label="Music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
   <div class="pill" title="Cash in your wallet"><small>Cash</small><span id="cash">$0</span></div>
   <div class="pill" title="Chips to play with"><span class="chipico"></span><span id="chips">0</span></div>
@@ -584,7 +641,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.1.0',APP_NOTES=['First numbered release','Double Down Casino name and app icon','Installable phone app that works offline','No more page zoom or blur while tapping fast'];
+const APP_VERSION='0.2.0',APP_NOTES=['New game: Derby, pick one of four horses','Casino styles moved to the Shop and unlock with cash','6 new styles: Cyberpunk, Secret agent, Winter holiday, Spooky night, Spring bloom, Summer beach','Each style has its own chips, crash ride and background effects (gold coins in Medieval)','Out of chips in a game? Buy at the Cage and you go right back','Casino names fit the wall in My casino','Developer tools for testing'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -637,7 +694,41 @@ medieval:{name:'Tavern jig',sd:.15,steps:12,
 club:{name:'House beat',sd:60/124/4,steps:16,prog:[[45,[69,72,76]],[41,[69,72,77]],[48,[67,72,76]],[43,[67,71,74]]],
  play(s,t,[r,ch]){if(s%4===0)kk(t,.42);if(s===4||s===12)nz(t,.15,.1,1800,'bandpass');if(s%4===2)nz(t,.1,.06,7000);else if(s%2)nz(t,.03,.02,10000);
  if(s%4===2||s===15)nt(r,t,this.sd*1.6,{type:'sawtooth',v:.14,pl:1,lp:650});
- if(s===3||s===10)ch.forEach(m=>nt(m,t,this.sd*1.4,{type:'square',v:.03,pl:1,lp:2400}))}}};
+ if(s===3||s===10)ch.forEach(m=>nt(m,t,this.sd*1.4,{type:'square',v:.03,pl:1,lp:2400}))}},
+cyber:{name:'Synthwave drive',sd:60/104/4,steps:16,prog:[[45,[69,72,76]],[41,[69,72,77]],[48,[67,72,76]],[43,[67,71,74]]],
+ play(s,t,[r,ch]){if(s%4===0)kk(t,.38);if(s===4||s===12)nz(t,.2,.09,1500,'bandpass');if(s%2)nz(t,.03,.016,10000);
+ nt(r+(s%2?12:0),t,this.sd*.9,{type:'sawtooth',v:.09,pl:1,lp:700});
+ nt(ch[[0,1,2,1][s%4]]+12,t,this.sd*.8,{type:'square',v:.025,pl:1,lp:3000});
+ if(s===0)ch.forEach(m=>nt(m,t,this.sd*15,{type:'sawtooth',v:.016,a:.4,r:.8,lp:1400}))}},
+agent:{name:'Spy surf',sd:60/132/4,steps:16,prog:[[40,[64,67,71,74]],[40,[64,67,71,74]],[36,[64,67,72,76]],[35,[63,66,71,75]]],
+ riff:[0,0,3,0,7,0,6,0,5,0,3,0,2,0,3,0],
+ play(s,t,[r,ch]){const f=this.riff[s];if(s%2===0)nt(r+12+f,t,this.sd*1.6,{type:'sawtooth',v:.07,pl:1,lp:1500});
+ if(s%4===0)nt(r,t,this.sd*3,{type:'triangle',v:.2,pl:1,lp:500});
+ if(s===0||s===8)nz(t,.08,.04,3000,'bandpass');if(s===4||s===12)nz(t,.18,.07,2000,'bandpass');nz(t,.03,s%2?.01:.02,9000);
+ if(s===0){ch.forEach(m=>nt(m,t,this.sd*14,{type:'square',v:.012,a:.05,r:.8,lp:1800,vib:6}))}
+ if(s===14&&Math.random()<.5)nt(ch[3]+12,t,this.sd*2,{type:'triangle',v:.05,vib:8})}},
+winter:{name:'Sleigh ride',sd:.25,steps:8,
+ mel:[76,-1,76,-1,76,-1,-1,-1, 76,-1,76,-1,76,-1,-1,-1, 76,-1,79,-1,72,-1,-1,74, 76,-1,-1,-1,-1,-1,-1,-1,
+      77,-1,77,-1,77,-1,-1,77, 77,-1,76,-1,76,-1,76,76, 76,-1,74,-1,74,-1,76,-1, 74,-1,-1,-1,79,-1,-1,-1],
+ prog:[[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[48,[60,64,67]],[41,[60,65,69]],[48,[60,64,67]],[38,[62,66,69]],[43,[59,62,67]]],
+ play(s,t,[r,ch],nx,bar){const i=(bar||0)*8+s,m=this.mel[i];
+  if(m>0){let L=1;while(this.mel[i+L]===-1)L++;nt(m+12,t,this.sd*L*.8,{type:'sine',v:.08,a:.01,r:.12,vib:3});nt(m,t,this.sd*L*.6,{type:'triangle',v:.03})}
+  if(s%4===0)nt(r,t,this.sd*1.5,{type:'triangle',v:.22,pl:1});if(s%4===2)ch.forEach(n=>nt(n,t,this.sd*1.2,{type:'triangle',v:.035,pl:1,lp:2400}));
+  nz(t,.07,s%2?.018:.032,7500);if(s%4===2)nz(t,.12,.03,5000,'bandpass')}},
+spooky:{name:'Haunted waltz',sd:.2,steps:12,prog:[[38,[62,65,69]],[43,[62,67,70]],[45,[61,64,67]],[38,[62,65,69]]],
+ play(s,t,[r,ch]){if(s===0)nt(r,t,this.sd*3.5,{type:'triangle',v:.26,pl:1});if(s===4||s===8)ch.forEach(m=>nt(m,t,this.sd*3,{type:'square',v:.018,a:.04,r:.2,lp:1300}));
+ if(s===0){nt(r+12,t,this.sd*11,{type:'sawtooth',v:.015,a:.5,r:.8,lp:700});nt(r+19,t,this.sd*11,{type:'sawtooth',v:.01,a:.5,r:.8,lp:700})}
+ if(s%2===0&&Math.random()<.55)nt(pick(ch)+12+(Math.random()<.3?1:0),t,this.sd*(Math.random()<.5?2:4),{type:'sine',v:.07,a:.03,r:.3,vib:9});
+ if(s===6&&Math.random()<.3)nz(t,.6,.02,600,'bandpass')}},
+spring:{name:'Garden pizzicato',sd:60/104/4,steps:16,prog:[[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[59,62,67]]],
+ play(s,t,[r,ch]){if(s%4===0)nt(r,t,this.sd*1.5,{type:'triangle',v:.2,pl:1});if(s%2===0)nt(ch[(s/2)%3]+12,t,this.sd*1.2,{type:'triangle',v:.06,pl:1});
+ if([0,3,6,8,10,13].includes(s)&&Math.random()<.75)nt(pick(ch)+24,t,this.sd*(s===6||s===13?3:1.6),{type:'sine',v:.065,a:.04,r:.15,vib:4});
+ if(s%4===2)nz(t,.03,.012,9000)}},
+summer:{name:'Steel drum calypso',sd:60/116/4,steps:16,prog:[[48,[60,64,67]],[41,[60,65,69]],[43,[59,62,67]],[48,[60,64,67]]],
+ play(s,t,[r,ch]){if([0,3,6,8,11,14].includes(s))nt(r+([3,11].includes(s)?7:0),t,this.sd*1.8,{type:'triangle',v:.22,pl:1});
+ if([0,3,6,10,12].includes(s)){const m=pick(ch)+12+(Math.random()<.4?12:0);nt(m,t,this.sd*1.4,{type:'sine',v:.08,pl:1});nt(m+12,t,this.sd*.5,{type:'triangle',v:.02,pl:1})}
+ if(s%2===0)nz(t,.05,.028,6000,'bandpass');if(s===4||s===12)nz(t,.08,.05,2500,'bandpass');if(s%4===2)ch.forEach(n=>nt(n,t,this.sd*.8,{type:'square',v:.012,pl:1,lp:1800}))}},
+};
 const MZ={timer:0,step:0,next:0};
 function musicOn(){if(!S.music||MZ.timer||document.hidden)return;if(!ac())return;MG.gain.value=.25*S.mvol;MZ.next=AC.currentTime+.08;MZ.step=0;MZ.timer=setInterval(musicTick,25)}
 function musicOff(){clearInterval(MZ.timer);MZ.timer=0}
@@ -653,7 +744,7 @@ const initials=()=>(S.name||'P').trim().split(/\s+/).map(w=>w[0]).join('').slice
 function avHTML(cls='',o={}){const fr=o.frame!==undefined?o.frame:S.eq.frame;const inner=S.pic&&S.pic.startsWith('data:image/')?`<img src="${esc(S.pic)}" alt="">`:`<span class="ini">${esc(initials())}</span>`;return `<span class="av ${cls} ${fr?'fr-'+fr.replace('fr_',''):''}">${inner}</span>`}
 
 /* ---------- HUD, toast, modal, banner ---------- */
-function applyEq(){const b=document.body.style;[['back','--cback'],['chip','--chipc'],['felt','--felt']].forEach(([sl,v])=>{const it=SHOP.find(i=>i.id===S.eq[sl]);it?b.setProperty(v,it.css):b.removeProperty(v)})}
+function applyEq(){document.body.classList.toggle('haschip',!!S.eq.chip);const b=document.body.style;[['back','--cback'],['chip','--chipc'],['felt','--felt']].forEach(([sl,v])=>{const it=SHOP.find(i=>i.id===S.eq[sl]);it?b.setProperty(v,it.css):b.removeProperty(v)})}
 const titleName=()=>{const t=SHOP.find(i=>i.id===S.eq.title);return t?t.name:'Rookie'};
 const SHOWN={cash:null,chips:null},ANIMT={};
 function setNum(k,el,to,f,anim){const from=SHOWN[k];SHOWN[k]=to;const id=(ANIMT[k]||0)+1;ANIMT[k]=id;if(!anim||from===null||Math.abs(from-to)<.001){el.textContent=f(to);return}const p=el.closest('.pill');if(p){p.classList.remove('up','down');void p.offsetWidth;p.classList.add(to>from?'up':'down')}const t0=performance.now(),d=750;const st=now=>{if(ANIMT[k]!==id)return;const q=Math.min(1,(now-t0)/d),e=1-Math.pow(1-q,3);el.textContent=f(q<1?from+(to-from)*e:to);if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
@@ -707,7 +798,7 @@ if(k==='cents'){CENTS=!CENTS;b.closest('.addrow').innerHTML=addRow(id);sfx.tap()
 let v=parseFloat(i.value)||0;const cap=r2(S.chips);
 if(k==='half')v=Math.max(.01,r2(v/2));else if(k==='dbl')v=Math.max(.01,r2(v*2));else if(k==='max')v=cap;else if(k==='add')v=r2(v+ +b.dataset.n);else if(k==='clr')v=0;
 if((k==='dbl'||k==='add')&&cap>0&&v>cap){v=cap;toast('Capped at all your chips')}i.value=String(v);if(PADT===i)$('#padv').textContent=i.value;sfx.chip()});
-function noChips(){toast(S.cash>=1?'Not enough chips. Buy more at the Cage.':'Out of money. Work a shift in Jobs.','bad')}
+function noChips(){toast(S.cash>=1?'Not enough chips. Tap Cage below and you come right back.':'Out of money. Work a shift in Jobs.','bad')}
 function getBet(id){const i=document.getElementById(id);const v=r2(parseFloat(i&&i.value));if(!(v>0)){toast('Enter a bet first','bad');return 0}const mn=gameMin();if(v<mn){toast(`Minimum bet is ${mn} chip${mn===1?'':'s'}`,'bad');return 0}if(v>S.chips+1e-9){noChips();return 0}return v}
 function take(b,newRound=true){S.chips=r2(S.chips-b);if(newRound)S.stats.hands++;hud()}
 /* settle: pays out now; shows the win/loss banner after `delay` ms so it lands after the animation */
@@ -724,15 +815,16 @@ const R={};let CLEAN=[],backTo='floor';
 const onClean=f=>CLEAN.push(f);
 function cleanup(){const c=CLEAN;CLEAN=[];c.forEach(f=>{try{f()}catch(e){}})}
 const navKey=v=>v==='game'?navKey(backTo):(v==='stats'||v==='activity')?'settings':v;
-function go(v){cleanup();closePad();closeKb();closeSheet();CURG=null;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===navKey(v)));if(R[v])R[v]();window.scrollTo(0,0)}
-function openScreen(title,from,fn,gid){backTo=from;go('game');CURG=gid||null;if(gid)[BJ,VP,MN,CR,PL,HP,SL,DC].forEach(o=>o.lastBet=0);$('#gtitle').textContent=title;$('#ginfo').style.display=gid?'':'none';const el=$('#gbody');el.innerHTML='';fn(el)}
+let RET=null;
+function go(v){if(v==='cage'){if(CURG&&$('#v-game').classList.contains('on'))RET={gid:CURG,from:backTo}}else RET=null;cleanup();closePad();closeKb();closeSheet();CURG=null;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===navKey(v)));if(R[v])R[v]();window.scrollTo(0,0)}
+function openScreen(title,from,fn,gid){backTo=from;go('game');CURG=gid||null;if(gid)[BJ,VP,MN,CR,PL,HP,SL,DC,DB].forEach(o=>o.lastBet=0);$('#gtitle').textContent=title;$('#ginfo').style.display=gid?'':'none';const el=$('#gbody');el.innerHTML='';fn(el)}
 $('#ginfo').onclick=()=>{const n=$('#gbody .note');modal(`<h3>How to play</h3><p>${n?n.innerHTML:'Place a bet and play.'}</p><p class="muted">Minimum bet: ${gameMin()} chip${gameMin()===1?'':'s'}.</p><div class="row" style="margin-top:10px"><button class="btn acc" data-x>Got it</button></div>`)};
 $('#gback').onclick=()=>{sfx.tap();go(backTo)};
 $$('.nav button').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.go)});
 $('#hav').onclick=()=>{sfx.tap();go('settings')};
 
 /* ---------- art ---------- */
-const ART={
+const ART={derby:`<svg viewBox="0 0 64 64"><rect x="4" y="44" width="56" height="6" rx="2" fill="#a8743f"/><g fill="currentColor"><ellipse cx="30" cy="32" rx="13" ry="6"/><path d="M40 29 L49 18 L56 20 L56 24 L49 25 L45 34 Z"/><path d="M18 30 Q9 28 8 38 Q13 32 18 34Z"/></g><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M22 36 L18 45"/><path d="M26 36 L28 45"/><path d="M36 36 L33 45"/><path d="M39 35 L45 43"/></g><path d="M27 26 Q30 17 35 21 L35 28 Z" fill="#e63946"/><circle cx="34" cy="18" r="3.4" fill="#e63946"/><rect x="50" y="8" width="4" height="36" fill="#fff"/><rect x="50" y="8" width="4" height="4" fill="#111"/><rect x="50" y="16" width="4" height="4" fill="#111"/></svg>`,
 bj:`<svg viewBox="0 0 64 64"><g transform="rotate(-12 22 34)"><rect x="9" y="14" width="26" height="38" rx="4" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="15" y="27" font-size="11" font-weight="700" fill="#111">K</text></g><g transform="rotate(10 40 32)"><rect x="27" y="12" width="26" height="38" rx="4" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="40" y="37" font-size="16" font-weight="700" text-anchor="middle" fill="#c8102e">A</text></g></svg>`,
 vp:`<svg viewBox="0 0 64 64">${[-24,-8,8,24].map(a=>`<rect x="22" y="12" width="20" height="30" rx="3" fill="#fff" stroke="currentColor" stroke-width="2" transform="rotate(${a} 32 54)"/>`).join('')}<text x="32" y="30" font-size="12" text-anchor="middle" fill="#c8102e" font-weight="700" transform="rotate(24 32 54)">♥&#xFE0E;</text></svg>`,
 mines:`<svg viewBox="0 0 64 64">${[0,1,2].flatMap(r=>[0,1,2].map(c=>`<rect x="${8+c*17}" y="${8+r*17}" width="14" height="14" rx="3" fill="currentColor" opacity="${r===1&&c===1?1:.35}"/>`)).join('')}<path d="M27 28h10l3 4-8 9-8-9z" fill="#36d6c3"/></svg>`,
@@ -808,8 +900,16 @@ function mnCash(el){const mult=mnMult(MN.open.size,MN.m);MN.on=false;settle(MN.b
 const CR={phase:'idle',bet:0,cp:1,t0:0,t:0,m:1,auto:0,cashed:0,hist:[],raf:0,lastBet:10,lastAuto:'',crashT:0};
 const STARS=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*1.6+.3]);
 const growth=t=>Math.exp(t*.00012);
-const crName=()=>S.skin==='medieval'?'Dragon flight':'Rocket crash';
-function crOpen(el){el.innerHTML=`<div class="hist" id="crh"></div><div class="fig crfig grow"><canvas id="crc"></canvas><div class="crm" id="crm">1.00×</div><div class="crs" id="crs"></div></div><div class="controls" id="crctl"></div><p class="note">${S.skin==='medieval'?'The dragon can fall from the sky':'The rocket can explode'} at any moment. Cash out before it does.</p>`;
+const CRT={medieval:['Dragon flight','Cash out before it falls','The dragon can fall from the sky','The dragon fell! Fly again?','The dragon is ready'],
+cyber:['Hover rush','Cash out before it shorts','The hovercar can short out','System crash! Boot again?','Engines humming'],
+agent:['Jet escape','Cash out before it goes down','The jet can be shot down','Mayday! Fly again?','Cleared for takeoff'],
+winter:['Sleigh ride','Cash out before it tumbles','The sleigh can tumble from the sky','Into the snowbank! Ride again?','Reindeer ready'],
+spooky:['Broom flight','Cash out before the spell breaks','The broom spell can break','The spell broke! Fly again?','Broom ready'],
+spring:['Balloon lift','Cash out before it pops','The balloon can pop','Pop! Float again?','Balloon ready'],
+summer:['Kite flyer','Cash out before the string snaps','The kite string can snap','Snap! Fly again?','Wind is up']};
+const crT=i=>(CRT[S.skin]||['Rocket crash','Cash out before it blows','The rocket can explode','Kaboom! Launch again?','Ready for launch'])[i];
+const crName=()=>crT(0);
+function crOpen(el){el.innerHTML=`<div class="hist" id="crh"></div><div class="fig crfig grow"><canvas id="crc"></canvas><div class="crm" id="crm">1.00×</div><div class="crs" id="crs"></div></div><div class="controls" id="crctl"></div><p class="note">${crT(2)} at any moment. Cash out before it does.</p>`;
 crCtl();crHist();cancelAnimationFrame(CR.raf);CR.raf=requestAnimationFrame(crLoop);
 onClean(()=>{cancelAnimationFrame(CR.raf);if(CR.phase==='fly'){if(!CR.cashed)crCash(fl2(CR.m));CR.hist.unshift(CR.cp);CR.phase='idle'}})}
 function crHist(){const h=$('#crh');if(h)h.innerHTML=CR.hist.length?CR.hist.map(v=>`<span class="hc ${v>=2?'up':'dn'}">${v.toFixed(2)}×</span>`).join(''):'<span class="muted" style="font-size:14px">Recent crash points appear here</span>'}
@@ -819,7 +919,7 @@ function crLaunch(){const b=getBet('crb');if(!b)return;const a=parseFloat($('#cr
 function crCash(at){if(CR.phase!=='fly'||CR.cashed)return;CR.cashed=at;settle(CR.bet,CR.bet*at,{label:`Cashed out at ${at.toFixed(2)}×`});const m=$('#crm');if(m)m.className='crm good';crCtl()}
 function crLoop(now){CR.raf=requestAnimationFrame(crLoop);const st=$('#crs'),mm=$('#crm');
 if(CR.phase==='fly'){const t=now-CR.t0;let m=growth(t);if(CR.auto&&!CR.cashed&&Math.min(m,CR.cp)>=CR.auto)crCash(CR.auto);if(m>=CR.cp){m=CR.cp;CR.phase='crash';CR.crashT=now;CR.hist.unshift(CR.cp);CR.hist=CR.hist.slice(0,14);if(!CR.cashed)settle(CR.bet,0,{label:`${S.skin==='medieval'?'Dragon fell':'Crashed'} at ${CR.cp.toFixed(2)}×`,delay:400});if(mm&&!CR.cashed)mm.className='crm bad';crCtl();crHist()}CR.m=m;CR.t=t;const b=$('#crco');if(b)b.textContent='Cash out '+fmt(CR.bet*fl2(m))}
-if(mm)mm.textContent=CR.m.toFixed(2)+'×';if(st)st.textContent=CR.phase==='fly'?(CR.cashed?'You got out safe':'Flying… cash out any time'):CR.phase==='crash'?(S.skin==='medieval'?'The dragon fell! Fly again?':'Kaboom! Launch again?'):(S.skin==='medieval'?'The dragon is ready':'Ready for launch');crDraw(now)}
+if(mm)mm.textContent=CR.m.toFixed(2)+'×';if(st)st.textContent=CR.phase==='fly'?(CR.cashed?'You got out safe':'Flying… cash out any time'):CR.phase==='crash'?crT(3):crT(4);crDraw(now)}
 const RKT={classic:{body:'#eef1f5',fin:'#d7263d',win:'#4aa3ff',fl:'#ffb02e',core:'#fff3c4'},classy:{body:'#d8b45a',fin:'#1a1712',win:'#fbf7ee',fl:'#ffb02e',core:'#fff3c4',rivet:'#8a6a1e'},modern:{body:'#ffffff',fin:'#1a73ff',win:'#ff3d57',fl:'#7fd8ff',core:'#ffffff',stripe:'#ff3d57'}};
 function dragon(x,now,fire){const f=Math.sin(now/85);x.fillStyle='#6e1414';x.globalAlpha=.75;x.beginPath();x.moveTo(-2,-2);x.lineTo(-9+4*f,-22*f-6);x.lineTo(-17,-4);x.closePath();x.fill();x.globalAlpha=1;
 x.fillStyle='#8b1e1e';x.beginPath();x.moveTo(-8,-2);x.quadraticCurveTo(-24,-6,-34,4);x.lineTo(-39,1);x.lineTo(-36,8);x.quadraticCurveTo(-22,5,-8,4);x.fill();
@@ -828,8 +928,21 @@ x.fillStyle='#8b1e1e';x.beginPath();x.moveTo(8,-4);x.quadraticCurveTo(16,-11,20,
 x.strokeStyle='#d9b45a';x.lineWidth=1.6;x.beginPath();x.moveTo(18,-9);x.lineTo(13,-14);x.stroke();x.fillStyle='#ffd54f';x.beginPath();x.arc(20.5,-6,1.3,0,7);x.fill();
 x.fillStyle='#a52a2a';x.beginPath();x.moveTo(3,-3);x.lineTo(-5+5*f,-26*f-8);x.lineTo(-3+2*f,-12*f-3);x.lineTo(-14,-3);x.closePath();x.fill();
 if(fire&&Math.random()<.85){const L=10+Math.random()*14;x.fillStyle='#ff9800';x.beginPath();x.moveTo(26,-5);x.lineTo(26+L,-10);x.lineTo(26+L*1.1,-2);x.closePath();x.fill();x.fillStyle='#ffd54f';x.beginPath();x.moveTo(26,-5);x.lineTo(26+L*.6,-7.5);x.lineTo(26+L*.6,-3.5);x.fill()}}
-function vehicle(x,cx,cy,ang,sc,flame,now){x.save();x.translate(cx,cy);x.rotate(ang);x.scale(sc,sc);const sk=S.skin;
-if(sk==='medieval')dragon(x,now,flame);
+
+function vehX(x,sk,flame,now){const fl=(c,L)=>{x.fillStyle=c;x.beginPath();x.moveTo(-14,-4);x.lineTo(-14-L-Math.random()*8,0);x.lineTo(-14,4);x.fill()};
+if(sk==='cyber'){if(flame){x.shadowBlur=12;x.shadowColor='#00ffea';fl('#00ffea',8)}x.shadowBlur=10;x.shadowColor='#fcee0a';x.fillStyle='#1a1e3a';x.beginPath();x.moveTo(20,2);x.lineTo(8,-6);x.lineTo(-14,-5);x.lineTo(-16,4);x.lineTo(16,6);x.closePath();x.fill();x.strokeStyle='#fcee0a';x.lineWidth=1.6;x.stroke();x.fillStyle='#00ffea';x.fillRect(-2,-5,10,4);x.fillStyle='#ff3b6b';x.fillRect(-15,-1,3,3);x.shadowBlur=0;x.fillStyle='rgba(0,255,234,.5)';x.fillRect(-10,7,22,1.5);return true}
+if(sk==='agent'){if(flame)fl('#ffb02e',10);x.fillStyle='#c0c0c0';x.beginPath();x.moveTo(22,0);x.lineTo(10,-3);x.lineTo(-14,-3);x.lineTo(-14,3);x.lineTo(10,3);x.closePath();x.fill();x.fillStyle='#8a8a8a';x.beginPath();x.moveTo(6,-2);x.lineTo(-6,-16);x.lineTo(-10,-16);x.lineTo(-4,-2);x.fill();x.beginPath();x.moveTo(6,2);x.lineTo(-6,16);x.lineTo(-10,16);x.lineTo(-4,2);x.fill();x.beginPath();x.moveTo(-10,-2);x.lineTo(-16,-9);x.lineTo(-16,-2);x.fill();x.fillStyle='#1a1a2e';x.beginPath();x.ellipse(12,-1,4,1.8,0,0,7);x.fill();x.fillStyle='#b3121f';x.fillRect(-12,-.8,6,1.6);return true}
+if(sk==='winter'){const b=Math.sin(now/90)*1.5;x.fillStyle='#7a4a24';x.beginPath();x.ellipse(14,-3+b,6,3,0,0,7);x.fill();x.fillRect(18,-9+b,2,6);x.strokeStyle='#5a3418';x.lineWidth=1.2;x.beginPath();x.moveTo(19,-9+b);x.lineTo(22,-13+b);x.moveTo(19,-9+b);x.lineTo(17,-13+b);x.stroke();x.fillStyle='#e63946';x.beginPath();x.arc(21,-7+b,1.4,0,7);x.fill();
+x.strokeStyle='#d9b45a';x.lineWidth=1;x.beginPath();x.moveTo(10,-2+b);x.lineTo(2,-2);x.stroke();x.fillStyle='#c1121f';x.beginPath();x.moveTo(-14,-6);x.lineTo(4,-6);x.lineTo(6,2);x.lineTo(-12,2);x.closePath();x.fill();x.strokeStyle='#f2c14e';x.lineWidth=1.6;x.beginPath();x.moveTo(-16,5);x.lineTo(6,5);x.quadraticCurveTo(10,5,9,1);x.stroke();x.fillStyle='#2d6a4f';x.beginPath();x.arc(-8,-8,4,0,7);x.fill();if(flame){x.fillStyle='rgba(255,255,255,.8)';for(let k=0;k<4;k++)x.fillRect(-18-Math.random()*14,-4+Math.random()*10,1.6,1.6)}return true}
+if(sk==='spooky'){x.strokeStyle='#7a4a24';x.lineWidth=2;x.beginPath();x.moveTo(18,0);x.lineTo(-10,0);x.stroke();x.fillStyle='#c9a24e';x.beginPath();x.moveTo(-10,-1);x.lineTo(-20,-6);x.lineTo(-22,0);x.lineTo(-20,6);x.lineTo(-10,1);x.fill();
+x.fillStyle='#2b1a3f';x.beginPath();x.moveTo(-4,-1);x.lineTo(6,-1);x.lineTo(2,-11);x.closePath();x.fill();x.fillStyle='#9bdc6b';x.beginPath();x.arc(4,-12,2.6,0,7);x.fill();x.fillStyle='#120a1c';x.beginPath();x.moveTo(-1,-13);x.lineTo(9,-13);x.lineTo(4,-22);x.closePath();x.fill();x.fillRect(-2,-14,12,1.6);if(flame){x.fillStyle='#ff8c1a';for(let k=0;k<3;k++){x.beginPath();x.arc(-24-Math.random()*12,(Math.random()-.5)*8,1.3,0,7);x.fill()}}return true}
+if(sk==='summer'){const w=Math.sin(now/120)*3;x.fillStyle='#ffb703';x.beginPath();x.moveTo(18,0);x.lineTo(2,-10);x.lineTo(-10,0);x.lineTo(2,10);x.closePath();x.fill();x.fillStyle='#ff6b6b';x.beginPath();x.moveTo(18,0);x.lineTo(2,-10);x.lineTo(2,10);x.closePath();x.fill();x.strokeStyle='#fffaf0';x.lineWidth=.8;x.beginPath();x.moveTo(18,0);x.lineTo(-10,0);x.moveTo(2,-10);x.lineTo(2,10);x.stroke();
+x.strokeStyle='#fffaf0';x.lineWidth=1;x.beginPath();x.moveTo(-10,0);x.quadraticCurveTo(-18,w,-26,-w);x.stroke();['#00a3c4','#ff6b6b','#ffb703'].forEach((c,k)=>{x.fillStyle=c;x.beginPath();x.arc(-14-k*5,(k%2?w:-w)*.5,1.6,0,7);x.fill()});return true}
+return false}
+function balloon(x,now,flame){const b=Math.sin(now/300)*1.2;x.fillStyle='#ff8fb8';x.beginPath();x.ellipse(0,-10+b,11,13,0,0,7);x.fill();x.fillStyle='#ffd166';x.beginPath();x.ellipse(0,-10+b,4,13,0,0,7);x.fill();x.strokeStyle='#7a4a24';x.lineWidth=.9;x.beginPath();x.moveTo(-8,0+b);x.lineTo(-4,10);x.moveTo(8,0+b);x.lineTo(4,10);x.stroke();x.fillStyle='#8b5a2b';x.fillRect(-5,10,10,6);if(flame){x.fillStyle='#ffb02e';x.beginPath();x.moveTo(-2,8);x.lineTo(0,3-Math.random()*4);x.lineTo(2,8);x.fill()}}
+function vehicle(x,cx,cy,ang,sc,flame,now){x.save();x.translate(cx,cy);const sk=S.skin;if(sk!=='spring')x.rotate(ang);x.scale(sc,sc);
+if(sk==='spring')balloon(x,now,flame);else if(vehX(x,sk,flame,now)){}
+else if(sk==='medieval')dragon(x,now,flame);
 else if(sk==='club'){x.lineWidth=2.2;x.shadowBlur=14;x.shadowColor='#ff2bd6';x.strokeStyle='#ff2bd6';x.beginPath();x.moveTo(20,0);x.quadraticCurveTo(10,-10,-14,-7);x.lineTo(-14,7);x.quadraticCurveTo(10,10,20,0);x.stroke();x.beginPath();x.moveTo(-6,-7);x.lineTo(-16,-15);x.lineTo(-14,-6);x.moveTo(-6,7);x.lineTo(-16,15);x.lineTo(-14,6);x.stroke();
 x.strokeStyle='#22e6ff';x.shadowColor='#22e6ff';x.beginPath();x.arc(5,0,3.6,0,7);x.stroke();if(flame){x.beginPath();x.moveTo(-15,-4);x.lineTo(-24-Math.random()*14,0);x.lineTo(-15,4);x.stroke()}}
 else{const P=RKT[sk]||RKT.classic;if(flame){x.fillStyle=P.fl;x.beginPath();x.moveTo(-14,-5);x.lineTo(-24-Math.random()*12,0);x.lineTo(-14,5);x.fill();x.fillStyle=P.core;x.beginPath();x.moveTo(-14,-2.5);x.lineTo(-19-Math.random()*5,0);x.lineTo(-14,2.5);x.fill()}
@@ -866,7 +979,7 @@ const gap=W/(ROWS+2),top=gap*.9,slotH=Math.max(24,gap*.85),gy=(H-top-slotH-12)/R
 x.fillStyle=club?'#22e6ff':'rgba(255,255,255,.85)';if(club){x.shadowBlur=8;x.shadowColor='#22e6ff'}for(let i=0;i<ROWS;i++)for(let j=0;j<i+3;j++){x.beginPath();x.arc(x0+(j-(i+2)/2)*gap,top+i*gy,pr,0,7);x.fill()}x.shadowBlur=0;
 const sy=top+(ROWS-.35)*gy,mult=PLM[PL.risk];x.textAlign='center';x.textBaseline='middle';x.font=`800 ${Math.max(10,Math.min(14,gap*.34))}px system-ui`;
 for(let k=0;k<=ROWS;k++){const cx=x0+(k-ROWS/2)*gap,f=PL.flash[k]&&now-PL.flash[k]<350?6:0;x.fillStyle=slotCol(mult[k]);x.beginPath();x.roundRect?x.roundRect(cx-gap/2+2,sy+f,gap-4,slotH,5):x.rect(cx-gap/2+2,sy+f,gap-4,slotH);x.fill();x.fillStyle='#1a1a1a';x.fillText(mult[k]>=100?Math.round(mult[k]):mult[k],cx,sy+f+slotH/2)}
-const D=115,done=[];x.fillStyle=club?'#ff2bd6':'#ff5a5a';
+const D=115,done=[];x.fillStyle=({club:'#ff2bd6',cyber:'#fcee0a',agent:'#e2e2e2',winter:'#ffffff',spooky:'#ff8c1a',spring:'#ff8fb8',summer:'#ffb703',medieval:'#e0b23a'})[S.skin]||'#ff5a5a';
 for(const b of PL.balls){const s=(now-b.t0)/D;if(s>=ROWS+1){done.push(b);continue}const seg=Math.floor(s),f=s-seg;
 const P=i=>{if(i<0)return[0,top-gy*1.1];let kk=0;for(let q=0;q<i;q++)kk+=b.path[q];return[(kk-i/2)*gap,(i<ROWS?top+i*gy:sy)-pr-br]};
 const[ax,ay]=P(seg-1),[bx,by]=P(seg);const e=f*f*(3-2*f);const px=x0+ax+(bx-ax)*e,py=ay+(by-ay)*f-(seg>0?Math.sin(Math.PI*f)*gy*.45:0);x.beginPath();x.arc(px,py,br,0,7);x.fill()}
@@ -946,17 +1059,46 @@ $('#dcg').onclick=()=>{if(DC.pend)return;const b=getBet('dcb');if(!b)return;DC.l
 const fin=()=>{clearInterval(iv);clearTimeout(tm);DC.pend=null;DC.roll=roll;settle(b,pay,{label:`Rolled ${roll.toFixed(2)}`});const rr=$('#dcr');if(rr){rr.textContent=roll.toFixed(2);rr.className='droll '+(win?'win':'lose')}const g=$('#dcg');if(g)g.disabled=false};const tm=setTimeout(fin,450);DC.pend=fin};
 onClean(()=>DC.pend&&DC.pend())}
 
+/* ---------- DERBY: pick one of four horses ---------- */
+const HNAMES=['Lucky Clover','Midnight Run','Golden Hoof','Thunder Jack','Silver Spur','Dusty Rose','Royal Flush','Wild Card','Neon Dancer','High Roller','Copper Penny','Big Blind','Rocket Mane','Sugar Rush','Last Call','Jackpot Joe','Velvet Ace','Prairie Fire','Snake Eyes','Cash Cow'];
+const HCOL=['#e63946','#1d6fe0','#f2c14e','#2bb673','#a24bd6','#ff8c1a','#f4f4f4','#ff5fa2'];
+const DB={lastBet:0,pick:-1,field:null,pend:null,raf:0};
+function dbField(){const nm=[...HNAMES].sort(()=>Math.random()-.5),cl=[...HCOL].sort(()=>Math.random()-.5),pr=[.4,.3,.2,.1].sort(()=>Math.random()-.5);DB.field=pr.map((p,i)=>({n:nm[i],c:cl[i],p,o:Math.round(.95/p*100)/100}));DB.pick=-1}
+const HSVG=(c,n)=>`<svg viewBox="0 0 62 40" aria-hidden="true"><g fill="#5a3a1e"><ellipse cx="28" cy="22" rx="16" ry="7"/><path d="M39 18 L49 7 L57 9 L57 13 L50 14 L45 24 Z"/><path d="M14 19 Q3 17 2 29 Q8 22 14 24Z"/></g><g stroke="#5a3a1e" stroke-width="3" stroke-linecap="round"><path d="M18 27 L13 37"/><path d="M22 27 L24 37"/><path d="M34 27 L31 37"/><path d="M38 26 L44 35"/></g><path d="M45 9 L49 3" stroke="#2a1a0c" stroke-width="2"/><path d="M24 15 Q27 5 33 9 L33 17 Z" fill="${c}" stroke="rgba(0,0,0,.35)"/><circle cx="32" cy="6" r="3.6" fill="${c}" stroke="#fff" stroke-width="1"/><rect x="21" y="16" width="13" height="8" rx="2" fill="#fff"/><text x="27.5" y="22.6" font-size="7.5" font-weight="900" text-anchor="middle" fill="#111" font-family="system-ui">${n}</text></svg>`;
+function dbOpen(el){if(!DB.field)dbField();
+el.innerHTML=`<div class="track grow" id="dbt">${DB.field.map((h,i)=>`<div class="lane2"><span class="ln">${i+1}</span><div class="horse" id="hz${i}">${HSVG(h.c,i+1)}</div></div>`).join('')}<div class="finish"></div></div>
+<div class="dmsg" id="dbm">Pick a horse, set your bet, then start the race</div>
+<div class="hpick" id="dbp"></div>
+<div class="controls">${betBox('dbb',DB.lastBet)}<button class="btn acc" id="dbg">Start race</button></div>
+<p class="note">Four horses run. The favorite wins most often but pays least. A long shot pays big. Odds show what your bet is multiplied by if your horse wins.</p>`;
+const cards=()=>{const pp=$('#dbp');if(!pp)return;pp.innerHTML=DB.field.map((h,i)=>`<button class="hcard ${DB.pick===i?'on':''}" data-h="${i}" ${DB.pend?'disabled':''}><i style="background:${h.c}"></i><b>${i+1}. ${esc(h.n)}</b><span>${h.o.toFixed(2)}×</span><small>${Math.round(h.p*100)}% to win${i===DB.field.reduce((a,x,k)=>x.p>DB.field[a].p?k:a,0)?' · favorite':''}</small></button>`).join('');$$('[data-h]',el).forEach(b=>b.onclick=()=>{if(DB.pend)return;DB.pick=+b.dataset.h;sfx.tap();cards()})};cards();
+const fresh=()=>{const t=$('#dbt');if(!t)return;DB.done=0;dbField();t.innerHTML=DB.field.map((h,i)=>`<div class="lane2"><span class="ln">${i+1}</span><div class="horse" id="hz${i}">${HSVG(h.c,i+1)}</div></div>`).join('')+'<div class="finish"></div>';cards();const m=$('#dbm');if(m)m.textContent='New field posted. Pick your horse'};
+$('#dbg').onclick=()=>{if(DB.pend)return;if(DB.pick<0)return toast('Pick a horse first','bad');const b=getBet('dbb');if(!b)return;DB.lastBet=b;take(b);
+ let r=Math.random(),win=0;for(let i=0;i<4;i++){r-=DB.field[i].p;if(r<=0){win=i;break}win=i}
+ const T0=4600,ord=[0,1,2,3].filter(i=>i!==win).sort(()=>Math.random()-.5),T=[];T[win]=T0;ord.forEach((h,k)=>T[h]=T0+180+k*220+Math.random()*260);
+ const ph=[0,1,2,3].map(()=>[Math.random()*6,2+Math.random()*3,.04+Math.random()*.05]),pick=DB.pick,h=DB.field[pick],wh=DB.field[win];
+ $('#dbg').disabled=true;cards();$$('#dbt .horse').forEach(x=>x.classList.add('run'));sfx.tap();
+ const tr=$('#dbt'),W=tr.clientWidth,span=W-24-22-62+14,st=performance.now();let lastLead=-1;
+ const pos=(i,t)=>{const u=Math.min(1,t/T[i]),[f,k,a]=ph[i];return Math.min(1,u+a*Math.sin(Math.PI*u)*Math.sin(k*u*Math.PI+f))};
+ const fin=()=>{cancelAnimationFrame(DB.raf);clearTimeout(tm);DB.pend=null;const won=pick===win;settle(b,won?b*h.o:0,{label:`${wh.n} wins`});$$('#dbt .horse').forEach(x=>x.classList.remove('run'));const m=$('#dbm');if(m)m.textContent=won?`${wh.n} wins! Your horse came through`:`${wh.n} wins. ${h.n} fell short`;const g=$('#dbg');if(g){g.disabled=false;g.textContent='Race again'}cards();DB.done=1;DB.fresh=setTimeout(fresh,1800)};
+ const tick=now=>{const t=now-st,ps=[0,1,2,3].map(i=>pos(i,t));ps.forEach((p,i)=>{const e=document.getElementById('hz'+i);if(e)e.style.transform=`translateX(${(p*span).toFixed(1)}px)`});
+  const lead=ps.indexOf(Math.max(...ps)),m=$('#dbm');if(m&&lead!==lastLead&&t<T0-200){lastLead=lead;m.textContent=t<400?'And they’re off!':`${DB.field[lead].n} takes the lead!`}
+  if(t>=Math.max(...T))return fin();DB.raf=requestAnimationFrame(tick)};
+ clearTimeout(DB.fresh);DB.pend=fin;DB.raf=requestAnimationFrame(tick);const tm=setTimeout(()=>DB.pend&&DB.pend(),T0+2500)};
+onClean(()=>{if(DB.pend)DB.pend();clearTimeout(DB.fresh);if(DB.done){DB.done=0;dbField()}})}
+
 /* ---------- game list (add new games here) ---------- */
 const GAMES=[
 {id:'bj',min:5,name:'Blackjack',sub:'Beat the dealer to 21',art:()=>ART.bj,open:bjOpen},
 {id:'vp',min:5,name:'Poker',sub:'Being reworked',art:()=>ART.vp,open:vpOpen,closed:true},
 {id:'mines',min:5,name:'Mines',sub:'Find gems, dodge mines',art:()=>ART.mines,open:mnOpen},
-{id:'crash',min:5,name:crName,sub:()=>S.skin==='medieval'?'Cash out before it falls':'Cash out before it blows',art:()=>S.skin==='medieval'?ART.dragon:ART.crash,open:crOpen},
+{id:'crash',min:5,name:crName,sub:()=>crT(1),art:()=>S.skin==='medieval'?ART.dragon:ART.crash,open:crOpen},
 {id:'plinko',min:1,name:'Plinko',sub:'Drop balls through pegs',art:()=>ART.plinko,open:plOpen},
 {id:'hop',min:1,name:'Frog hop',sub:'Jump lanes, grow the payout',art:()=>ART.hop,open:hpOpen},
 {id:'roul',min:5,name:'Roulette',sub:'Single-zero wheel',art:()=>ART.roul,open:rlOpen},
 {id:'slots',min:1,name:'Slots',sub:'Three-reel classic',art:()=>ART.slots,open:slOpen},
-{id:'dice',min:5,name:'Dice',sub:'Roll over or under',art:()=>ART.dice,open:dcOpen}];
+{id:'dice',min:5,name:'Dice',sub:'Roll over or under',art:()=>ART.dice,open:dcOpen},
+{id:'derby',min:5,name:'Derby',sub:'Pick one of four horses',art:()=>ART.derby,open:dbOpen}];
 const val=v=>typeof v==='function'?v():v;
 
 const firstName=()=>esc((S.name||'Player').trim().split(/\s+/)[0]);
@@ -994,7 +1136,7 @@ const rs=$('#rsst');if(rs)rs.onclick=()=>ask('Reset game stats?','Clears the per
 
 /* ---------- CAGE ---------- */
 let CMODE='buy';
-R.cage=()=>{const buy=CMODE==='buy';$('#v-cage').innerHTML=`<header class="vh cagehead sm"><h1>The cage</h1><p>Cash and chips trade 1 to 1. No fees.</p></header>
+R.cage=()=>{const buy=CMODE==='buy',rg=RET&&GAMES.find(g=>g.id===RET.gid);$('#v-cage').innerHTML=`<header class="vh cagehead sm"><h1>The cage</h1><p>Cash and chips trade 1 to 1. No fees.</p>${rg?`<button class="btn sm" id="cret" style="margin-top:6px">&larr; Back to ${esc(val(rg.name))}</button>`:''}</header>
 <section class="panel cagebox"><div class="segc"><button data-cm="buy" class="${buy?'on':''}">Buy chips</button><button data-cm="sell" class="${buy?'':'on'}">Cash out</button></div>
 <div class="flow"><div><span>${buy?'Wallet':'Chips'}</span><b>${buy?money(S.cash):fmt(S.chips)}</b></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><div><span>${buy?'Chips':'Wallet'}</span><b>${buy?fmt(S.chips):money(S.cash)}</b></div></div>
 <label class="sr" for="camt">${buy?'Cash to exchange':'Chips to cash out'}</label><input id="camt" class="inp amt padin" readonly inputmode="none" data-pad data-label="${buy?'Cash to exchange ($)':'Chips to cash out'}" placeholder="0">
@@ -1002,8 +1144,9 @@ R.cage=()=>{const buy=CMODE==='buy';$('#v-cage').innerHTML=`<header class="vh ca
 <div class="crow"><button class="mini" data-q="clr">Clear</button><button class="btn acc big" id="cgo">${buy?'Buy chips':'Cash out'}</button></div></section>`;
 $$('[data-cm]').forEach(b=>b.onclick=()=>{CMODE=b.dataset.cm;sfx.tap();R.cage()});
 $$('[data-q]').forEach(b=>b.onclick=()=>{const i=$('#camt'),max=CMODE==='buy'?S.cash:S.chips,q=b.dataset.q;if(q==='cents'){const keep=i.value;CENTS=!CENTS;sfx.tap();R.cage();$('#camt').value=keep;return}i.value=q==='clr'?'':q==='all'?fl2(max):r2(Math.min(max,(parseFloat(i.value)||0)+ +q));if(PADT===i)$('#padv').textContent=i.value||'0';sfx.chip()});
-$('#cgo').onclick=()=>xchg(CMODE)};
-function xchg(t){const a=r2(parseFloat($('#camt').value));if(!(a>0))return toast('Enter an amount first','bad');if(t==='buy'){if(a>S.cash+1e-9)return toast('Not enough cash in your wallet','bad');S.cash=r2(S.cash-a);S.chips=r2(S.chips+a);logIt('Bought chips',-a);toast(`Bought ${fmt(a)} chips`,'good')}else{if(a>S.chips+1e-9)return toast('Not enough chips','bad');S.chips=r2(S.chips-a);S.cash=r2(S.cash+a);logIt('Cashed out chips',a);toast(`Cashed out ${money(a)}`,'good')}closePad();sfx.chip();hud(true);R.cage()}
+$('#cgo').onclick=()=>xchg(CMODE);const cr=$('#cret');if(cr)cr.onclick=()=>{sfx.tap();retGame()}};
+function retGame(){const r=RET,g=r&&GAMES.find(x=>x.id===r.gid);RET=null;if(!g)return;openScreen(val(g.name),r.from,g.open,g.id)}
+function xchg(t){const a=r2(parseFloat($('#camt').value));if(!(a>0))return toast('Enter an amount first','bad');if(t==='buy'){if(a>S.cash+1e-9)return toast('Not enough cash in your wallet','bad');S.cash=r2(S.cash-a);S.chips=r2(S.chips+a);logIt('Bought chips',-a);toast(`Bought ${fmt(a)} chips`,'good')}else{if(a>S.chips+1e-9)return toast('Not enough chips','bad');S.chips=r2(S.chips-a);S.cash=r2(S.cash+a);logIt('Cashed out chips',a);toast(`Cashed out ${money(a)}`,'good')}closePad();sfx.chip();hud(true);if(t==='buy'&&RET){setTimeout(()=>{if(RET&&$('#v-cage').classList.contains('on'))retGame()},650);return}R.cage()}
 R.activity=()=>{$('#v-activity').innerHTML=`<div class="gh"><button class="mini" data-to="settings" aria-label="Back to settings">&larr;</button><h2>Activity</h2></div><section class="panel">${S.log.length?`<ul class="log">${S.log.map(l=>`<li><span>${esc(l.x)}</span><b class="${l.a>=0?'pos':'neg'}">${l.a>=0?'+':'−'}${money(Math.abs(l.a))}</b></li>`).join('')}</ul>`:'<p class="muted">Nothing yet. Exchanges, shifts and purchases show up here as cash in and out of your wallet.</p>'}</section>`;$$('#v-activity [data-to]').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.to)})};
 
 /* ---------- JOBS (add new jobs here) ---------- */
@@ -1120,7 +1263,9 @@ const SHOP=[
 {id:'soon_tables',cat:'Coming soon',name:'New tables',desc:'Baccarat, craps, keno and more',soon:true},
 {id:'soon_rooms',cat:'Coming soon',name:'Hotel rooms',desc:'Decorate your own suite',soon:true}];
 const CATICON={'Badges':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>`,'Job gear':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`,'Luxury':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>`,'Coming soon':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`};
-const GROUPS=[['Style',['Card backs','Table felt','Chip colors','Profile frames','Titles','Badges']],['Job gear',['Job gear']],['Big goals',['Luxury']],['Coming soon',['Coming soon']]];let SGRP='Style';
+const GROUPS=[['Styles',['Casino styles']],['Style',['Card backs','Table felt','Chip colors','Profile frames','Titles','Badges']],['Job gear',['Job gear']],['Big goals',['Luxury']],['Coming soon',['Coming soon']]];let SGRP='Styles';
+function skinShop(){const sec=(t,l)=>`<div class="shsec"><h3>${t}</h3><span>${l.filter(k=>skOwn(k.id)).length} of ${l.length} owned</span></div><div class="skins">${l.map(k=>{const on=S.skin===k.id,o=skOwn(k.id),can=S.cash>=k.price;return `<div class="skin ${on?'on':''}" style="background:${k.bg};color:${k.ink};font-family:${k.font}"><span class="sw">${k.sw.map(c=>`<i style="background:${c}"></i>`).join('')}<b style="margin-left:auto;font-size:22px">${k.ico}</b></span><b>${k.name}</b><small>${k.note} · ${MUSIC[k.id].name}</small><span style="margin-top:auto;font-family:var(--bf)">${on?'<button class="btn sm" disabled>In use</button>':o?`<button class="btn sm acc" data-sku="${k.id}">Use</button>`:`<button class="btn sm ${can?'acc':''}" data-skb="${k.id}" ${can?'':'disabled'}>${money(k.price)}</button>`}</span></div>`}).join('')}</div>`;
+return `<p class="muted" style="font-size:14px;margin:4px 2px 8px">Each style changes the tables, cards, chips, crash ride, music and background effects.</p>`+sec('Casino styles',SKINS.filter(k=>!k.season))+sec('Seasonal',SKINS.filter(k=>k.season))}
 function preview(i){if(i.slot==='frame')return avHTML('sm',{frame:i.id});if(i.slot==='back')return `<div class="card back" style="background:${i.css}"></div>`;if(i.slot==='chip')return `<span class="bigchip" style="background:${i.css}"></span>`;if(i.slot==='felt')return `<span class="felt-sw" style="background:${i.css}"></span>`;if(i.slot==='title')return `<span class="ttl">${esc(i.name)}</span>`;return CATICON[i.cat]||''}
 function itemCard(i){const o=S.owned.includes(i.id),eq=i.slot&&S.eq[i.slot]===i.id,can=S.cash>=i.price;let btn;
 if(i.soon)btn='<button class="btn sm" disabled>Coming soon</button>';else if(!o)btn=`<button class="btn sm ${can?'acc':''}" data-buy="${i.id}" ${can?'':'disabled'}>${money(i.price)}</button>`;else if(i.slot)btn=`<button class="btn sm ${eq?'':'acc'}" data-eq="${i.id}">${eq?'Remove':'Use'}</button>`;else btn='<button class="btn sm" disabled>Owned</button>';
@@ -1130,39 +1275,62 @@ R.shop=(o={})=>{const ot=$('#v-shop .tabs'),osl=ot?ot.scrollLeft:0,sy=window.scr
 const grp=GROUPS.find(g=>g[0]===SGRP)||GROUPS[0];
 $('#v-shop').innerHTML=`<header class="vh"><h1>Shop</h1><p>Wallet: <b>${money(S.cash)}</b>. Style your casino, earn more at work, and save up for the big stuff.</p></header>
 <section class="panel shophead">${avHTML('lg')}<div style="flex:1 1 220px"><b class="pname">${esc(S.name)}</b><span class="ptitle">${esc(titleName())}</span><div class="eqrow">${eqs}</div></div><button class="btn sm" data-to="settings">Edit profile</button></section>
-<div class="tabs" role="tablist">${GROUPS.map(([g,cats])=>{const its=SHOP.filter(i=>cats.includes(i.cat)&&!i.soon),own=its.filter(i=>S.owned.includes(i.id)).length;return `<button class="${g===grp[0]?'on':''}" data-grp="${g}" role="tab" aria-selected="${g===grp[0]}">${g}${its.length?` · ${own}/${its.length}`:''}</button>`}).join('')}</div>
+<div class="tabs" role="tablist">${GROUPS.map(([g,cats])=>{const its=g==='Styles'?SKINS:SHOP.filter(i=>cats.includes(i.cat)&&!i.soon),own=g==='Styles'?SKINS.filter(k=>skOwn(k.id)).length:its.filter(i=>S.owned.includes(i.id)).length;return `<button class="${g===grp[0]?'on':''}" data-grp="${g}" role="tab" aria-selected="${g===grp[0]}">${g}${its.length?` · ${own}/${its.length}`:''}</button>`}).join('')}</div>
 ${grp[1].length>1?`<div class="jump">${grp[1].map((c,k)=>`<button data-jump="sec${k}">${c}</button>`).join('')}</div>`:''}
-${grp[1].map((c,k)=>{const its=SHOP.filter(i=>i.cat===c).sort((a,b)=>(a.price||0)-(b.price||0)),own=its.filter(i=>S.owned.includes(i.id)).length;return `${grp[1].length>1?`<div class="shsec" id="sec${k}"><h3>${c}</h3><span>${own} of ${its.length} owned</span></div>`:''}<div class="items">${its.map(itemCard).join('')}</div>`}).join('')}`;
+${grp[0]==='Styles'?skinShop():grp[1].map((c,k)=>{const its=SHOP.filter(i=>i.cat===c).sort((a,b)=>(a.price||0)-(b.price||0)),own=its.filter(i=>S.owned.includes(i.id)).length;return `${grp[1].length>1?`<div class="shsec" id="sec${k}"><h3>${c}</h3><span>${own} of ${its.length} owned</span></div>`:''}<div class="items">${its.map(itemCard).join('')}</div>`}).join('')}`;
 const nt=$('#v-shop .tabs');if(nt){nt.scrollLeft=osl;const on=$('.on',nt);if(on&&(on.offsetLeft<nt.scrollLeft||on.offsetLeft+on.offsetWidth>nt.scrollLeft+nt.clientWidth))nt.scrollTo({left:on.offsetLeft-16,behavior:'smooth'})}
 if(o.grp){const hd=$('#v-shop .shophead');window.scrollTo(0,Math.min(sy,hd.getBoundingClientRect().bottom+window.scrollY-50))}else if(o.keep)window.scrollTo(0,sy);
 $$('#v-shop [data-to]').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.to)});
 $$('[data-grp]').forEach(b=>b.onclick=()=>{SGRP=b.dataset.grp;sfx.tap();R.shop({grp:true})});
 $$('[data-jump]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.jump);if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'})});
+$$('[data-sku]').forEach(b=>b.onclick=()=>{setSkin(b.dataset.sku);sfx.chip();toast(SKINS.find(k=>k.id===S.skin).name+' is on');R.shop({keep:true})});
+$$('[data-skb]').forEach(b=>b.onclick=()=>{const k=SKINS.find(x=>x.id===b.dataset.skb);ask(`Unlock ${k.name}?`,`${money(k.price)} comes out of your wallet. It switches on right away: tables, cards, chips, music and more.`,'Unlock',()=>{if(S.cash<k.price)return toast('Not enough cash','bad');S.cash=r2(S.cash-k.price);S.owned.push('sk_'+k.id);logIt('Unlocked '+k.name,-k.price);sfx.win();setSkin(k.id);toast(k.name+' unlocked','good');hud(true);R.shop({keep:true})})});
 $$('[data-eq]').forEach(b=>b.onclick=()=>{const it=SHOP.find(i=>i.id===b.dataset.eq);S.eq[it.slot]=S.eq[it.slot]===it.id?DEFEQ[it.slot]:it.id;sfx.chip();applyEq();hud();R.shop({keep:true})});
 $$('[data-buy]').forEach(b=>b.onclick=()=>{const it=SHOP.find(i=>i.id===b.dataset.buy);ask(`Buy ${it.name}?`,`${money(it.price)} comes out of your wallet.${it.slot?' It goes into use right away.':''}`,'Buy it',()=>{if(S.cash<it.price)return toast('Not enough cash','bad');S.cash=r2(S.cash-it.price);S.owned.push(it.id);if(it.slot)S.eq[it.slot]=it.id;logIt('Bought '+it.name,-it.price);sfx.win();toast(it.name+' is yours','good');applyEq();hud(true);R.shop({keep:true})})})};
 
 /* ---------- SETTINGS ---------- */
 const SKINS=[
-{id:'classic',name:'Classic casino',note:'Green felt, gold and red',bg:'#0a5232',ink:'#fbf5e6',font:"'Alfa Slab One',serif",sw:['#0a5232','#f2c14e','#d7263d']},
-{id:'classy',name:'Classy casino',note:'Black tie, brass and burgundy',bg:'#0e0d0c',ink:'#f2ece0',font:"'Playfair Display',serif",sw:['#0e0d0c','#c9a94e','#7a1f2b']},
-{id:'modern',name:'Modern casino',note:'Sleek graphite and neon red',bg:'#14171d',ink:'#eef1f6',font:"'Outfit',sans-serif",sw:['#262b35','#ff3d57','#3d8bff']},
-{id:'medieval',name:'Medieval casino',note:'Oak tables, candlelight, a dragon',bg:'#1d130b',ink:'#f1e3c2',font:"'Cinzel',serif",sw:['#3a2615','#d9b45a','#9b2226']},
-{id:'club',name:'Night club',note:'Neon lights after dark',bg:'#08040f',ink:'#f6ecff',font:"'Audiowide',sans-serif",sw:['#140a24','#ff2bd6','#22e6ff']}];
-R.settings=()=>{$('#v-settings').innerHTML=`<header class="vh"><h1>Settings</h1></header><section class="panel"><h3>Profile</h3><div class="profile">${avHTML('xl')}<div class="pctl"><div><label class="muted" for="pnm" style="font-size:13px;font-weight:700">Your name</label><input id="pnm" class="inp padin" maxlength="16" readonly inputmode="none" data-kb data-label="Your name" value="${esc(S.name)}"></div><div class="row" style="justify-content:flex-start"><label class="btn acc filebtn">${S.pic?'New photo':'Upload photo'}<input type="file" id="ppic" accept="image/*" aria-label="Upload profile photo"></label>${S.pic?'<button class="btn" id="padj">Center photo</button><button class="btn" id="prm">Remove</button>':''}</div><p class="muted" style="font-size:14px;margin:0">Drag and zoom to center your photo. It stays in this browser. Frames for it are in the Shop.</p></div></div></section><section class="panel"><h3>Casino style</h3><p class="muted" style="font-size:14px">Each style changes the tables, cards, rocket and music.</p><div class="skins">${SKINS.map(k=>`<button class="skin ${S.skin===k.id?'on':''}" data-sk="${k.id}" style="background:${k.bg};color:${k.ink};font-family:${k.font}"><span class="sw">${k.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${k.name}</b><small>${k.note} · ${MUSIC[k.id].name}</small></button>`).join('')}</div></section>
+{id:'classic',price:0,ico:'♣',name:'Classic casino',note:'Green felt, gold and red',bg:'#0a5232',ink:'#fbf5e6',font:"'Alfa Slab One',serif",sw:['#0a5232','#f2c14e','#d7263d']},
+{id:'classy',price:2500,ico:'♛',name:'Classy casino',note:'Black tie, brass and burgundy',bg:'#0e0d0c',ink:'#f2ece0',font:"'Playfair Display',serif",sw:['#0e0d0c','#c9a94e','#7a1f2b']},
+{id:'modern',price:2500,ico:'◆',name:'Modern casino',note:'Sleek graphite and neon red',bg:'#14171d',ink:'#eef1f6',font:"'Outfit',sans-serif",sw:['#262b35','#ff3d57','#3d8bff']},
+{id:'medieval',price:4000,ico:'⚔',name:'Medieval casino',note:'Oak tables, gold coins, a dragon',bg:'#1d130b',ink:'#f1e3c2',font:"'Cinzel',serif",sw:['#3a2615','#d9b45a','#9b2226']},
+{id:'club',price:4000,ico:'♫',name:'Night club',note:'Neon lights after dark',bg:'#08040f',ink:'#f6ecff',font:"'Audiowide',sans-serif",sw:['#140a24','#ff2bd6','#22e6ff']},
+{id:'cyber',price:6000,ico:'⌬',name:'Cyberpunk',note:'Neon grid, hex credits, digital rain',bg:'#0b0d17',ink:'#e6f7ff',font:"'Orbitron',sans-serif",sw:['#12152a','#fcee0a','#00ffea']},
+{id:'agent',price:6000,ico:'♠',name:'Secret agent',note:'Tuxedo black, platinum chips, a jet',bg:'#08080a',ink:'#f4f4f4',font:"'Bodoni Moda',serif",sw:['#141417','#e2e2e2','#b3121f']},
+{id:'winter',price:3000,ico:'❄',name:'Winter holiday',note:'Snowfall, candy canes, a sleigh',bg:'#0e2a20',ink:'#fffaf0',font:"'Mountains of Christmas',serif",sw:['#1f7a50','#e63946','#f2c14e'],season:'Seasonal'},
+{id:'spooky',price:3000,ico:'☾',name:'Spooky night',note:'Bats, pumpkins, a witch on a broom',bg:'#120a1c',ink:'#f6eee3',font:"'Creepster',sans-serif",sw:['#2e1b44','#ff8c1a','#8a2be2'],season:'Seasonal'},
+{id:'spring',price:3000,ico:'✿',name:'Spring bloom',note:'Petals, flower chips, a balloon',bg:'#233b33',ink:'#fdf6f8',font:"'Fredoka',sans-serif",sw:['#3a7d52','#ff8fb8','#ffd166'],season:'Seasonal'},
+{id:'summer',price:3000,ico:'☀',name:'Summer beach',note:'Bubbles, shell chips, a kite',bg:'#0b3a4a',ink:'#fffaf0',font:"'Pacifico',cursive",sw:['#0b6f78','#ffb703','#ff6b6b'],season:'Seasonal'}];
+const skOwn=id=>id==='classic'||S.owned.includes('sk_'+id);
+function setSkin(id){S.skin=id;document.body.dataset.skin=id;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22';musicRestart();musicOn();applyEq();hud();fxStart();save()}
+R.settings=()=>{$('#v-settings').innerHTML=`<header class="vh"><h1>Settings</h1></header><section class="panel"><h3>Profile</h3><div class="profile">${avHTML('xl')}<div class="pctl"><div><label class="muted" for="pnm" style="font-size:13px;font-weight:700">Your name</label><input id="pnm" class="inp padin" maxlength="16" readonly inputmode="none" data-kb data-label="Your name" value="${esc(S.name)}"></div><div class="row" style="justify-content:flex-start"><label class="btn acc filebtn">${S.pic?'New photo':'Upload photo'}<input type="file" id="ppic" accept="image/*" aria-label="Upload profile photo"></label>${S.pic?'<button class="btn" id="padj">Center photo</button><button class="btn" id="prm">Remove</button>':''}</div><p class="muted" style="font-size:14px;margin:0">Drag and zoom to center your photo. It stays in this browser. Frames for it are in the Shop.</p></div></div></section><section class="panel"><h3>Casino style</h3><button class="lrow" id="sstyle"><span><b>${SKINS.find(k=>k.id===S.skin).name}</b><small>Unlock and switch styles in the Shop</small></span><i>&rsaquo;</i></button></section>
 <section class="panel"><h3>Sound and feel</h3><label class="swr"><span>Music <span class="muted">(${MUSIC[S.skin].name})</span></span><input type="checkbox" id="smu" ${S.music?'checked':''}></label><label class="swr"><span>Music volume</span><input type="range" id="smv" min="0" max="1" step="0.05" value="${S.mvol}"></label><label class="swr"><span>Sound effects</span><input type="checkbox" id="ssn" ${S.sound?'checked':''}></label><label class="swr"><span>Vibration on supported phones</span><input type="checkbox" id="shp" ${S.haptic?'checked':''}></label></section>
 <section class="panel"><h3>Records</h3><button class="lrow" data-to="stats"><span><b>Game stats</b><small>Wins, losses and net chips for every game</small></span><i>&rsaquo;</i></button><button class="lrow" data-to="activity"><span><b>Activity</b><small>Exchanges, shifts and purchases</small></span><i>&rsaquo;</i></button></section>
-<section class="panel"><h3>Start over</h3><p class="muted">Resets cash to $500 and wipes chips, purchases and stats. Your style, name and photo stay.</p><button class="btn red" id="srst">Reset game</button></section><p class="note">Play money only. Progress saves in this browser.</p><button class="verline" id="sver">Double Down Casino · Version ${APP_VERSION}</button>`;
+${S.dev?`<section class="panel"><h3>Developer tools</h3><p class="muted" style="font-size:14px">For testing. Tap the version line 5 times to hide this.</p><div class="devgrid"><button class="btn" data-dev="cash">+$10,000 cash</button><button class="btn" data-dev="chips">+10,000 chips</button><button class="btn" data-dev="skins">Unlock all styles</button><button class="btn" data-dev="items">Unlock all shop items</button><button class="btn" data-dev="vault">Fill casino vault</button><button class="btn" data-dev="hour">Skip 1 hour in my casino</button><button class="btn" data-dev="stats">Clear game stats</button><button class="btn red" data-dev="reset">Start over</button></div><button class="btn" data-dev="off" style="width:100%;margin-top:8px">Turn off developer tools</button></section>`:''}<p class="note">Play money only. Progress saves in this browser.</p><button class="verline" id="sver">Double Down Casino · Version ${APP_VERSION}</button>`;
 $('#pnm').oninput=e=>{S.name=e.target.value.trim().slice(0,16)||'Player';hud()};
 $('#ppic').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.type&&!f.type.startsWith('image/'))return toast('Pick an image file','bad');const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=900,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cropper(c.toDataURL('image/jpeg',.85))};im.onerror=()=>toast('Could not read that image','bad');im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
 const padj=$('#padj');if(padj)padj.onclick=()=>cropper(S.picSrc||S.pic);
 $$('#v-settings [data-to]').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.to)});
 const prm=$('#prm');if(prm)prm.onclick=()=>{S.pic='';S.picSrc='';hud();toast('Photo removed');R.settings()};
-$$('[data-sk]').forEach(b=>b.onclick=()=>{S.skin=b.dataset.sk;document.body.dataset.skin=S.skin;sfx.tap();musicRestart();musicOn();hud();R.settings()});
+$('#sstyle').onclick=()=>{sfx.tap();SGRP='Styles';go('shop')};
+$$('[data-dev]').forEach(b=>b.onclick=()=>devDo(b.dataset.dev));
 $('#smu').onchange=e=>{S.music=e.target.checked;S.music?musicOn():musicOff();mbtn();save()};
 $('#smv').oninput=e=>{S.mvol=+e.target.value;if(MG)MG.gain.value=.25*S.mvol;save()};
-$('#sver').onclick=()=>modal(`<h3>Version ${APP_VERSION}</h3><ul style="text-align:left;margin:8px 0 12px;padding-left:20px">${APP_NOTES.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="row"><button class="btn acc" data-x>Close</button></div>`);
-$('#ssn').onchange=e=>{S.sound=e.target.checked;save();sfx.tap()};$('#shp').onchange=e=>{S.haptic=e.target.checked;save();buzz(20)};
-$('#srst').onclick=()=>ask('Reset the game?','Cash, chips, purchases and stats go back to the start. This cannot be undone.','Reset',()=>{const keep={skin:S.skin,name:S.name,pic:S.pic,picSrc:S.picSrc,music:S.music,mvol:S.mvol,sound:S.sound,haptic:S.haptic};S=Object.assign(DEF(),keep);Object.assign(BJ,{p:[],d:[],phase:'bet',bet:0,msg:'Place your bet to start'});MN.on=false;MN.mines=new Set();MN.open=new Set();HP.on=false;HP.lane=0;HP.dead=false;VP.phase='bet';VP.hand=[];CV=S.cz;applyEq();hud();toast('Fresh start. $500 in your wallet','good');R.settings()},true)};
+$('#sver').onclick=()=>{VTAP++;clearTimeout(VTT);if(VTAP>=5){VTAP=0;S.dev=!S.dev;save();sfx.win();toast(S.dev?'Developer tools on':'Developer tools off','good');R.settings();if(S.dev){const d=$('[data-dev]');d&&d.scrollIntoView({block:'center'})}return}VTT=setTimeout(()=>{if(VTAP===1)verNotes();VTAP=0},420)};
+function verNotes(){modal(`<h3>Version ${APP_VERSION}</h3><ul style="text-align:left;margin:8px 0 12px;padding-left:20px">${APP_NOTES.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><div class="row"><button class="btn acc" data-x>Close</button></div>`)}
+$('#ssn').onchange=e=>{S.sound=e.target.checked;save();sfx.tap()};$('#shp').onchange=e=>{S.haptic=e.target.checked;save();buzz(20)}};
+
+let VTAP=0,VTT=0;
+function devDo(k){const c=S.cz;
+if(k==='cash'){S.cash=r2(S.cash+10000);toast('+$10,000 cash','good')}
+else if(k==='chips'){S.chips=r2(S.chips+10000);toast('+10,000 chips','good')}
+else if(k==='skins'){SKINS.forEach(x=>{if(x.id!=='classic'&&!S.owned.includes('sk_'+x.id))S.owned.push('sk_'+x.id)});toast('All styles unlocked','good')}
+else if(k==='items'){SHOP.forEach(i=>{if(!i.soon&&!S.owned.includes(i.id))S.owned.push(i.id)});toast('All shop items unlocked','good')}
+else if(k==='vault'||k==='hour'){if(!c.owned)return toast('Buy your casino first (My casino tab)','bad');if(k==='vault'){c.bank=czCap();toast('Vault filled','good')}else{czTick();c.last=Date.now()-3600000;const got=czTick();toast(`An hour passed: +${money(got)}`,'good')}czDot()}
+else if(k==='stats'){S.gs={};S.stats=DEF().stats;toast('Game stats cleared')}
+else if(k==='off'){S.dev=false;toast('Developer tools off')}
+else if(k==='reset'){return ask('Start over?','Cash, chips, purchases, styles, your casino and stats go back to the start. Name, photo and sound settings stay.','Start over',()=>{const keep={name:S.name,pic:S.pic,picSrc:S.picSrc,music:S.music,mvol:S.mvol,sound:S.sound,haptic:S.haptic,dev:S.dev,skmig:1};S=Object.assign(DEF(),keep);Object.assign(BJ,{p:[],d:[],phase:'bet',bet:0,msg:'Place your bet to start'});MN.on=false;MN.mines=new Set();MN.open=new Set();HP.on=false;HP.lane=0;HP.dead=false;VP.phase='bet';VP.hand=[];CV=S.cz;setSkin('classic');toast('Fresh start. $500 in your wallet','good');R.settings()},true)}
+sfx.chip();save();hud(true);R.settings()}
 
 /* profile photo cropper: drag to move, slider or wheel to zoom */
 function cropper(src){const im=new Image();im.onload=()=>{const C=560;let z=1,ox=0,oy=0;
@@ -1253,7 +1421,7 @@ function dRoom(t){const N=CV.size,cp=CARPETS[CV.carpet]||CARPETS[0],WH=1.05;
  const band=(z0,z1,c)=>{poly([P(0,0,z0),P(0,N,z0),P(0,N,z1),P(0,0,z1)],sh(c,-.12));poly([P(0,0,z0),P(N,0,z0),P(N,0,z1),P(0,0,z1)],c)};band(0,.09,'#5a3a1c');band(WH-.16,WH-.09,'#b8902e');
  line(P(0,N,WH),P(0,0,WH),'#f4ead2',2);line(P(0,0,WH),P(N,0,WH),'#f4ead2',2);
  for(let b=1;b<N;b+=2){poly([P(0,b+.2,.3),P(0,b+.8,.3),P(0,b+.8,.75),P(0,b+.2,.75)],'#6b4423');poly([P(0,b+.26,.35),P(0,b+.74,.35),P(0,b+.74,.7),P(0,b+.26,.7)],(b/2|0)%2?'#7a1d2b':'#1d3b6e')}
- CX.save();const[sx,sy]=P(N/2,0,.62);CX.translate(sx,sy);CX.transform(1,.5,0,1,0,0);const nm=(CV.name||'Your Casino').toUpperCase(),fs=Math.max(9,Math.min(TW*.3,N*TW*.85/Math.max(6,nm.length)));CX.font=`900 ${fs}px system-ui`;const tw=CX.measureText(nm).width;CX.fillStyle='#16052a';CX.fillRect(-tw/2-8,-fs*.8,tw+16,fs*1.5);CX.shadowBlur=TW*.2;CX.shadowColor='#ffcf4a';CX.fillStyle='#ffd36b';CX.textAlign='center';CX.textBaseline='middle';CX.fillText(nm,0,0);CX.restore();
+ CX.save();const[sx,sy]=P(N/2,0,.62);CX.translate(sx,sy);CX.transform(1,.5,0,1,0,0);const nm=(CV.name||'Your Casino').toUpperCase(),maxw=N*TW/2*.78;let fs=Math.min(TW*.3,N*TW*.85/Math.max(6,nm.length));CX.font=`900 ${fs}px system-ui`;let tw=CX.measureText(nm).width;if(tw+16>maxw){fs*=Math.max(.2,(maxw-16)/tw);CX.font=`900 ${fs}px system-ui`;tw=CX.measureText(nm).width}CX.fillStyle='#16052a';CX.fillRect(-tw/2-8,-fs*.8,tw+16,fs*1.5);CX.shadowBlur=TW*.2;CX.shadowColor='#ffcf4a';CX.fillStyle='#ffd36b';CX.textAlign='center';CX.textBaseline='middle';CX.fillText(nm,0,0);CX.restore();
  for(let x=0;x<N;x++)for(let y=0;y<N;y++){poly([P(x,y),P(x+1,y),P(x+1,y+1),P(x,y+1)],(x+y)%2?cp[1]:cp[2]);poly([P(x+.5,y+.32),P(x+.68,y+.5),P(x+.5,y+.68),P(x+.32,y+.5)],sh(cp[2],.14))}
  const[dx,dy]=czDoor();footprint(dx+.1,dy,.8,1.25,'#a3101f');[[dx+.05,dy+1.15],[dx+.95,dy+1.15]].forEach(([a,b])=>{line(P(a,b,0),P(a,b,.4),'#d9a520',Math.max(1.5,TW*.05));ball(a,b,.42,.05,'#ffd36b')});
  if(SEL&&CV===S.cz){const g=.35+.25*Math.sin(t/200);CX.save();CX.globalAlpha=g;footprint(SEL.x,SEL.y,SEL.w,SEL.d,getComputedStyle(document.body).getPropertyValue('--acc').trim()||'#f2c14e');CX.restore()}}
@@ -1348,10 +1516,28 @@ R.tycoon=()=>{const v=$('#v-tycoon');czTick();SEL=null;PLACE=null;DRAG=null;POPS
  onClean(()=>{cancelAnimationFrame(CZ.raf);clearInterval(CZ.iv);DRAG=null;const g=$('#czghost');if(g)g.style.display='none';CV=S.cz;save()})};
 function czDot(){const d=$('#czdot');if(d)d.style.display=S.cz.owned&&S.cz.bank>=1?'block':'none'}
 
+
+/* ---------- theme particles (snow, bats, petals, bubbles, rain, embers) ---------- */
+const FX={raf:0,ps:[],kind:''};
+const FXK={winter:'snow',spooky:'bats',spring:'petals',summer:'bubbles',cyber:'rain',medieval:'embers'};
+function fxStart(){const cv=$('#fx'),k=FXK[S.skin]||'';cancelAnimationFrame(FX.raf);FX.kind=k;FX.ps=[];if(!cv)return;cv.style.display=k?'block':'none';if(!k)return;
+ const n={snow:46,bats:7,petals:22,bubbles:20,rain:26,embers:24}[k];for(let i=0;i<n;i++)FX.ps.push(fxNew(k,true));let last=performance.now();
+ const loop=now=>{const dt=Math.min(50,now-last)/16.7;last=now;if(!document.hidden)fxDraw(cv,dt,now);FX.raf=requestAnimationFrame(loop)};FX.raf=requestAnimationFrame(loop)}
+function fxNew(k,any){const W=innerWidth,H=innerHeight,r=Math.random;const p={x:r()*W,y:any?r()*H:-20,s:r(),ph:r()*7};
+ if(k==='bubbles'||k==='embers')p.y=any?r()*H:H+20;if(k==='bats'){p.x=any?r()*W:-30;p.y=r()*H*.7}if(k==='rain'){p.y=any?r()*H:-200;p.col=r()*W|0}return p}
+function fxDraw(cv,dt,now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);const k=FX.kind;
+ FX.ps.forEach((p,i)=>{const s=p.s;
+  if(k==='snow'){p.y+=(.6+s*1.4)*dt;p.x+=Math.sin(now/1400+p.ph)*.4*dt;x.fillStyle=`rgba(255,255,255,${.35+s*.5})`;x.beginPath();x.arc(p.x,p.y,1+s*2.4,0,7);x.fill();if(p.y>H+5)FX.ps[i]=fxNew(k)}
+  else if(k==='petals'){p.y+=(.5+s)*dt;p.x+=(Math.sin(now/900+p.ph)*.8+.3)*dt;x.save();x.translate(p.x,p.y);x.rotate(now/700+p.ph);x.fillStyle=s>.5?'rgba(255,143,184,.75)':'rgba(255,255,255,.7)';x.beginPath();x.ellipse(0,0,4+s*3,2+s*1.5,0,0,7);x.fill();x.restore();if(p.y>H+10)FX.ps[i]=fxNew(k)}
+  else if(k==='bubbles'){p.y-=(.4+s*.9)*dt;p.x+=Math.sin(now/800+p.ph)*.3*dt;x.strokeStyle=`rgba(255,255,255,${.25+s*.35})`;x.lineWidth=1.2;x.beginPath();x.arc(p.x,p.y,2+s*6,0,7);x.stroke();if(p.y<-12)FX.ps[i]=fxNew(k)}
+  else if(k==='embers'){p.y-=(.4+s*.8)*dt;p.x+=Math.sin(now/600+p.ph)*.5*dt;x.fillStyle=`rgba(255,${150+s*80|0},60,${.3+.4*Math.abs(Math.sin(now/300+p.ph))})`;x.beginPath();x.arc(p.x,p.y,1+s*1.6,0,7);x.fill();if(p.y<-10)FX.ps[i]=fxNew(k)}
+  else if(k==='rain'){p.y+=(3+s*5)*dt;x.font='12px monospace';for(let j=0;j<8;j++){x.fillStyle=`rgba(0,255,234,${(.5-j*.06)*(.4+s*.6)})`;x.fillText(String.fromCharCode(48+((p.ph*10+j+(now/120|0))%42)),p.col,p.y-j*13)}if(p.y-110>H)FX.ps[i]=fxNew(k)}
+  else if(k==='bats'){p.x+=(1+s*1.5)*dt;p.y+=Math.sin(now/500+p.ph)*.6*dt;const f=Math.sin(now/70+p.ph)*5,z=.7+s*.7;x.save();x.translate(p.x,p.y);x.scale(z,z);x.fillStyle='rgba(10,4,18,.8)';x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-6,-4-f,-13,-1-f);x.quadraticCurveTo(-8,0,-6,3);x.quadraticCurveTo(-3,1,0,4);x.quadraticCurveTo(3,1,6,3);x.quadraticCurveTo(8,0,13,-1-f);x.quadraticCurveTo(6,-4-f,0,0);x.fill();x.restore();if(p.x>W+30)FX.ps[i]=fxNew(k)}})}
 /* ---------- start ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-document.body.dataset.skin=S.skin;applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
+if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
 }
 </script>
 </body>
