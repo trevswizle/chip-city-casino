@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.4.4
+- Money wheel: the selected multiplier is filled with its own wheel color and outlined in white, instead of a gold border that hid the color.
+
 ## 0.4.3
 - Keno: a multiplier box for every hit count (0 to your picks) under the board. The box for your current hits lights up as numbers are drawn, then turns green (win) or red (no pay).
 - Keno: tap a box to see what it pays and its chance; the line under the row shows the top prize for your pick count.
