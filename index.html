@@ -669,7 +669,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.3.0',APP_NOTES=['4 new games: Baccarat, Keno, Money wheel and Scratch cards','Coming soon: VIP room, bigger casino, credit line, after-hours jobs and jail'];
+const APP_VERSION='0.3.1',APP_NOTES=['My casino earns 10 times slower so it stays a long-term goal','4 new games: Baccarat, Keno, Money wheel and Scratch cards'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1227,7 +1227,7 @@ $('#v-floor').innerHTML=`<section class="vipcard"><div class="bulbs"></div>
 <div class="vbank"><div><span><i class="chipico"></i>Chips</span><b>${fmt(S.chips)}</b></div><div><span>Wallet</span><b>${money(S.cash)}</b></div></div>
 <div class="vact"><button class="btn ${f.pri==='a'?'acc':''}" data-to="${f.a[0]}">${f.a[1]}</button><button class="btn ${f.pri==='b'?'acc':''}" data-to="${f.b[0]}">${f.b[1]}</button></div>
 <p class="vfine">Play money only. Nothing here is real cash.</p><div class="bulbs b2"></div></section>
-${S.cz.owned?`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>${esc(S.cz.name)}</b>${money(fl2(S.cz.bank))} in the vault · ${money(czStats().rate)}/min</span><i>&rsaquo;</i></button>`:`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>Own a casino</b>Build it your way and earn while you're away. ${money(CZ_PRICE)}</span><i>&rsaquo;</i></button>`}
+${S.cz.owned?`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>${esc(S.cz.name)}</b>${money(fl2(S.cz.bank))} in the vault · ${money2(czStats().rate)}/min</span><i>&rsaquo;</i></button>`:`<button class="czpromo" data-to="tycoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9M3 20h18"/></svg><span><b>Own a casino</b>Build it your way and earn while you're away. ${money(CZ_PRICE)}</span><i>&rsaquo;</i></button>`}
 <div class="sech"><h2>Tonight's tables</h2><span>${open} open${closed?` · ${closed} closed`:''}</span></div>
 <div class="tiles">${GAMES.map(g=>`<button class="tile ${g.closed?'closed':''}" data-g="${g.id}" ${g.closed?'aria-disabled="true"':''}>${g.closed?'':`<span class="minb">Min ${g.min}</span>`}${val(g.art)}<b>${val(g.name)}</b><span>${val(g.sub)}</span>${g.closed?'<span class="ooo"><i>Out of order</i></span>':''}</button>`).join('')}</div>`;
 $$('#v-floor [data-to]').forEach(b=>b.onclick=()=>{sfx.tap();go(b.dataset.to)});
@@ -1469,13 +1469,13 @@ closeModal();sfx.chip();toast('Profile photo saved','good');hud();if($('#v-setti
 const CZ_PRICE=1500,CZ_SIZES=[[6,0],[8,5000],[10,20000],[12,75000]],LVM=[0,1,1.6,2.4],CZ_HOURS=8;
 const CARPETS=[['Royal red','#6e1a27','#7d2231'],['Midnight blue','#1c2c66','#233676'],['Emerald','#145234','#196140'],['Royal purple','#43205f','#4f276f'],['Gold checker','#5f4914','#71581c'],['Charcoal','#24262b','#2d3036']];
 const CZI=[
-{id:'slot',cat:'Games',name:'Slot machine',w:1,d:1,price:250,inc:2},
-{id:'vpk',cat:'Games',name:'Video poker',w:1,d:1,price:600,inc:5},
-{id:'bjt',cat:'Games',name:'Blackjack table',w:2,d:1,price:1500,inc:14},
-{id:'rlt',cat:'Games',name:'Roulette table',w:2,d:1,price:3000,inc:30},
-{id:'crp',cat:'Games',name:'Craps table',w:2,d:1,price:5000,inc:52},
-{id:'gslot',cat:'Games',name:'Golden slots',w:1,d:1,price:8000,inc:75},
-{id:'bac',cat:'Games',name:'Baccarat salon',w:2,d:2,price:20000,inc:210},
+{id:'slot',cat:'Games',name:'Slot machine',w:1,d:1,price:250,inc:.2},
+{id:'vpk',cat:'Games',name:'Video poker',w:1,d:1,price:600,inc:.5},
+{id:'bjt',cat:'Games',name:'Blackjack table',w:2,d:1,price:1500,inc:1.4},
+{id:'rlt',cat:'Games',name:'Roulette table',w:2,d:1,price:3000,inc:3},
+{id:'crp',cat:'Games',name:'Craps table',w:2,d:1,price:5000,inc:5.2},
+{id:'gslot',cat:'Games',name:'Golden slots',w:1,d:1,price:8000,inc:7.5},
+{id:'bac',cat:'Games',name:'Baccarat salon',w:2,d:2,price:20000,inc:21},
 {id:'atm',cat:'Amenities',name:'ATM',w:1,d:1,price:800,app:3},
 {id:'cage',cat:'Amenities',name:'Cashier cage',w:2,d:1,price:1200,app:5},
 {id:'bar',cat:'Amenities',name:'Bar',w:2,d:1,price:2000,app:8},
@@ -1582,15 +1582,15 @@ function czBuy(id,x,y){const it=CZM[id];if(S.cash<it.price)return toast(`You nee
 function czChanged(){save();czSyncGuests();czHead();czBar()}
 
 /* --- view --- */
-function czHead(){const h=$('#czhead');if(!h)return;const st=czStats(),c=S.cz;$('#czn').textContent=c.name||'Your Casino';$('#czs').textContent=`${czStars(st.stars)} · ${GUESTS.length} guest${GUESTS.length===1?'':'s'}`;$('#czv').textContent=money2(fl2(c.bank));$('#czr').textContent=c.bank>=czCap()-.01&&st.rate>0?'Vault full':`${money(st.rate)}/min`;$('#czcol').disabled=c.bank<.01}
+function czHead(){const h=$('#czhead');if(!h)return;const st=czStats(),c=S.cz;$('#czn').textContent=c.name||'Your Casino';$('#czs').textContent=`${czStars(st.stars)} · ${GUESTS.length} guest${GUESTS.length===1?'':'s'}`;$('#czv').textContent=money2(fl2(c.bank));$('#czr').textContent=c.bank>=czCap()-.01&&st.rate>0?'Vault full':`${money2(st.rate)}/min`;$('#czcol').disabled=c.bank<.01}
 function czBar(){const b=$('#czbar');if(!b)return;
  if(SEL&&S.cz.items.includes(SEL)){const it=CZM[SEL.t],lvl=SEL.lvl||1,up=it.inc&&lvl<3?it.price*lvl:0,refund=fl2((SEL.spent||it.price)*.5);
-  b.innerHTML=`<div class="czsel"><div class="czsi"><img alt="" src="${czIcon(SEL.t,SEL.w,SEL.d)}"><div><b>${it.name}${it.inc?` · Level ${lvl}`:''}</b><span>${it.inc?`${money(it.inc*LVM[lvl])}/min`:`+${it.app}% to all income`}</span><small>Drag it on the floor to move it.</small></div></div><div class="czbtns">${SEL.w!==SEL.d?'<button class="btn sm" id="czrot">Rotate</button>':''}${it.inc?`<button class="btn sm ${up&&S.cash>=up?'acc':''}" id="czup" ${up?'':'disabled'}>${up?'Upgrade '+money(up):'Max level'}</button>`:''}<button class="btn sm" id="czsell">Sell +${money(refund)}</button><button class="btn sm" id="czdone">Done</button></div></div>`;
+  b.innerHTML=`<div class="czsel"><div class="czsi"><img alt="" src="${czIcon(SEL.t,SEL.w,SEL.d)}"><div><b>${it.name}${it.inc?` · Level ${lvl}`:''}</b><span>${it.inc?`${money2(it.inc*LVM[lvl])}/min`:`+${it.app}% to all income`}</span><small>Drag it on the floor to move it.</small></div></div><div class="czbtns">${SEL.w!==SEL.d?'<button class="btn sm" id="czrot">Rotate</button>':''}${it.inc?`<button class="btn sm ${up&&S.cash>=up?'acc':''}" id="czup" ${up?'':'disabled'}>${up?'Upgrade '+money(up):'Max level'}</button>`:''}<button class="btn sm" id="czsell">Sell +${money(refund)}</button><button class="btn sm" id="czdone">Done</button></div></div>`;
   const rot=$('#czrot');if(rot)rot.onclick=()=>{if(!czFits(SEL.x,SEL.y,SEL.d,SEL.w,SEL))return toast('No room to rotate here','bad');[SEL.w,SEL.d]=[SEL.d,SEL.w];sfx.tap();czChanged()};
   const upb=$('#czup');if(upb)upb.onclick=()=>{if(S.cash<up)return toast(`You need ${money(up-S.cash)} more`,'bad');czTick();S.cash=r2(S.cash-up);SEL.lvl=lvl+1;SEL.spent=(SEL.spent||it.price)+up;logIt('Casino: upgraded '+it.name,-up);sfx.win();POPS.push({o:SEL,t0:performance.now()});hud(true);czChanged()};
   $('#czsell').onclick=()=>ask(`Sell ${it.name}?`,`You get ${money(refund)} back, half of what you put in.`,'Sell',()=>{czTick();S.cz.items=S.cz.items.filter(o=>o!==SEL);S.cash=r2(S.cash+refund);logIt('Casino: sold '+it.name,refund);SEL=null;hud(true);czChanged()},true);
   $('#czdone').onclick=()=>{SEL=null;sfx.tap();czBar()};return}
- SEL=null;b.innerHTML=`<div class="segc" id="czcat">${['Games','Amenities','Decor'].map(c=>`<button data-cc="${c}" class="${c===CZCAT?'on':''}">${c}</button>`).join('')}</div><div class="czpal">${CZI.filter(i=>i.cat===CZCAT).map(i=>`<button class="czit ${PLACE===i.id?'on':''} ${S.cash<i.price?'poor':''}" data-it="${i.id}"><img alt="" src="${czIcon(i.id)}"><b>${i.name}</b><span>${money(i.price)}</span><small>${i.inc?`+${money(i.inc)}/min`:`+${i.app}% income`}</small></button>`).join('')}</div><p class="czhint">${PLACE?`Tap the floor to place a ${CZM[PLACE].name.toLowerCase()}. Tap it again to stop.`:'Drag an item onto your floor. It lands just above your finger so you can see the spot.'}</p>`;
+ SEL=null;b.innerHTML=`<div class="segc" id="czcat">${['Games','Amenities','Decor'].map(c=>`<button data-cc="${c}" class="${c===CZCAT?'on':''}">${c}</button>`).join('')}</div><div class="czpal">${CZI.filter(i=>i.cat===CZCAT).map(i=>`<button class="czit ${PLACE===i.id?'on':''} ${S.cash<i.price?'poor':''}" data-it="${i.id}"><img alt="" src="${czIcon(i.id)}"><b>${i.name}</b><span>${money(i.price)}</span><small>${i.inc?`+${money2(i.inc)}/min`:`+${i.app}% income`}</small></button>`).join('')}</div><p class="czhint">${PLACE?`Tap the floor to place a ${CZM[PLACE].name.toLowerCase()}. Tap it again to stop.`:'Drag an item onto your floor. It lands just above your finger so you can see the spot.'}</p>`;
  $$('[data-cc]',b).forEach(x=>x.onclick=()=>{CZCAT=x.dataset.cc;PLACE=null;sfx.tap();czBar()});
  $$('.czit',b).forEach(btn=>{const id=btn.dataset.it,it=CZM[id];
   btn.addEventListener('pointerdown',e=>{DRAG={kind:'new',t:id,wd:[it.w,it.d],sx:e.clientX,sy:e.clientY,active:false};try{btn.setPointerCapture(e.pointerId)}catch(_){}$('#czghost').src=czIcon(id)});

@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.3.1
+- My casino earns 10 times slower (every game item's income cut to a tenth).
+
 ## 0.3.0
 - New games: Baccarat, Keno, Money wheel and Scratch cards.
 - Coming soon list: VIP high-limit room, bigger casino, credit line, after-hours jobs, jail, more tables.
