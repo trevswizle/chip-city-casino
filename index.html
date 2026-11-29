@@ -62,7 +62,7 @@ button,input,select{font:inherit;color:inherit}
 .coin{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a3,#d9a520 60%,#8a6410);display:inline-block}
 .mbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
 .mbtn svg{width:20px;height:20px}.mbtn.off{opacity:.5}
-.pill{display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.pill{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
 .pill small{font-weight:600;color:var(--muted);font-size:13px}
 .chipico{width:16px;height:16px;border-radius:50%;flex:none;background:var(--chipc,var(--acc2));border:3px dashed #fff}
 @media(max-width:440px){.pill small{display:none}.brand{font-size:17px}.pill{padding:6px 9px}}
@@ -563,7 +563,8 @@ body[data-skin=spooky]:not(.haschip) .chipico,body[data-skin=spooky] .rchips but
 body[data-skin=spring]:not(.haschip) .chipico,body[data-skin=spring] .rchips button{background:radial-gradient(circle,#ffd166 0 32%,#ff8fb8 34%)!important;border:3px dotted #fff!important;color:#3a0a1e!important}
 body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips button{background:radial-gradient(circle at 40% 35%,#ffe3c4,#ff8a6b 60%,#d9534f)!important;border:3px dashed #fff!important;color:#3a0a00!important}
 /* theme particles layer */
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none;transform:translateZ(0)}body.nofx #fx{visibility:hidden}
+#czs{white-space:nowrap}.czvault b{display:inline-block;min-width:5.2em}
 /* shop style previews */
 .skinpv{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);position:relative;overflow:hidden}
 .skinpv b{font-size:22px;line-height:1}.skinpv i{position:absolute;bottom:5px;width:9px;height:9px;border-radius:50%}
@@ -582,16 +583,17 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .hcard i{width:14px;height:14px;border-radius:4px;grid-row:span 2;border:1px solid rgba(255,255,255,.5)}.hcard b{font-size:13px;line-height:1.1;overflow-wrap:anywhere}.hcard span{font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}.hcard small{grid-column:2/4;font-size:11px;color:var(--muted)}
 .hcard.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.hcard:disabled{opacity:.6;cursor:default}
 #v-shop .skins{grid-template-columns:1fr 1fr;gap:8px}#v-shop .skin{padding:10px;min-height:150px}#v-shop .skin b{font-size:16px}#v-shop .skin small{font-size:12px}
+#v-shop .skin .sw{width:100%;align-items:center}.skico{margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 system-ui,sans-serif;font-style:normal;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
 /* dev tools */
 .devgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devgrid .btn{white-space:normal;font-size:14px;min-height:46px;padding:8px}
 /* brand: full name, wraps on narrow phones */
-.brand>span:first-child{white-space:normal;line-height:1.02;font-size:clamp(14px,4.4vw,21px);max-width:9.5em}
+.brand{min-width:0;flex:1 1 auto}.brand>span:first-child{white-space:nowrap;line-height:1.02;font-size:clamp(13px,4.1vw,20px);overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
 <header class="top">
   <button class="hav" id="hav" aria-label="Your profile"></button>
-  <div class="brand"><span>Double Down Casino</span><span id="badge"></span></div>
+  <div class="brand"><span>Double Down<br>Casino</span><span id="badge"></span></div>
   <button class="mbtn" id="mbtn" aria-label="Music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
   <div class="pill" title="Cash in your wallet"><small>Cash</small><span id="cash">$0</span></div>
   <div class="pill" title="Chips to play with"><span class="chipico"></span><span id="chips">0</span></div>
@@ -641,7 +643,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.2.0',APP_NOTES=['New game: Derby, pick one of four horses','Casino styles moved to the Shop and unlock with cash','6 new styles: Cyberpunk, Secret agent, Winter holiday, Spooky night, Spring bloom, Summer beach','Each style has its own chips, crash ride and background effects (gold coins in Medieval)','Out of chips in a game? Buy at the Cage and you go right back','Casino names fit the wall in My casino','Developer tools for testing'];
+const APP_VERSION='0.2.1',APP_NOTES=['Cash and chip counts no longer get cut off at the top','Style icons centered in the Shop','My casino: no more screen twitch','My casino: items land just above your finger when dragging','Big goals moved to Coming soon (anything bought was refunded)'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -749,7 +751,8 @@ const titleName=()=>{const t=SHOP.find(i=>i.id===S.eq.title);return t?t.name:'Ro
 const SHOWN={cash:null,chips:null},ANIMT={};
 function setNum(k,el,to,f,anim){const from=SHOWN[k];SHOWN[k]=to;const id=(ANIMT[k]||0)+1;ANIMT[k]=id;if(!anim||from===null||Math.abs(from-to)<.001){el.textContent=f(to);return}const p=el.closest('.pill');if(p){p.classList.remove('up','down');void p.offsetWidth;p.classList.add(to>from?'up':'down')}const t0=performance.now(),d=750;const st=now=>{if(ANIMT[k]!==id)return;const q=Math.min(1,(now-t0)/d),e=1-Math.pow(1-q,3);el.textContent=f(q<1?from+(to-from)*e:to);if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 let AVK='';
-function hud(anim){setNum('cash',$('#cash'),S.cash,money,anim===true);setNum('chips',$('#chips'),S.chips,fmt,anim===true);{const k=S.pic.length+'|'+S.pic.slice(-24)+'|'+S.eq.frame+'|'+S.name;if(k!==AVK){AVK=k;$('#hav').innerHTML=avHTML()}}czDot();$('#badge').innerHTML=(S.owned.includes('vip_card')?'<span class="vip">VIP</span>':'')+(S.owned.includes('lucky_coin')?'<span class="coin" title="Lucky coin"></span>':'');save()}
+const shortN=(v,f,p='')=>Math.abs(v)>=1e6?p+(v/1e6).toFixed(Math.abs(v)>=1e8?0:2)+'M':Math.abs(v)>=1e4?p+Math.floor(v).toLocaleString('en-US'):f(v);
+function hud(anim){setNum('cash',$('#cash'),S.cash,v=>shortN(v,money,'$'),anim===true);setNum('chips',$('#chips'),S.chips,v=>shortN(v,fmt),anim===true);{const k=S.pic.length+'|'+S.pic.slice(-24)+'|'+S.eq.frame+'|'+S.name;if(k!==AVK){AVK=k;$('#hav').innerHTML=avHTML()}}czDot();$('#badge').innerHTML=(S.owned.includes('vip_card')?'<span class="vip">VIP</span>':'')+(S.owned.includes('lucky_coin')?'<span class="coin" title="Lucky coin"></span>':'');save()}
 let TT;function toast(m,k=''){const t=$('#toast');t.textContent=m;t.className='toast on '+k;clearTimeout(TT);TT=setTimeout(()=>t.className='toast',2300)}
 function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
 function closeModal(){$('#modal').classList.remove('on');if(typeof closeKb==='function')closeKb()}
@@ -816,7 +819,7 @@ const onClean=f=>CLEAN.push(f);
 function cleanup(){const c=CLEAN;CLEAN=[];c.forEach(f=>{try{f()}catch(e){}})}
 const navKey=v=>v==='game'?navKey(backTo):(v==='stats'||v==='activity')?'settings':v;
 let RET=null;
-function go(v){if(v==='cage'){if(CURG&&$('#v-game').classList.contains('on'))RET={gid:CURG,from:backTo}}else RET=null;cleanup();closePad();closeKb();closeSheet();CURG=null;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===navKey(v)));if(R[v])R[v]();window.scrollTo(0,0)}
+function go(v){if(v==='cage'){if(CURG&&$('#v-game').classList.contains('on'))RET={gid:CURG,from:backTo}}else RET=null;cleanup();closePad();closeKb();closeSheet();CURG=null;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.body.classList.toggle('nofx',v==='tycoon');$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===navKey(v)));if(R[v])R[v]();window.scrollTo(0,0)}
 function openScreen(title,from,fn,gid){backTo=from;go('game');CURG=gid||null;if(gid)[BJ,VP,MN,CR,PL,HP,SL,DC,DB].forEach(o=>o.lastBet=0);$('#gtitle').textContent=title;$('#ginfo').style.display=gid?'':'none';const el=$('#gbody');el.innerHTML='';fn(el)}
 $('#ginfo').onclick=()=>{const n=$('#gbody .note');modal(`<h3>How to play</h3><p>${n?n.innerHTML:'Place a bet and play.'}</p><p class="muted">Minimum bet: ${gameMin()} chip${gameMin()===1?'':'s'}.</p><div class="row" style="margin-top:10px"><button class="btn acc" data-x>Got it</button></div>`)};
 $('#gback').onclick=()=>{sfx.tap();go(backTo)};
@@ -1255,16 +1258,13 @@ const SHOP=[
 {id:'valet_jacket',cat:'Job gear',name:'Valet jacket',price:300,desc:'+25% Valet pay',fx:{job:'valet',bonus:.25}},
 {id:'earpiece',cat:'Job gear',name:'Security earpiece',price:350,desc:'+25% Security pay',fx:{job:'security',bonus:.25}},
 {id:'watch',cat:'Job gear',name:"Hustler's watch",price:2500,desc:'+10% pay at every job',fx:{job:'all',bonus:.1}},
-{id:'sports_car',cat:'Luxury',name:'Sports car',price:25000,desc:'Parked out front for everyone to see'},
-{id:'penthouse',cat:'Luxury',name:'Penthouse suite',price:75000,desc:'Top floor, city view'},
-{id:'yacht',cat:'Luxury',name:'Yacht',price:250000,desc:'For when the chips really stack up'},
-{id:'own_casino',cat:'Luxury',name:'Private island',price:1000000,desc:'Retire like a legend'},
+{id:'soon_lux',cat:'Coming soon',name:'Big goals',desc:'Sports car, penthouse, yacht and a private island',soon:true},
 {id:'soon_pets',cat:'Coming soon',name:'Lucky pets',desc:'Bring a companion to the tables',soon:true},
 {id:'soon_tables',cat:'Coming soon',name:'New tables',desc:'Baccarat, craps, keno and more',soon:true},
 {id:'soon_rooms',cat:'Coming soon',name:'Hotel rooms',desc:'Decorate your own suite',soon:true}];
 const CATICON={'Badges':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>`,'Job gear':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`,'Luxury':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>`,'Coming soon':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`};
-const GROUPS=[['Styles',['Casino styles']],['Style',['Card backs','Table felt','Chip colors','Profile frames','Titles','Badges']],['Job gear',['Job gear']],['Big goals',['Luxury']],['Coming soon',['Coming soon']]];let SGRP='Styles';
-function skinShop(){const sec=(t,l)=>`<div class="shsec"><h3>${t}</h3><span>${l.filter(k=>skOwn(k.id)).length} of ${l.length} owned</span></div><div class="skins">${l.map(k=>{const on=S.skin===k.id,o=skOwn(k.id),can=S.cash>=k.price;return `<div class="skin ${on?'on':''}" style="background:${k.bg};color:${k.ink};font-family:${k.font}"><span class="sw">${k.sw.map(c=>`<i style="background:${c}"></i>`).join('')}<b style="margin-left:auto;font-size:22px">${k.ico}</b></span><b>${k.name}</b><small>${k.note} · ${MUSIC[k.id].name}</small><span style="margin-top:auto;font-family:var(--bf)">${on?'<button class="btn sm" disabled>In use</button>':o?`<button class="btn sm acc" data-sku="${k.id}">Use</button>`:`<button class="btn sm ${can?'acc':''}" data-skb="${k.id}" ${can?'':'disabled'}>${money(k.price)}</button>`}</span></div>`}).join('')}</div>`;
+const GROUPS=[['Styles',['Casino styles']],['Style',['Card backs','Table felt','Chip colors','Profile frames','Titles','Badges']],['Job gear',['Job gear']],['Coming soon',['Coming soon']]];let SGRP='Styles';
+function skinShop(){const sec=(t,l)=>`<div class="shsec"><h3>${t}</h3><span>${l.filter(k=>skOwn(k.id)).length} of ${l.length} owned</span></div><div class="skins">${l.map(k=>{const on=S.skin===k.id,o=skOwn(k.id),can=S.cash>=k.price;return `<div class="skin ${on?'on':''}" style="background:${k.bg};color:${k.ink};font-family:${k.font}"><span class="sw">${k.sw.map(c=>`<i style="background:${c}"></i>`).join('')}<em class="skico">${k.ico}&#xFE0E;</em></span><b>${k.name}</b><small>${k.note} · ${MUSIC[k.id].name}</small><span style="margin-top:auto;font-family:var(--bf)">${on?'<button class="btn sm" disabled>In use</button>':o?`<button class="btn sm acc" data-sku="${k.id}">Use</button>`:`<button class="btn sm ${can?'acc':''}" data-skb="${k.id}" ${can?'':'disabled'}>${money(k.price)}</button>`}</span></div>`}).join('')}</div>`;
 return `<p class="muted" style="font-size:14px;margin:4px 2px 8px">Each style changes the tables, cards, chips, crash ride, music and background effects.</p>`+sec('Casino styles',SKINS.filter(k=>!k.season))+sec('Seasonal',SKINS.filter(k=>k.season))}
 function preview(i){if(i.slot==='frame')return avHTML('sm',{frame:i.id});if(i.slot==='back')return `<div class="card back" style="background:${i.css}"></div>`;if(i.slot==='chip')return `<span class="bigchip" style="background:${i.css}"></span>`;if(i.slot==='felt')return `<span class="felt-sw" style="background:${i.css}"></span>`;if(i.slot==='title')return `<span class="ttl">${esc(i.name)}</span>`;return CATICON[i.cat]||''}
 function itemCard(i){const o=S.owned.includes(i.id),eq=i.slot&&S.eq[i.slot]===i.id,can=S.cash>=i.price;let btn;
@@ -1459,7 +1459,8 @@ function czRel(e){const r=$('#czc').getBoundingClientRect();return[e.clientX-r.l
 function czTileAt(px,py){const u=(px-OX)/(TW/2),v=(py-OY)/(TH/2);return[Math.floor((u+v)/2),Math.floor((v-u)/2)]}
 function czHit(px,py){const list=[...CV.items].sort((a,b)=>((b.x+b.w)+(b.y+b.d))-((a.x+a.w)+(a.y+a.d)));const tall={slot:1,vpk:1,gslot:1,atm:.9,lamp:1.2,neon:1.25,statue:1,plant:.9,cage:.95,fount:.9,bar:.8,buf:.45};for(const o of list){const c=[P(o.x,o.y),P(o.x+o.w,o.y),P(o.x+o.w,o.y+o.d),P(o.x,o.y+o.d)],minX=Math.min(...c.map(p=>p[0])),maxX=Math.max(...c.map(p=>p[0])),maxY=Math.max(...c.map(p=>p[1])),minY=Math.min(...c.map(p=>p[1]))-(tall[o.t]||.45)*TW;if(px>=minX&&px<=maxX&&py>=minY&&py<=maxY)return o}const[tx,ty]=czTileAt(px,py);return OCC&&OCC[tx]&&OCC[tx][ty]||null}
 function czAnchor(px,py,w,d){const[tx,ty]=czTileAt(px,py-TW*.35);return[tx-Math.floor((w-1)/2),ty-Math.floor((d-1)/2)]}
-function czDragMove(e){if(!DRAG)return;const g=$('#czghost');if(DRAG.kind==='new'&&g){g.style.display='block';g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}const[px,py,r]=czRel(e);if(px<0||py<0||px>r.width||py>r.height){DRAG.tile=null;return}const[w,d]=DRAG.wd;DRAG.tile=czAnchor(px,py,w,d);DRAG.valid=czFits(DRAG.tile[0],DRAG.tile[1],w,d,DRAG.o||null);if(g&&DRAG.kind==='new')g.style.opacity=.35}
+const LIFT=70;
+function czDragMove(e){if(!DRAG)return;const g=$('#czghost');if(DRAG.kind==='new'&&g){g.style.display='block';g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}const[px,py0,r]=czRel(e),py=py0-(e.pointerType==='mouse'?0:LIFT);if(px<0||py<0||px>r.width||py>r.height){DRAG.tile=null;return}const[w,d]=DRAG.wd,pt=DRAG.tile;DRAG.tile=czAnchor(px,py,w,d);if(!pt||pt[0]!==DRAG.tile[0]||pt[1]!==DRAG.tile[1])buzz(4);DRAG.valid=czFits(DRAG.tile[0],DRAG.tile[1],w,d,DRAG.o||null);if(g&&DRAG.kind==='new')g.style.opacity=.35}
 function czDrop(){const D=DRAG;DRAG=null;const g=$('#czghost');if(g){g.style.display='none';g.style.opacity=1}if(!D||!D.tile)return;if(!D.valid){toast('That spot is taken or outside the floor','bad');return}if(D.kind==='new')czBuy(D.t,D.tile[0],D.tile[1]);else{D.o.x=D.tile[0];D.o.y=D.tile[1];sfx.chip();czChanged()}}
 function czBuy(id,x,y){const it=CZM[id];if(S.cash<it.price)return toast(`You need ${money(it.price-S.cash)} more in your wallet`,'bad');if(!czFits(x,y,it.w,it.d))return toast('That spot is taken or outside the floor','bad');czTick();S.cash=r2(S.cash-it.price);const o={id:S.cz.nid++,t:id,x,y,w:it.w,d:it.d,lvl:1,spent:it.price};S.cz.items.push(o);logIt('Casino: '+it.name,-it.price);sfx.chip();POPS.push({o,t0:performance.now()});hud(true);czChanged()}
 function czChanged(){save();czSyncGuests();czHead();czBar()}
@@ -1473,7 +1474,7 @@ function czBar(){const b=$('#czbar');if(!b)return;
   const upb=$('#czup');if(upb)upb.onclick=()=>{if(S.cash<up)return toast(`You need ${money(up-S.cash)} more`,'bad');czTick();S.cash=r2(S.cash-up);SEL.lvl=lvl+1;SEL.spent=(SEL.spent||it.price)+up;logIt('Casino: upgraded '+it.name,-up);sfx.win();POPS.push({o:SEL,t0:performance.now()});hud(true);czChanged()};
   $('#czsell').onclick=()=>ask(`Sell ${it.name}?`,`You get ${money(refund)} back, half of what you put in.`,'Sell',()=>{czTick();S.cz.items=S.cz.items.filter(o=>o!==SEL);S.cash=r2(S.cash+refund);logIt('Casino: sold '+it.name,refund);SEL=null;hud(true);czChanged()},true);
   $('#czdone').onclick=()=>{SEL=null;sfx.tap();czBar()};return}
- SEL=null;b.innerHTML=`<div class="segc" id="czcat">${['Games','Amenities','Decor'].map(c=>`<button data-cc="${c}" class="${c===CZCAT?'on':''}">${c}</button>`).join('')}</div><div class="czpal">${CZI.filter(i=>i.cat===CZCAT).map(i=>`<button class="czit ${PLACE===i.id?'on':''} ${S.cash<i.price?'poor':''}" data-it="${i.id}"><img alt="" src="${czIcon(i.id)}"><b>${i.name}</b><span>${money(i.price)}</span><small>${i.inc?`+${money(i.inc)}/min`:`+${i.app}% income`}</small></button>`).join('')}</div><p class="czhint">${PLACE?`Tap the floor to place a ${CZM[PLACE].name.toLowerCase()}. Tap it again to stop.`:'Drag an item up onto your floor, or tap it and then tap a spot.'}</p>`;
+ SEL=null;b.innerHTML=`<div class="segc" id="czcat">${['Games','Amenities','Decor'].map(c=>`<button data-cc="${c}" class="${c===CZCAT?'on':''}">${c}</button>`).join('')}</div><div class="czpal">${CZI.filter(i=>i.cat===CZCAT).map(i=>`<button class="czit ${PLACE===i.id?'on':''} ${S.cash<i.price?'poor':''}" data-it="${i.id}"><img alt="" src="${czIcon(i.id)}"><b>${i.name}</b><span>${money(i.price)}</span><small>${i.inc?`+${money(i.inc)}/min`:`+${i.app}% income`}</small></button>`).join('')}</div><p class="czhint">${PLACE?`Tap the floor to place a ${CZM[PLACE].name.toLowerCase()}. Tap it again to stop.`:'Drag an item onto your floor. It lands just above your finger so you can see the spot.'}</p>`;
  $$('[data-cc]',b).forEach(x=>x.onclick=()=>{CZCAT=x.dataset.cc;PLACE=null;sfx.tap();czBar()});
  $$('.czit',b).forEach(btn=>{const id=btn.dataset.it,it=CZM[id];
   btn.addEventListener('pointerdown',e=>{DRAG={kind:'new',t:id,wd:[it.w,it.d],sx:e.clientX,sy:e.clientY,active:false};try{btn.setPointerCapture(e.pointerId)}catch(_){}$('#czghost').src=czIcon(id)});
@@ -1522,7 +1523,7 @@ const FX={raf:0,ps:[],kind:''};
 const FXK={winter:'snow',spooky:'bats',spring:'petals',summer:'bubbles',cyber:'rain',medieval:'embers'};
 function fxStart(){const cv=$('#fx'),k=FXK[S.skin]||'';cancelAnimationFrame(FX.raf);FX.kind=k;FX.ps=[];if(!cv)return;cv.style.display=k?'block':'none';if(!k)return;
  const n={snow:46,bats:7,petals:22,bubbles:20,rain:26,embers:24}[k];for(let i=0;i<n;i++)FX.ps.push(fxNew(k,true));let last=performance.now();
- const loop=now=>{const dt=Math.min(50,now-last)/16.7;last=now;if(!document.hidden)fxDraw(cv,dt,now);FX.raf=requestAnimationFrame(loop)};FX.raf=requestAnimationFrame(loop)}
+ const loop=now=>{FX.raf=requestAnimationFrame(loop);if(now-last<32||document.hidden||document.body.classList.contains('nofx'))return;const dt=Math.min(80,now-last)/16.7;last=now;fxDraw(cv,dt,now)};FX.raf=requestAnimationFrame(loop)}
 function fxNew(k,any){const W=innerWidth,H=innerHeight,r=Math.random;const p={x:r()*W,y:any?r()*H:-20,s:r(),ph:r()*7};
  if(k==='bubbles'||k==='embers')p.y=any?r()*H:H+20;if(k==='bats'){p.x=any?r()*W:-30;p.y=r()*H*.7}if(k==='rain'){p.y=any?r()*H:-200;p.col=r()*W|0}return p}
 function fxDraw(cv,dt,now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
@@ -1537,6 +1538,7 @@ function fxDraw(cv,dt,now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,
 /* ---------- start ---------- */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+{const LUX={sports_car:25000,penthouse:75000,yacht:250000,own_casino:1000000};let rf=0;S.owned=S.owned.filter(id=>{if(LUX[id]){rf+=LUX[id];return false}return true});if(rf){S.cash=r2(S.cash+rf);setTimeout(()=>toast(`Big goals are coming soon. ${money(rf)} refunded to your wallet`,'good'),700)}}
 if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
 }
 </script>

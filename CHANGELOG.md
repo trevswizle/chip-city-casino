@@ -2,6 +2,13 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.2.1
+- Header cash and chip counts fit and stay centered; big amounts drop the cents.
+- Style icons centered in the Shop.
+- My casino: removed a screen twitch (background effects pause there).
+- My casino: dragged items land just above your finger so your thumb doesn't hide the spot.
+- Big goals moved to Coming soon; anything already bought was refunded.
+
 ## 0.2.0
 - New game: Derby. Pick one of four horses; long shots pay more.
 - Casino styles moved to the Shop. Classic is free; the others unlock with cash.
