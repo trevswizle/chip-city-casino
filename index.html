@@ -706,6 +706,8 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .dial{width:100%;max-width:min(260px,calc(var(--vh) - 480px));justify-self:center;touch-action:none;cursor:grab;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
 .sfread{display:flex;flex-direction:column;align-items:center;gap:6px}.sfread b{font:900 28px var(--bf);font-variant-numeric:tabular-nums}.sfread small{font-size:11px;color:var(--muted)}
 .meter{width:22px;height:min(120px,calc(var(--vh) - 580px));min-height:70px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:flex-end;overflow:hidden}.meter i{display:block;width:100%;transition:height .08s}
+/* no text selection or callout on long press (iOS) */
+body,button,.jarea,.jarea *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
@@ -761,7 +763,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='0.5.0',APP_NOTES=['After-hours jobs: Pickpocket, Car parts, Smuggling, Fake chips, Card counting, Slot hacking and Safe cracking','Unlock them after 15 day shifts','Get caught: lose the shift and take a strike. 3 strikes = a fine, even into debt','In debt: no chips or Shop until you work it off','Gear for every after-hours job in the Shop'];
+const APP_VERSION='0.5.1',APP_NOTES=['No more text highlight when you hold a button (Car parts, Smuggling and more)','After-hours jobs: Pickpocket, Car parts, Smuggling, Fake chips, Card counting, Slot hacking and Safe cracking','Get caught: lose the shift and take a strike. 3 strikes = a fine, even into debt'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1993,7 +1995,7 @@ function fxDraw(cv,dt,now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const LUX={sports_car:25000,penthouse:75000,yacht:250000,own_casino:1000000};let rf=0;S.owned=S.owned.filter(id=>{if(LUX[id]){rf+=LUX[id];return false}return true});if(rf){S.cash=r2(S.cash+rf);setTimeout(()=>toast(`Big goals are coming soon. ${money(rf)} refunded to your wallet`,'good'),700)}}
-if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
+if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');window.DD={state:()=>S,setSkin};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Outfits were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
 }
 </script>
 </body>
