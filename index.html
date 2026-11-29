@@ -134,6 +134,7 @@ body[data-skin=club] .card:not(.back){text-shadow:0 0 8px currentColor}
 .card.held::after{content:'Held';position:absolute;left:0;right:0;bottom:-24px;text-align:center;font:800 13px var(--bf);color:var(--acc);text-shadow:none}
 .pay{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 10px;margin-bottom:12px;font-size:14px}
 .pay div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;border-radius:6px;background:var(--panel)}
+@media (max-height:780px){.pay{font-size:12px;gap:3px 8px;margin-bottom:6px}.pay div{padding:2px 8px}.vp .card{width:clamp(48px,13vw,76px)}.felt.vp .print{margin-bottom:4px}.felt.vp .tmsg{margin-top:8px!important}}@media (max-height:720px){.pay{grid-template-columns:repeat(3,1fr);font-size:11px;gap:3px 5px}.pay div{padding:2px 6px;gap:4px}.felt.vp .print{display:none}}
 .pay .hit{background:var(--acc);color:var(--acc-ink)}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;flex:1 1 100px}
 .stat span{display:block;font-size:13px;color:var(--muted)}.stat b{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -613,7 +614,36 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .tkc{display:grid;place-items:center;margin:4px;border-radius:10px;background:#f1f1ee;background:color-mix(in srgb,var(--c) 14%,#fff)}
 .tkc b{font:900 clamp(18px,6vw,30px)/1 system-ui;color:var(--c)}
 .tkc.win{background:var(--c);animation:pup .9s}.tkc.win b{color:#fff}
-#scc{position:absolute;touch-action:none;cursor:crosshair}
+#scc{position:absolute;touch-action:none;cursor:crosshair}/* 1.1.0 dragon tower */
+.dtf{display:flex;flex-direction:column;gap:6px;padding:8px;min-height:300px}
+.dthead{display:flex;align-items:center;justify-content:center;gap:10px;font:var(--hw) 18px var(--hf);color:var(--acc)}.dthead span{font-size:24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.dtrows{flex:1;display:flex;flex-direction:column;gap:4px;min-height:0}
+.dtr{flex:1 1 0;min-height:22px;display:grid;grid-template-columns:52px 1fr;gap:6px;align-items:stretch;opacity:.55;transition:opacity .2s}
+.dtr.cur,.dtr.done{opacity:1}.dtr.cur .dtm{color:var(--acc);font-weight:900}
+.dtm{display:grid;place-items:center end;font:800 12px system-ui;color:var(--muted);padding-right:2px}
+.dtt{display:flex;gap:5px}
+.dtc{flex:1;min-width:0;border:0;border-radius:8px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:clamp(14px,4.2vw,20px);line-height:1;display:grid;place-items:center;cursor:pointer;color:inherit;padding:0}
+.dtr.cur .dtc{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px var(--acc);animation:dtglow 1.4s ease-in-out infinite}
+@keyframes dtglow{50%{box-shadow:inset 0 0 0 2px var(--acc),0 0 10px var(--acc)}}
+.dtc.good{background:rgba(46,182,115,.35);box-shadow:inset 0 0 0 2px #2bb673}
+.dtc.bad{background:rgba(230,57,70,.18);opacity:.75}.dtc.boom{background:rgba(230,57,70,.6);box-shadow:inset 0 0 0 2px #ff6b6b;animation:pup .6s}
+.dtc.dim{opacity:.4}.dtc:disabled{cursor:default}
+/* hilo */
+.hlf{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;min-height:260px}
+.hlhist{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;min-height:30px;align-items:center;max-width:100%}
+.hlh{position:relative;padding:4px 7px;border-radius:6px;background:#fff;color:#111;font:800 12px system-ui;white-space:nowrap}.hlh i{font-style:normal;margin-left:3px}.hlh.ok i{color:#1f9d55}.hlh.no{background:#ffd9d9}.hlh.no i{color:#d62839}
+.hlmid{flex:1;display:grid;place-items:center}.hlcard .card{transform:scale(1.35);transform-origin:center}
+.hlbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.hlb{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:8px 4px}.hlb small{font-weight:700;opacity:.8;font-size:12px}
+/* craps */
+.cpf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;min-height:260px}
+.cptab{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.cppuck{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;align-content:center;font:900 11px/1 system-ui;background:#111;color:#fff;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.4)}.cppuck.on{background:#fff;color:#111}.cppuck b{font-size:16px}
+.cpnums{display:flex;gap:4px}.cpnums span{width:34px;height:34px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);border-radius:6px;font:900 15px system-ui;color:#fff}.cpnums span.pt{background:#fff;color:#111}
+.cpdice{flex:1;display:flex;gap:18px;align-items:center;justify-content:center}
+.cpd{width:64px;height:64px;border-radius:12px;background:#fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:8px;gap:2px;box-shadow:0 6px 0 #c9c9c9,0 10px 16px rgba(0,0,0,.4)}.cpd i{border-radius:50%}.cpd i.on{background:#c8102e}
+.cphist{display:flex;gap:4px;min-height:24px}.cphist span{min-width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:rgba(0,0,0,.35);font:800 12px system-ui;color:#fff;padding:0 4px}.cphist span.sev{background:#c8102e}
+.cpside{width:100%;margin-bottom:2px}
+
 /* poker */
 .pklobby{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
 .pktbl{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:calc(var(--r) + 4px);border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;flex:1 1 0;min-height:58px;max-height:96px}
@@ -880,7 +910,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='1.0.1',APP_NOTES=['After-hours jobs are gone for now, with new ones coming. Their job gear was refunded in full','Bartender: the drink ticket no longer covers the screen','Texas Hold\'em shows SB and BB markers and tells you when you post a blind','Cage cashier chip numbers are centered'];
+const APP_VERSION='1.1.0',APP_NOTES=['New games: Dragon tower (themed for every style), HiLo, Street craps and Video poker','Keno now always draws 10 numbers, with new payouts up to 20,000×','Fixed the scratch card glitch on Reveal all'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1192,6 +1222,7 @@ el.innerHTML=`<div class="pay">${PAY.map(([n,x],i)=>`<div class="${i===hi?'hit':
 <div class="felt vp"><div class="print">Jacks or better</div><div class="hand flat">${VP.hand.length?VP.hand.map((c,i)=>`<button class="cbtn" data-i="${i}" ${live?'':'disabled'} aria-label="Hold card ${i+1}">${cardHTML(c,false,VP.hold[i]?'held':'')}</button>`).join(''):[0,1,2,3,4].map(()=>cardHTML(null,true)).join('')}</div><div class="tmsg" style="margin-top:16px;--vd:${T/1000}s">${VP.msg}</div></div>
 <div class="controls">${live?'<button class="btn acc big" id="vpdr">Draw</button>':betBox('vpb',VP.lastBet)+'<button class="btn acc" id="vpdl">Deal</button>'}</div><p class="note">Pays shown are per chip bet · tap cards to hold them</p>`;
 DQ=[];lockFor(el,T);
+onClean(()=>{if(VP.phase!=='hold')return;VP.phase='bet';const r=vpEval(VP.hand);settle(VP.bet,r>=0?VP.bet*PAY[r][1]:0,{label:r>=0?'Left the table holding '+PAY[r][0].toLowerCase():'Left the table, no winning hand'});VP.hold=[]});
 if(live){$$('.cbtn',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;VP.hold[i]=!VP.hold[i];sfx.chip();vpOpen(el)});
 $('#vpdr').onclick=()=>{VP.hand=VP.hand.map((c,i)=>VP.hold[i]?c:vpDraw());const r=vpEval(VP.hand);const pay=r>=0?VP.bet*PAY[r][1]:0;settle(VP.bet,pay,{label:r>=0?PAY[r][0]:'No winning hand',delay:animMs()+100});VP.win=r;VP.msg=r>=0?PAY[r][0]:'No win this time';VP.phase='bet';VP.hold=[];vpOpen(el)}}
 else $('#vpdl').onclick=()=>{const b=getBet('vpb');if(!b)return;VP.lastBet=b;take(b);VP.bet=b;VP.deck=deck(1);VP.hand=[1,2,3,4,5].map(vpDraw);VP.hold=[false,false,false,false,false];VP.phase='hold';VP.win=-1;const r=vpEval(VP.hand);VP.msg=r>=0?`You're holding ${PAY[r][0].toLowerCase()}`:'Tap cards to hold, then draw';sfx.tap();vpOpen(el)}}
@@ -1507,12 +1538,12 @@ $('#bcg').onclick=()=>{const bet=getBet('bcb');if(!bet)return;BC.lastBet=bet;tak
 
 /* ===== KENO: pick up to 6 of 40, ten balls drawn ===== */
 const KN={pick:new Set(),drawn:[],lastBet:0,pend:null};
-const KDRAW=4,KPAY={1:[0,10],2:[0,3,50],3:[0,1.8,18,250],4:[0,1.2,9,100,1000],5:[0,1,5,50,800],6:[0,.7,3.7,30,500],7:[0,.6,2.7,18,350],8:[0,.5,2,12,250],9:[0,.4,1.6,8,160],10:[0,.3,1.3,6,120]};
+const KDRAW=10,KPAY={1:[0,3.8],2:[0,1,9],3:[0,0,3.5,35],4:[0,0,2,9,75],5:[0,0,1,3.5,25,250],6:[0,0,.5,2.5,10,80,600],7:[0,0,0,2,6,30,200,1500],8:[0,0,0,1.2,4,16,80,600,4000],9:[0,0,0,1,3,8,40,200,1000,7500],10:[0,0,0,.8,2,6,20,100,500,2500,20000]};
 const kC=(n,r)=>{let v=1;for(let i=0;i<r;i++)v=v*(n-i)/(i+1);return v},kChance=(k,h)=>kC(KDRAW,h)*kC(40-KDRAW,k-h)/kC(40,k),kM=m=>m===0?'0×':m>=1000?m/1000+'K×':m>=100?m+'×':(m%1?m.toFixed(1):m)+'×';
 function knOpen(el){el.innerHTML=`<div class="felt kf grow"><div class="kgrid" id="kng">${Array.from({length:40},(_,i)=>`<button class="kn" data-k="${i+1}">${i+1}</button>`).join('')}</div></div>
 <div class="kpay2" id="knp"></div><div class="kinfo" id="kni"></div>
 <div class="row kbtns"><button class="btn sm" id="knq">Quick pick</button><button class="btn sm" id="knc">Clear</button></div>
-<div class="controls">${betBox('knb',KN.lastBet)}<button class="btn acc" id="kngo">Play</button></div><p class="note">Pick 1 to 10 numbers, then play. Four numbers are drawn. Pick fewer numbers and each hit pays more: a single pick pays 10× if it hits. Pick more to hit more often for smaller pays. The row under the board shows the multiplier for each number of hits; tap one to see its chance.</p>`;
+<div class="controls">${betBox('knb',KN.lastBet)}<button class="btn acc" id="kngo">Play</button></div><p class="note">Pick 1 to 10 numbers, then play. Ten of the 40 numbers are drawn every time. One pick pays 3.8× if it hits. Pick more for bigger top prizes: hit all 10 of 10 for 20,000×. The row under the board shows the multiplier for each number of hits; tap one to see its chance.</p>`;
 let sel=-1;
 const hitsNow=()=>KN.drawn.filter(n=>KN.pick.has(n)).length;
 const info=()=>{const k=KN.pick.size,i=$('#kni');if(!i)return;if(!k){i.innerHTML='Pick up to 10 numbers';return}const h=sel>=0?sel:null;
@@ -1530,7 +1561,7 @@ $('#kngo').onclick=()=>{if(KN.pend)return;const k=KN.pick.size;if(!k)return toas
  const draw=shuffle(Array.from({length:40},(_,i)=>i+1)).slice(0,KDRAW),hits=draw.filter(n=>KN.pick.has(n)).length,pay=bet*KPAY[k][hits];KN.drawn=[];$('#kngo').disabled=true;let i=0;
  const fin=()=>{clearInterval(iv);KN.pend=null;KN.drawn=draw;paint();settle(bet,pay,{label:`${hits} of ${k} hit · ${kM(KPAY[k][hits])}`});const g=$('#kngo');if(g)g.disabled=false};
  KN.pend=fin;paint();
- const iv=setInterval(()=>{if(i>=KDRAW)return fin();KN.drawn.push(draw[i++]);KN.pick.has(KN.drawn[KN.drawn.length-1])?sfx.win():beep(500+i*60,.06);paint()},450)};
+ const iv=setInterval(()=>{if(i>=KDRAW)return fin();KN.drawn.push(draw[i++]);KN.pick.has(KN.drawn[KN.drawn.length-1])?sfx.win():beep(500+i*60,.06);paint()},230)};
 onClean(()=>KN.pend&&KN.pend())}
 
 /* ===== MONEY WHEEL: bet on a multiplier, spin ===== */
@@ -1568,7 +1599,7 @@ const scratch=(px,py)=>{x.globalCompositeOperation='destination-out';x.lineWidth
 const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.onpointerdown=e=>{if(!SC.t||SC.t.done)return;cv.setPointerCapture(e.pointerId);last=null;scratch(...rel(e))};cv.onpointermove=e=>{if(!SC.t||SC.t.done||!cv.hasPointerCapture(e.pointerId))return;scratch(...rel(e))};cv.onpointerup=()=>{last=null};
 function buy(){const bet=getBet('scb');if(!bet)return;SC.lastBet=bet;take(bet);sfx.chip();const t=scTicket();SC.t={...t,done:false,bet};
- SC.pend=()=>{SC.pend=null;SC.t.done=true;const pay=t.win?bet*t.win:0;const ok=$('#scg');if(ok&&x)x.clearRect(0,0,W,H);$$('#scg .tkc').forEach((c,i)=>c.classList.toggle('win',!!t.win&&t.g[i]===t.win));const m=$('#scm');if(m)m.textContent=t.win?`Three ${t.win}× — winner!`:'No match this time';ctl();settle(bet,pay,{label:t.win?`Matched three ${t.win}×`:'No match',delay:250})};
+ SC.pend=()=>{SC.pend=null;SC.t.done=true;const pay=t.win?bet*t.win:0;const cc=$('#scc');if(cc){cc.getContext('2d').clearRect(0,0,cc.width,cc.height);cc.style.display='none'}$$('#scg .tkc').forEach((c,i)=>c.classList.toggle('win',!!t.win&&t.g[i]===t.win));const m=$('#scm');if(m)m.textContent=t.win?`Three ${t.win}× — winner!`:'No match this time';ctl();settle(bet,pay,{label:t.win?`Matched three ${t.win}×`:'No match',delay:250})};
  scOpen(el)}
 requestAnimationFrame(()=>{if($('#scc'))coat()});ctl();
 onClean(()=>SC.pend&&SC.pend())}
@@ -1602,6 +1633,66 @@ $('#dbg').onclick=()=>{if(DB.pend)return;if(DB.pick<0)return toast('Pick a horse
 onClean(()=>{if(DB.pend)DB.pend();clearTimeout(DB.fresh);if(DB.done){DB.done=0;dbField()}})}
 
 /* ---------- game list (add new games here) ---------- */
+
+/* ===== DRAGON TOWER: climb rows, dodge the bad tile, cash out any time (themed per style) ===== */
+const DT={on:false,lv:'med',row:0,bad:[],pick:[],bet:0,boomR:-1,boom:-1,lastBet:10};
+const DTL={easy:['Easy',4,1],med:['Medium',3,1],hard:['Hard',2,1],expert:['Expert',3,2],master:['Master',4,3]},DT_ROWS=9;
+const DTT={classic:['Dragon tower','🐉','🥚','🔥'],classy:['Golden dragon','🐲','💰','🔥'],modern:['Neon tower','🐉','💠','💥'],medieval:["Dragon's keep",'🐉','🥚','🔥'],club:['Party tower','🪩','🍾','💥'],cyber:['Firewall','🤖','💾','⚡'],agent:['Laser vault','🕵️','💼','🚨'],winter:['Ice dragon','🐲','🎁','🧊'],spooky:['Haunted tower','👻','🍬','💀'],spring:['Beehive climb','🐝','🍯','🐝'],summer:['Shark reef','🦈','🐚','🦈']};
+const dtT=()=>DTT[S.skin]||DTT.classic;
+function dtMult(k){const[,n,b]=DTL[DT.lv];return k?fl2(.97/Math.pow((n-b)/n,k)):1}
+function dtOpen(el){const[nm,boss,good,bad]=dtT(),[ln,n]=DTL[DT.lv],k=DT.row,mult=dtMult(k),next=dtMult(k+1),shown=!DT.on&&DT.bad.length>0;
+ let rows='';for(let r=DT_ROWS-1;r>=0;r--){const cur=DT.on&&r===k;
+  rows+=`<div class="dtr ${cur?'cur':''} ${r<k?'done':''}"><span class="dtm">${dtMult(r+1).toFixed(2)}×</span><div class="dtt">${Array.from({length:n},(_,i)=>{const isBad=DT.bad[r]&&DT.bad[r].includes(i);let c='dtc',inner='';
+   if(r<k&&DT.pick[r]===i){c+=' good';inner=good}else if(shown&&DT.bad[r]){if(isBad){c+=r===DT.boomR&&i===DT.boom?' boom':' bad';inner=bad}else{c+=' dim';inner=good}}
+   return `<button class="${c}" data-r="${r}" data-i="${i}" ${cur?'':'disabled'} aria-label="Row ${r+1} tile ${i+1}">${inner}</button>`}).join('')}</div></div>`}
+ el.innerHTML=`<div class="felt dtf grow"><div class="dthead"><span>${boss}</span><b>${nm}</b><span>${boss}</span></div><div class="dtrows">${rows}</div></div>
+<div class="controls ${DT.on?'mlive':''}">${DT.on?`<div class="stats-row mnst"><div class="stat"><span>Multiplier</span><b>${mult.toFixed(2)}×</b></div><div class="stat"><span>Next row</span><b>${next.toFixed(2)}×</b></div><div class="stat win"><span>You win</span><b>${k?fmt(DT.bet*mult):'—'}</b></div></div><div class="row" style="gap:8px"><button class="btn" id="dtrnd" style="flex:1">Random</button><button class="btn acc big" id="dtco" style="flex:2" ${k?'':'disabled'}>${k?'Cash out '+fmt(DT.bet*mult):'Pick a tile'}</button></div>`:`${betBox('dtb',DT.lastBet)}<div class="bet"><label for="dtl">Difficulty</label><button class="pickbtn" id="dtl" type="button">${ln}</button></div><button class="btn acc" id="dtst">Start</button>`}</div><p class="note">Climb the tower one row at a time. Each row hides ${n-DTL[DT.lv][2]===1?'one safe tile':(n-DTL[DT.lv][2])+' safe tiles'} and ${DTL[DT.lv][2]===1?'one bad one':DTL[DT.lv][2]+' bad ones'}. Every row you clear raises the multiplier. Cash out any time. Hit a bad tile and the bet is gone.</p>`;
+ onClean(()=>{if(!DT.on)return;const k=DT.row;DT.on=false;settle(DT.bet,k?DT.bet*dtMult(k):DT.bet,{label:k?`Left the tower: cashed out at ${dtMult(k).toFixed(2)}×`:'Left the tower: bet returned'})});
+ const step=i=>{const r=DT.row;if(DT.bad[r].includes(i)){DT.on=false;DT.boomR=r;DT.boom=i;settle(DT.bet,0,{label:`${bad} You hit a bad tile`,delay:250});return dtOpen(el)}DT.pick[r]=i;DT.row++;beep(700+DT.row*70,.06,'triangle');if(DT.row>=DT_ROWS)return dtCash(el);dtOpen(el)};
+ if(DT.on){$$('.dtc:not([disabled])',el).forEach(t=>t.onclick=()=>step(+t.dataset.i));$('#dtrnd').onclick=()=>step(rand(0,n-1));$('#dtco').onclick=()=>dtCash(el)}
+ else{$('#dtl').onclick=()=>openSheet('Difficulty',Object.entries(DTL).map(([v,[l,nn,b]])=>({v,l:`${l} · ${nn-b} of ${nn} safe`})),DT.lv,v=>{DT.lv=v;DT.bad=[];dtOpen(el)},1);
+  $('#dtst').onclick=()=>{const b=getBet('dtb');if(!b)return;const[,nn,bb]=DTL[DT.lv];DT.lastBet=b;take(b);DT.bet=b;DT.on=true;DT.row=0;DT.pick=[];DT.boomR=-1;DT.boom=-1;DT.bad=Array.from({length:DT_ROWS},()=>shuffle(Array.from({length:nn},(_,i)=>i)).slice(0,bb));sfx.tap();dtOpen(el)}}}
+function dtCash(el){const k=DT.row,m=dtMult(k);DT.on=false;settle(DT.bet,DT.bet*m,{label:k>=DT_ROWS?`Reached the top! ${m.toFixed(2)}×`:`Cashed out at ${m.toFixed(2)}× after ${k} row${k===1?'':'s'}`});dtOpen(el)}
+
+/* ===== HILO: guess if the next card is higher or lower ===== */
+const HL={on:false,card:null,m:1,bet:0,hist:[],lastBet:10,msg:'Guess higher or lower. Every right guess grows the multiplier.',last:null};
+const hlDraw=()=>{const s=pick(SUITS),r=pick(RANKS);return mk({r,s})};
+const hlV=c=>RANKS.indexOf(c.r)+1;
+function hlOpts(c){const r=hlV(c);return[r===13?{k:'same',l:'Same',p:1/13,a:'='}:r===1?{k:'hi',l:'Higher',p:12/13,a:'▲'}:{k:'hie',l:'Higher or same',p:(14-r)/13,a:'▲'},r===1?{k:'same',l:'Same',p:1/13,a:'='}:r===13?{k:'lo',l:'Lower',p:12/13,a:'▼'}:{k:'loe',l:'Lower or same',p:r/13,a:'▼'}]}
+const hlOk=(k,a,b)=>k==='hi'?b>a:k==='hie'?b>=a:k==='lo'?b<a:k==='loe'?b<=a:b===a;
+function hlOpen(el){if(!HL.card)HL.card=hlDraw();const o=hlOpts(HL.card),T=animMs(),m=fl2(HL.m);
+ el.innerHTML=`<div class="felt hlf grow"><div class="hlhist">${HL.hist.slice(-7).map(h=>`<span class="hlh ${h.ok?'ok':'no'}">${h.c.r}${h.c.s}<i>${h.a}</i></span>`).join('')||'<span class="muted" style="font-size:13px">Your guesses show here</span>'}</div><div class="hlmid"><div class="hlcard">${cardHTML(HL.card)}</div></div><div class="tmsg" id="hlm">${HL.msg}</div></div>
+<div class="controls ${HL.on?'mlive':''}">${HL.on?`<div class="hlbtns">${o.map((x,i)=>`<button class="btn ${i?'':'acc'} hlb" data-o="${i}"><b>${x.a} ${x.l}</b><small>${fl2(.99/x.p).toFixed(2)}× · ${Math.round(x.p*100)}%</small></button>`).join('')}</div><div class="row" style="gap:8px"><button class="btn" id="hlsk" style="flex:1">Skip card</button><button class="btn acc big" id="hlco" style="flex:2" ${HL.m>1?'':'disabled'}>${HL.m>1?`Cash out ${fmt(HL.bet*m)} (${m.toFixed(2)}×)`:'Make a guess'}</button></div>`:`${betBox('hlb',HL.lastBet)}<button class="btn acc" id="hlst">Start</button>`}</div><p class="note">A is low, K is high. Guess whether the next card is higher or lower. Each right guess multiplies your win, and riskier guesses pay more. Skip a card you don't like for free. Cash out any time. One wrong guess and the bet is gone.</p>`;
+ DQ=[HL.card.id];lockFor(el,T);
+ onClean(()=>{if(!HL.on)return;HL.on=false;settle(HL.bet,HL.m>1?HL.bet*fl2(HL.m):HL.bet,{label:HL.m>1?`Left HiLo: cashed out at ${fl2(HL.m).toFixed(2)}×`:'Left HiLo: bet returned'})});
+ if(HL.on){$$('.hlb',el).forEach(b=>b.onclick=()=>{const x=o[+b.dataset.o],prev=HL.card,nx=hlDraw(),ok=hlOk(x.k,hlV(prev),hlV(nx));HL.hist.push({c:prev,a:x.a,ok});HL.card=nx;
+   if(ok){HL.m*=.99/x.p;HL.msg=`${nx.r}${nx.s}. Right! Now at ${fl2(HL.m).toFixed(2)}×`;beep(700+Math.min(12,HL.hist.length)*60,.07,'triangle')}else{HL.on=false;HL.msg=`${nx.r}${nx.s}. Wrong guess`;settle(HL.bet,0,{label:`Wrong guess on ${prev.r}${prev.s}`,delay:animMs()+100})}hlOpen(el)});
+  $('#hlsk').onclick=()=>{HL.card=hlDraw();HL.msg='Skipped. New card';sfx.tap();hlOpen(el)};$('#hlco').onclick=()=>{const m=fl2(HL.m);HL.on=false;HL.msg=`Cashed out at ${m.toFixed(2)}×`;settle(HL.bet,HL.bet*m,{label:`Cashed out at ${m.toFixed(2)}×`});hlOpen(el)}}
+ else $('#hlst').onclick=()=>{const b=getBet('hlb');if(!b)return;HL.lastBet=b;take(b);HL.bet=b;HL.on=true;HL.m=1;HL.hist=[];HL.card=hlDraw();HL.msg='Higher or lower?';sfx.tap();hlOpen(el)}}
+
+/* ===== STREET CRAPS: pass or don't pass ===== */
+const CP={on:false,side:'pass',point:0,bet:0,dice:[3,4],lastBet:10,msg:'Pick a side and roll',rolling:false,hist:[]};
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const dieHTML=v=>`<div class="cpd">${Array.from({length:9},(_,i)=>`<i class="${PIPS[v].includes(i)?'on':''}"></i>`).join('')}</div>`;
+function cpOpen(el){
+ el.innerHTML=`<div class="felt cpf grow"><div class="cptab"><div class="cppuck ${CP.point?'on':''}">${CP.point?`ON<b>${CP.point}</b>`:'OFF'}</div><div class="cpnums">${[4,5,6,8,9,10].map(n=>`<span class="${CP.point===n?'pt':''}">${n}</span>`).join('')}</div></div><div class="cpdice" id="cpdc">${CP.dice.map(dieHTML).join('')}</div><div class="cphist">${CP.hist.slice(-10).map(s=>`<span class="${s===7?'sev':''}">${s}</span>`).join('')}</div><div class="tmsg" id="cpm">${CP.msg}</div></div>
+<div class="controls">${CP.on?'':`<div class="segc cpside"><button data-sd="pass" class="${CP.side==='pass'?'on':''}">Pass line</button><button data-sd="dont" class="${CP.side==='dont'?'on':''}">Don't pass</button></div>${betBox('cpb',CP.lastBet)}`}<button class="btn acc big" id="cprl" ${CP.rolling?'disabled':''}>${CP.on?`Roll for the ${CP.point}`:'Roll'}</button></div><p class="note">Pass line: on the first roll a 7 or 11 wins and 2, 3 or 12 loses. Any other number becomes the point: roll it again before a 7 to win. Don't pass is the opposite, and a 12 on the first roll is a push. Wins pay 1 to 1.</p>`;
+ onClean(()=>{if(!CP.on)return;CP.on=false;CP.point=0;settle(CP.bet,CP.bet,{label:'Left the table: bet returned'})});
+ $$('[data-sd]',el).forEach(b=>b.onclick=()=>{CP.side=b.dataset.sd;sfx.tap();cpOpen(el)});
+ $('#cprl').onclick=()=>{if(CP.rolling)return;if(!CP.on){const b=getBet('cpb');if(!b)return;CP.lastBet=b;take(b);CP.bet=b;CP.on=true;CP.point=0}
+  CP.rolling=true;$('#cprl').disabled=true;const d=[rand(1,6),rand(1,6)],box=$('#cpdc');let n=0;sfx.chip();
+  const iv=setInterval(()=>{if(++n<9){if(box)box.innerHTML=[rand(1,6),rand(1,6)].map(dieHTML).join('');beep(300+n*40,.02,'square',.02);return}clearInterval(iv);CP.rolling=false;CP.dice=d;cpResolve(el,d[0]+d[1])},70)}}
+function cpResolve(el,s){CP.hist.push(s);const pass=CP.side==='pass';let res=null;
+ if(!CP.point){if(s===7||s===11)res=pass?'win':'lose';else if(s===2||s===3)res=pass?'lose':'win';else if(s===12)res=pass?'lose':'push';else{CP.point=s;CP.msg=`Rolled ${s}. The point is ${s}. ${pass?'Roll it again before a 7':'A 7 before another '+s+' wins'}`}}
+ else{if(s===CP.point)res=pass?'win':'lose';else if(s===7)res=pass?'lose':'win';else CP.msg=`Rolled ${s}. Still looking for ${CP.point} or 7`}
+ if(res){const p=CP.point;CP.on=false;CP.point=0;CP.msg=res==='win'?`Rolled ${s}. You win!`:res==='push'?`Rolled ${s}. Push, bet back`:`Rolled ${s}. ${p&&s===7?'Seven out':'You lose'}`;settle(CP.bet,res==='win'?CP.bet*2:res==='push'?CP.bet:0,{label:`${pass?'Pass line':"Don't pass"}: rolled ${s}`})}
+ cpOpen(el)}
+
+Object.assign(ART,{
+tower:`<svg viewBox="0 0 64 64"><path d="M14 58V22l6-6 6 6v36z M38 58V22l6-6 6 6v36z" fill="currentColor" opacity=".35"/><rect x="18" y="24" width="28" height="34" rx="2" fill="none" stroke="currentColor" stroke-width="3"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${21+c*8}" y="${28+r*9}" width="6" height="6" rx="1.5" fill="currentColor" opacity="${r===2&&c===1?1:.5}"/>`).join('')).join('')}<path d="M24 14c4-8 12-8 16 0-3-2-5-2-8 1-3-3-5-3-8-1z" fill="currentColor"/></svg>`,
+hilo:`<svg viewBox="0 0 64 64"><rect x="16" y="12" width="32" height="44" rx="5" fill="#fff" stroke="currentColor" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-size="20" font-weight="900" fill="currentColor">7</text><path d="M32 2l7 8H25z" fill="currentColor"/><path d="M32 63l7-8H25z" fill="currentColor"/></svg>`,
+craps:`<svg viewBox="0 0 64 64"><g transform="rotate(-14 22 36)"><rect x="8" y="22" width="26" height="26" rx="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="29" r="2.6" fill="currentColor"/><circle cx="27" cy="41" r="2.6" fill="currentColor"/></g><g transform="rotate(12 44 30)"><rect x="31" y="16" width="26" height="26" rx="5" fill="#fff" stroke="currentColor" stroke-width="2"/>${[[37,22],[51,22],[44,29],[37,36],[51,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="currentColor"/>`).join('')}</g></svg>`,
+vpk:`<svg viewBox="0 0 64 64">${[-16,-8,0,8,16].map((a,i)=>`<g transform="rotate(${a} 32 54)"><rect x="22" y="12" width="20" height="30" rx="3" fill="#fff" stroke="currentColor" stroke-width="2"/><text x="32" y="${i===2?32:24}" text-anchor="middle" font-size="${i===2?12:8}" font-weight="900" fill="currentColor">${['10','J','Q','K','A'][i]}</text></g>`).join('')}</svg>`});
 const GAMES=[
 {id:'bj',min:5,name:'Blackjack',sub:'Beat the dealer to 21',art:()=>ART.bj,open:bjOpen},
 {id:'poker',min:20,name:"Texas Hold'em",sub:"Poker, 5 tables",art:()=>ART.vp,open:pkOpen},
@@ -1614,9 +1705,13 @@ const GAMES=[
 {id:'dice',min:5,name:'Dice',sub:'Roll over or under',art:()=>ART.dice,open:dcOpen},
 {id:'derby',min:5,name:'Derby',sub:'Pick one of four horses',art:()=>ART.derby,open:dbOpen},
 {id:'bac',min:5,name:'Baccarat',sub:'Player, Banker or Tie',art:()=>ART.bac,open:bcOpen},
-{id:'keno',min:1,name:'Keno',sub:'Pick numbers, four get drawn',art:()=>ART.keno,open:knOpen},
+{id:'keno',min:1,name:'Keno',sub:'Pick numbers, ten get drawn',art:()=>ART.keno,open:knOpen},
 {id:'wheel',min:1,name:'Money wheel',sub:'Spin for up to 24×',art:()=>ART.wheel,open:whOpen},
-{id:'scratch',min:1,name:'Scratch cards',sub:'Match three to win',art:()=>ART.scratch,open:scOpen}];
+{id:'scratch',min:1,name:'Scratch cards',sub:'Match three to win',art:()=>ART.scratch,open:scOpen},
+{id:'tower',min:1,name:()=>dtT()[0],sub:'Climb rows, cash out any time',art:()=>ART.tower,open:dtOpen},
+{id:'hilo',min:1,name:'HiLo',sub:'Higher or lower, card by card',art:()=>ART.hilo,open:hlOpen},
+{id:'craps',min:5,name:'Street craps',sub:'Pass or don\'t pass',art:()=>ART.craps,open:cpOpen},
+{id:'vpoker',min:1,name:'Video poker',sub:'Jacks or better, just you',art:()=>ART.vpk,open:vpOpen}];
 const val=v=>typeof v==='function'?v():v;
 
 const firstName=()=>esc((S.name||'Player').trim().split(/\s+/)[0]);
@@ -1910,7 +2005,7 @@ const SHOP=[
 {id:'soon_expand',cat:'Coming soon',name:'Bigger casino',desc:'Expand tile by tile, add hallways and themed rooms',soon:true},
 {id:'soon_credit',cat:'Coming soon',name:'Loan shark',desc:'Borrow cash when you are broke. Interest adds up every hour',soon:true},
 {id:'soon_jail',cat:'Coming soon',name:'Jail',desc:'Get caught too often and do time. Post bail or wait it out',soon:true},
-{id:'soon_tables',cat:'Coming soon',name:'More tables',desc:'Craps and more',soon:true},
+{id:'soon_tables',cat:'Coming soon',name:'More tables',desc:'Sic bo, Pai gow and more',soon:true},
 {id:'soon_rooms',cat:'Coming soon',name:'Hotel rooms',desc:'Decorate your own suite',soon:true}];
 const CATICON={'Badges':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8"/></svg>`,'Job gear':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`,'Luxury':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>`,'Coming soon':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`};
 const GROUPS=[['Styles',['Casino styles']],['Style',['Card backs','Table felt','Chip colors','Profile frames','Titles','Badges']],['Job gear',['Job gear']],['Coming soon',['Coming soon']]];let SGRP='Styles';

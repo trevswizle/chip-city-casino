@@ -2,6 +2,18 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.0
+New games:
+- Dragon tower: climb 9 rows, pick a tile on each row, avoid the bad ones and cash out any time. Five difficulties (Easy to Master). Themed for every style: Dragon tower, Golden dragon, Neon tower, Dragon's keep, Party tower, Firewall, Laser vault, Ice dragon, Haunted tower, Beehive climb, Shark reef.
+- HiLo: guess if the next card is higher or lower, the multiplier grows with each right guess, skip cards for free, cash out any time.
+- Street craps: Pass line or Don't pass with real come-out and point rules, dice, point puck and roll history.
+- Video poker: Jacks or better, solo (the old 5-card draw, back on the floor).
+Fixes and changes:
+- Keno always draws 10 of the 40 numbers no matter how many you pick. New payouts (about 94% return): 1 pick pays 3.8×, all 10 of 10 pays 20,000×. Draws are faster.
+- Scratch cards: Reveal all no longer leaves an oversized silver layer over the card.
+- Leaving Dragon tower or HiLo mid-game cashes you out; leaving craps on a point returns your bet; leaving video poker pays the hand you're holding.
+- Video poker paytable compacts on short screens.
+
 ## 1.0.1
 - After-hours jobs removed. The After hours section stays with a "Coming soon" card. Their 14 pieces of job gear were taken out of the Shop and refunded in full.
 - Bartender: fixed the drink ticket covering the whole screen (Scratch cards had a style with the same name).
