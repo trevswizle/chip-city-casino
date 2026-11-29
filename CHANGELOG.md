@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 0.7.2
+- Classy style now plays the new Classy casino theme track (normalized to -18 LUFS).
+
 ## 0.7.1
 - Recorded music support: styles can play a track from the music/ folder (looped seamlessly, fades in, follows the music volume slider). Falls back to the built-in music if a file is missing.
 - Classic style now plays "Classic casino theme". The file was trimmed of its silent start and end so it loops cleanly and normalized from -7.9 to -18 LUFS (peak -10 dBFS) so it sits at the same level as the other music instead of blasting.
