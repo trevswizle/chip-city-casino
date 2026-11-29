@@ -2,6 +2,19 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.0.0
+My casino is now passive, good-looking and customizable:
+- Staff, trouble and rushing are removed (half of hiring costs refunded). Every game room pays into one vault, even with the app closed. The vault holds 8 hours.
+- Vault panel at the top shows the amount, a fill bar, $/hr and when it fills up. The Collect button shows exactly what you'll get. Collecting flies coins into your cash and shows which rooms earned the most.
+- Welcome back screen after 10+ minutes away shows what your casino earned.
+- Income screen: $/hr, today, all time, bonuses and every room's earnings.
+- Support rooms (suites, bar, security, buffet) add a % boost to every game room.
+- Room combos: Happy hour (slots + bar on one floor), The Pit (two table games on one floor), Room service (suites + buffet on one floor).
+- 5-star rating from room levels and variety. Each star adds +5% and unlocks rooms and rooftop features. Tap the Entrance to see your progress.
+- Every room is drawn: slot machines with blinking lights, dealers and tables, a spinning roulette wheel, keno board, beds, bar shelves, buffet, security monitors. Guests wander inside. Level 2 adds wallpaper and sconces, level 3 adds gold trim and a chandelier.
+- Sky follows your clock: dawn, day, sunset and a starry night with a moon and a glowing neon sign. People walk by on the street.
+- Customize: wall and floor color for every room, 6 building styles, 6 sign colors, rooftop features (garden, giant dice, pool, billboard, helipad, gold crown).
+
 ## 0.9.0
 My casino is all tower now:
 - The old tile lobby floor and the penthouse are removed. Existing players get the lobby vault back in full plus half of what they spent on lobby items, the penthouse and its furniture and pets.
