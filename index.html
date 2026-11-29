@@ -615,27 +615,27 @@ body[data-skin=summer]:not(.haschip) .chipico,body[data-skin=summer] .rchips but
 .tkc b{font:900 clamp(18px,6vw,30px)/1 system-ui;color:var(--c)}
 .tkc.win{background:var(--c);animation:pup .9s}.tkc.win b{color:#fff}
 #scc{position:absolute;touch-action:none;cursor:crosshair}/* 1.1.0 dragon tower */
-.dtf{display:flex;flex-direction:column;gap:6px;padding:8px;min-height:300px}
+.dtf{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:14px calc(14px + min(var(--fr,20px),60px)*.35) calc(10px + min(var(--fr,20px),60px)*.3);min-height:280px}
 .dthead{display:flex;align-items:center;justify-content:center;gap:10px;font:var(--hw) 18px var(--hf);color:var(--acc)}.dthead span{font-size:24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.dtrows{flex:1;display:flex;flex-direction:column;gap:4px;min-height:0}
-.dtr{flex:1 1 0;min-height:22px;display:grid;grid-template-columns:52px 1fr;gap:6px;align-items:stretch;opacity:.55;transition:opacity .2s}
+.dtrows{flex:1;align-self:stretch;width:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:5px;min-height:0}
+.dtr{flex:1 1 0;min-height:30px;width:100%;display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px;align-items:stretch;opacity:.6;transition:opacity .2s}
 .dtr.cur,.dtr.done{opacity:1}.dtr.cur .dtm{color:var(--acc);font-weight:900}
 .dtm{display:grid;place-items:center end;font:800 12px system-ui;color:var(--muted);padding-right:2px}
-.dtt{display:flex;gap:5px}
-.dtc{flex:1;min-width:0;border:0;border-radius:8px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:clamp(14px,4.2vw,20px);line-height:1;display:grid;place-items:center;cursor:pointer;color:inherit;padding:0}
+.dtt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;width:100%}
+.dtc{width:100%;min-width:0;min-height:30px;border:0;border-radius:10px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:clamp(14px,4.2vw,20px);line-height:1;display:grid;place-items:center;cursor:pointer;color:inherit;padding:0}
 .dtr.cur .dtc{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px var(--acc);animation:dtglow 1.4s ease-in-out infinite}
 @keyframes dtglow{50%{box-shadow:inset 0 0 0 2px var(--acc),0 0 10px var(--acc)}}
 .dtc.good{background:rgba(46,182,115,.35);box-shadow:inset 0 0 0 2px #2bb673}
 .dtc.bad{background:rgba(230,57,70,.18);opacity:.75}.dtc.boom{background:rgba(230,57,70,.6);box-shadow:inset 0 0 0 2px #ff6b6b;animation:pup .6s}
-.dtc.dim{opacity:.4}.dtc:disabled{cursor:default}
+.dtc.dim{opacity:.4}.dtc:disabled{cursor:default}@media (max-height:760px){.dtr{min-height:17px}.dtc{min-height:17px;border-radius:7px;font-size:14px}.dtrows{gap:3px}.dtf{min-height:200px;gap:3px;padding-top:8px}.dthead{font-size:15px}.dthead span{font-size:17px}.dtm{font-size:11px}}
 /* hilo */
-.hlf{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;min-height:260px}
+.hlf{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 34px 26px;min-height:260px}.hlf .tmsg{font-size:clamp(15px,4vw,19px);max-width:100%}
 .hlhist{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;min-height:30px;align-items:center;max-width:100%}
 .hlh{position:relative;padding:4px 7px;border-radius:6px;background:#fff;color:#111;font:800 12px system-ui;white-space:nowrap}.hlh i{font-style:normal;margin-left:3px}.hlh.ok i{color:#1f9d55}.hlh.no{background:#ffd9d9}.hlh.no i{color:#d62839}
 .hlmid{flex:1;display:grid;place-items:center}.hlcard .card{transform:scale(1.35);transform-origin:center}
 .hlbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.hlb{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:8px 4px}.hlb small{font-weight:700;opacity:.8;font-size:12px}
 /* craps */
-.cpf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;min-height:260px}
+.cpf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 30px 26px;min-height:260px}.cpf .tmsg{font-size:clamp(15px,4vw,19px);max-width:100%}
 .cptab{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
 .cppuck{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;align-content:center;font:900 11px/1 system-ui;background:#111;color:#fff;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.4)}.cppuck.on{background:#fff;color:#111}.cppuck b{font-size:16px}
 .cpnums{display:flex;gap:4px}.cpnums span{width:34px;height:34px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);border-radius:6px;font:900 15px system-ui;color:#fff}.cpnums span.pt{background:#fff;color:#111}
@@ -910,7 +910,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='1.1.0',APP_NOTES=['New games: Dragon tower (themed for every style), HiLo, Street craps and Video poker','Keno now always draws 10 numbers, with new payouts up to 20,000×','Fixed the scratch card glitch on Reveal all'];
+const APP_VERSION='1.1.1',APP_NOTES=['Bet boxes start at 0','Dragon tower tiles are bigger and show before you start','HiLo and craps text no longer gets cut off by the table','Video poker is now just Poker'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1196,7 +1196,7 @@ function bjVal(h){let t=0,a=0;for(const c of h){if(c.r==='A'){a++;t+=11}else if(
 function lockFor(el,ms){const c=$('.controls',el);if(!c||!ms)return;c.classList.add('wait');setTimeout(()=>c.classList.remove('wait'),ms)}
 
 /* ===== BLACKJACK ===== */
-const BJ={deck:[],p:[],d:[],bet:0,phase:'bet',msg:'Place your bet to start',lastBet:10};
+const BJ={deck:[],p:[],d:[],bet:0,phase:'bet',msg:'Place your bet to start',lastBet:0};
 function bjDraw(){if(BJ.deck.length<60)BJ.deck=deck(6);const c=mk(BJ.deck.pop());DQ.push(c.id);return c}
 function bjOpen(el){const play=BJ.phase==='play';const T=animMs();const dv=BJ.d.length?(play?bjVal([BJ.d[0]]):bjVal(BJ.d)):'';const vd=` style="--vd:${T/1000}s"`;
 el.innerHTML=`<div class="felt bjf grow"><div class="hlbl">Dealer ${BJ.d.length?`<b${vd}>${dv}</b>`:''}</div><div class="hand">${BJ.d.length?BJ.d.map((c,i)=>cardHTML(c,play&&i===1)).join(''):'<div class="ph"></div><div class="ph" style="margin-left:8px"></div>'}</div><div class="print">Blackjack pays 3 to 2 · Dealer stands on 17</div><div class="tmsg"${vd}>${BJ.msg}</div><div class="hand">${BJ.p.length?BJ.p.map(c=>cardHTML(c)).join(''):'<div class="ph"></div><div class="ph" style="margin-left:8px"></div>'}</div><div class="hlbl">You ${BJ.p.length?`<b${vd}>${bjVal(BJ.p)}</b>`:''}${play?` · bet ${fmt(BJ.bet)}`:''}</div></div>
@@ -1213,7 +1213,7 @@ settle(b,pay,{label:lbl,delay:animMs()+150});BJ.msg=lbl;BJ.phase='bet';BJ.bet=0;
 
 /* ===== VIDEO POKER (Jacks or Better) ===== */
 const PAY=[['Royal flush',250],['Straight flush',50],['Four of a kind',25],['Full house',9],['Flush',6],['Straight',4],['Three of a kind',3],['Two pair',2],['Jacks or better',1]];
-const VP={deck:[],hand:[],hold:[],phase:'bet',bet:0,win:-1,msg:'Deal five cards, hold the keepers, draw once',lastBet:5};
+const VP={deck:[],hand:[],hold:[],phase:'bet',bet:0,win:-1,msg:'Deal five cards, hold the keepers, draw once',lastBet:0};
 function vpEval(h){const rv=h.map(c=>{const i=RANKS.indexOf(c.r)+1;return i===1?14:i}).sort((a,b)=>a-b);const flush=h.every(c=>c.s===h[0].s);const uq=new Set(rv).size===5;const straight=uq&&(rv[4]-rv[0]===4||rv.join()==='2,3,4,5,14');const cnt={};rv.forEach(v=>cnt[v]=(cnt[v]||0)+1);const cs=Object.values(cnt).sort((a,b)=>b-a);
 if(straight&&flush&&rv[0]===10)return 0;if(straight&&flush)return 1;if(cs[0]===4)return 2;if(cs[0]===3&&cs[1]===2)return 3;if(flush)return 4;if(straight)return 5;if(cs[0]===3)return 6;if(cs[0]===2&&cs[1]===2)return 7;if(cs[0]===2&&+Object.keys(cnt).find(k=>cnt[k]===2)>=11)return 8;return -1}
 const vpDraw=()=>{const c=mk(VP.deck.pop());DQ.push(c.id);return c};
@@ -1228,7 +1228,7 @@ $('#vpdr').onclick=()=>{VP.hand=VP.hand.map((c,i)=>VP.hold[i]?c:vpDraw());const 
 else $('#vpdl').onclick=()=>{const b=getBet('vpb');if(!b)return;VP.lastBet=b;take(b);VP.bet=b;VP.deck=deck(1);VP.hand=[1,2,3,4,5].map(vpDraw);VP.hold=[false,false,false,false,false];VP.phase='hold';VP.win=-1;const r=vpEval(VP.hand);VP.msg=r>=0?`You're holding ${PAY[r][0].toLowerCase()}`:'Tap cards to hold, then draw';sfx.tap();vpOpen(el)}}
 
 /* ===== MINES ===== */
-const MN={on:false,m:3,mines:new Set(),open:new Set(),bet:0,boom:-1,lastBet:10};
+const MN={on:false,m:3,mines:new Set(),open:new Set(),bet:0,boom:-1,lastBet:0};
 function mnMult(k,m){let x=1;for(let i=0;i<k;i++)x*=(25-i)/(25-m-i);return k?fl2(x*.99):1}
 function mnOpen(el){const k=MN.open.size,mult=mnMult(k,MN.m),next=mnMult(k+1,MN.m),shown=!MN.on&&MN.mines.size>0;
 el.innerHTML=`<div class="felt mf grow"><div class="mgrid">${Array.from({length:25},(_,i)=>{const o=MN.open.has(i),isM=MN.mines.has(i);let c='mt',inner='';if(o){c+=' gem';inner=ICON.gem}else if(shown){if(isM){c+=i===MN.boom?' boom':' mine';inner=ICON.bomb}else{c+=' dim';inner=ICON.gem}}return `<button class="${c}" data-i="${i}" ${MN.on&&!o?'':'disabled'} aria-label="Tile ${i+1}">${inner}</button>`}).join('')}</div></div>
@@ -1239,7 +1239,7 @@ else{$('#mnm').onclick=()=>openSheet('How many mines?',Array.from({length:24},(_
 function mnCash(el){const mult=mnMult(MN.open.size,MN.m);MN.on=false;settle(MN.bet,MN.bet*mult,{label:`Cashed out at ${mult.toFixed(2)}× with ${MN.open.size} gem${MN.open.size===1?'':'s'}`});mnOpen(el)}
 
 /* ===== CRASH (rocket; a dragon in the medieval theme) ===== */
-const CR={phase:'idle',bet:0,cp:1,t0:0,t:0,m:1,auto:0,cashed:0,hist:[],raf:0,lastBet:10,lastAuto:'',crashT:0};
+const CR={phase:'idle',bet:0,cp:1,t0:0,t:0,m:1,auto:0,cashed:0,hist:[],raf:0,lastBet:0,lastAuto:'',crashT:0};
 const STARS=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()*1.6+.3]);
 const growth=t=>Math.exp(t*.00012);
 const CRT={medieval:['Dragon flight','Cash out before it falls','The dragon can fall from the sky','The dragon fell! Fly again?','The dragon is ready'],
@@ -1308,7 +1308,7 @@ else vehicle(x,rx,ry,ang||-.5,1.25,true,now)}
 /* ===== PLINKO ===== */
 const ROWS=12;
 const PLM={low:[10,3,1.6,1.4,1.1,1,.5,1,1.1,1.4,1.6,3,10],medium:[33,11,4,2,1.1,.6,.3,.6,1.1,2,4,11,33],high:[170,24,8.1,2,.7,.2,.2,.2,.7,2,8.1,24,170]};
-const PL={risk:'medium',balls:[],raf:0,flash:{},last:[],lastBet:5};
+const PL={risk:'medium',balls:[],raf:0,flash:{},last:[],lastBet:0};
 const slotCol=m=>m>=10?'#ff4d5e':m>=3?'#ff8a3d':m>=1.4?'#ffc23d':m>=1?'#ffe08a':'#9aa3b0';
 function plOpen(el){el.innerHTML=`<div class="fig plk grow"><canvas id="plc"></canvas></div><div class="hist" id="plh" style="margin-top:10px"></div><div class="controls">${betBox('plb',PL.lastBet)}<div class="bet"><label>Risk</label><div class="segc" id="plr">${['low','medium','high'].map(r=>`<button type="button" data-v="${r}" class="${r===PL.risk?'on':''}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('')}</div></div><button class="btn acc" id="pld">Drop ball</button></div><p class="note">Each ball bounces left or right off every peg. The edges pay the most and are the hardest to reach.</p>`;
 $$('#plr button').forEach(b=>b.onclick=()=>{PL.risk=b.dataset.v;$$('#plr button').forEach(x=>x.classList.toggle('on',x===b));sfx.tap()});
@@ -1329,7 +1329,7 @@ if(done.length){PL.balls=PL.balls.filter(b=>!done.includes(b));done.forEach(plLa
 
 /* ===== FROG HOP (jumping) ===== */
 const HD={easy:{p:.92,n:24},medium:{p:.84,n:20},hard:{p:.72,n:16},expert:{p:.55,n:12}};
-const HP={on:false,lane:0,bet:0,diff:'medium',dead:false,lastBet:10};
+const HP={on:false,lane:0,bet:0,diff:'medium',dead:false,lastBet:0};
 const hMult=(n,p)=>n?fl2(.99/Math.pow(p,n)):1;
 const CARC=['#d7263d','#1f6fd1','#f2c14e','#2bb673','#8e44ad','#ff7f2a','#e8e8e8'];
 function hpOpen(el){const d=HD[HP.diff];let lanes=`<div class="lane side" data-l="0">${!HP.dead&&HP.lane===0?FROG:''}<span class="lm">Start</span></div>`;
@@ -1379,7 +1379,7 @@ const tm=setTimeout(fin,4300);RL.pend=fin}
 /* ===== SLOTS ===== */
 const SY=[{k:'7',w:2,c:'#d7263d'},{k:'BAR',w:4,c:'#111'},{k:'★',w:6,c:'#e0a100'},{k:'◆',w:8,c:'#1f6fd1'},{k:'♥',w:10,c:'#d7263d'}];
 const P3={'7':100,BAR:25,'★':10,'◆':5,'♥':3},P2={'7':3,BAR:1.5,'★':1,'◆':1,'♥':1};
-const SL={res:[SY[0],SY[0],SY[0]],spinning:false,lastBet:5,msg:'Line up three to win big',pend:null};
+const SL={res:[SY[0],SY[0],SY[0]],spinning:false,lastBet:0,msg:'Line up three to win big',pend:null};
 function syPick(){let r=Math.random()*30;for(const s of SY){if((r-=s.w)<0)return s}return SY[4]}
 const symHTML=s=>`<span class="sym ${s.k==='BAR'?'bar':''}" style="color:${s.c}">${s.k==='♥'?'♥&#xFE0E;':s.k}</span>`;
 function slOpen(el){el.innerHTML=`<div class="slot grow">${SL.res.map((s,i)=>`<div class="reel" id="sr${i}">${symHTML(s)}</div>`).join('')}</div><div class="tmsg c" id="slm">${SL.msg}</div><div class="controls">${betBox('slb',SL.lastBet)}<button class="btn" id="slpay">Pays</button><button class="btn acc" id="slg">Spin</button></div><p class="note">Spin three reels. Three of a kind pays the most, and any two matching symbols pay too. Tap Pays to see every payout.</p>`;
@@ -1391,7 +1391,7 @@ const tms=[0,1,2].map(i=>setTimeout(()=>{reels[i].classList.remove('spin');reels
 onClean(()=>SL.pend&&SL.pend())}
 
 /* ===== DICE ===== */
-const DC={target:50,over:false,roll:null,lastBet:10,pend:null};
+const DC={target:50,over:false,roll:null,lastBet:0,pend:null};
 function dcOpen(el){el.innerHTML=`<div class="felt df grow"><div class="droll" id="dcr">${DC.roll===null?'50.00':DC.roll.toFixed(2)}</div><div class="dtrack"><i id="dcz"></i><b id="dcm"></b></div><div class="dscale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
 <div class="stats-row" style="margin-top:8px"><div class="stat"><span>Win if roll is</span><b id="dmo"></b></div><div class="stat"><span>Win chance</span><b id="dch"></b></div><div class="stat"><span>Payout</span><b id="dmx"></b></div></div>
 <label class="sr" for="dcs">Target number</label><input type="range" id="dcs" min="2" max="98" value="${DC.target}">
@@ -1635,7 +1635,7 @@ onClean(()=>{if(DB.pend)DB.pend();clearTimeout(DB.fresh);if(DB.done){DB.done=0;d
 /* ---------- game list (add new games here) ---------- */
 
 /* ===== DRAGON TOWER: climb rows, dodge the bad tile, cash out any time (themed per style) ===== */
-const DT={on:false,lv:'med',row:0,bad:[],pick:[],bet:0,boomR:-1,boom:-1,lastBet:10};
+const DT={on:false,lv:'med',row:0,bad:[],pick:[],bet:0,boomR:-1,boom:-1,lastBet:0};
 const DTL={easy:['Easy',4,1],med:['Medium',3,1],hard:['Hard',2,1],expert:['Expert',3,2],master:['Master',4,3]},DT_ROWS=9;
 const DTT={classic:['Dragon tower','🐉','🥚','🔥'],classy:['Golden dragon','🐲','💰','🔥'],modern:['Neon tower','🐉','💠','💥'],medieval:["Dragon's keep",'🐉','🥚','🔥'],club:['Party tower','🪩','🍾','💥'],cyber:['Firewall','🤖','💾','⚡'],agent:['Laser vault','🕵️','💼','🚨'],winter:['Ice dragon','🐲','🎁','🧊'],spooky:['Haunted tower','👻','🍬','💀'],spring:['Beehive climb','🐝','🍯','🐝'],summer:['Shark reef','🦈','🐚','🦈']};
 const dtT=()=>DTT[S.skin]||DTT.classic;
@@ -1655,7 +1655,7 @@ function dtOpen(el){const[nm,boss,good,bad]=dtT(),[ln,n]=DTL[DT.lv],k=DT.row,mul
 function dtCash(el){const k=DT.row,m=dtMult(k);DT.on=false;settle(DT.bet,DT.bet*m,{label:k>=DT_ROWS?`Reached the top! ${m.toFixed(2)}×`:`Cashed out at ${m.toFixed(2)}× after ${k} row${k===1?'':'s'}`});dtOpen(el)}
 
 /* ===== HILO: guess if the next card is higher or lower ===== */
-const HL={on:false,card:null,m:1,bet:0,hist:[],lastBet:10,msg:'Guess higher or lower. Every right guess grows the multiplier.',last:null};
+const HL={on:false,card:null,m:1,bet:0,hist:[],lastBet:0,msg:'Guess higher or lower. Every right guess grows the multiplier.',last:null};
 const hlDraw=()=>{const s=pick(SUITS),r=pick(RANKS);return mk({r,s})};
 const hlV=c=>RANKS.indexOf(c.r)+1;
 function hlOpts(c){const r=hlV(c);return[r===13?{k:'same',l:'Same',p:1/13,a:'='}:r===1?{k:'hi',l:'Higher',p:12/13,a:'▲'}:{k:'hie',l:'Higher or same',p:(14-r)/13,a:'▲'},r===1?{k:'same',l:'Same',p:1/13,a:'='}:r===13?{k:'lo',l:'Lower',p:12/13,a:'▼'}:{k:'loe',l:'Lower or same',p:r/13,a:'▼'}]}
@@ -1671,7 +1671,7 @@ function hlOpen(el){if(!HL.card)HL.card=hlDraw();const o=hlOpts(HL.card),T=animM
  else $('#hlst').onclick=()=>{const b=getBet('hlb');if(!b)return;HL.lastBet=b;take(b);HL.bet=b;HL.on=true;HL.m=1;HL.hist=[];HL.card=hlDraw();HL.msg='Higher or lower?';sfx.tap();hlOpen(el)}}
 
 /* ===== STREET CRAPS: pass or don't pass ===== */
-const CP={on:false,side:'pass',point:0,bet:0,dice:[3,4],lastBet:10,msg:'Pick a side and roll',rolling:false,hist:[]};
+const CP={on:false,side:'pass',point:0,bet:0,dice:[3,4],lastBet:0,msg:'Pick a side and roll',rolling:false,hist:[]};
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const dieHTML=v=>`<div class="cpd">${Array.from({length:9},(_,i)=>`<i class="${PIPS[v].includes(i)?'on':''}"></i>`).join('')}</div>`;
 function cpOpen(el){
@@ -1711,7 +1711,7 @@ const GAMES=[
 {id:'tower',min:1,name:()=>dtT()[0],sub:'Climb rows, cash out any time',art:()=>ART.tower,open:dtOpen},
 {id:'hilo',min:1,name:'HiLo',sub:'Higher or lower, card by card',art:()=>ART.hilo,open:hlOpen},
 {id:'craps',min:5,name:'Street craps',sub:'Pass or don\'t pass',art:()=>ART.craps,open:cpOpen},
-{id:'vpoker',min:1,name:'Video poker',sub:'Jacks or better, just you',art:()=>ART.vpk,open:vpOpen}];
+{id:'vpoker',min:1,name:'Poker',sub:'Jacks or better, just you',art:()=>ART.vpk,open:vpOpen}];
 const val=v=>typeof v==='function'?v():v;
 
 const firstName=()=>esc((S.name||'Player').trim().split(/\s+/)[0]);

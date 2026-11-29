@@ -2,6 +2,12 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.1
+- Every game's bet box starts at 0.
+- Dragon tower: tiles fill the table width and are much bigger to tap, show before you start (they collapsed to nothing on iPhone), and stay clear of rounded table corners. Compacts on short screens.
+- HiLo and Street craps: messages are smaller and padded so rounded tables don't cut them off.
+- Video poker is now called Poker.
+
 ## 1.1.0
 New games:
 - Dragon tower: climb 9 rows, pick a tile on each row, avoid the bad ones and cash out any time. Five difficulties (Easy to Master). Themed for every style: Dragon tower, Golden dragon, Neon tower, Dragon's keep, Party tower, Firewall, Laser vault, Ice dragon, Haunted tower, Beehive climb, Shark reef.
