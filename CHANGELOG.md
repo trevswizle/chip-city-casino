@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.6
+- Wide screens (computers, tablets): the app sits in one centered 640px column, with the top bar and bottom tabs lined up to it. Bet boxes get their own row like on phones, the cage card fills the column, and My casino's roof matches the building width.
+
 ## 1.1.5
 - Night club style plays Aces on the Floor (normalized to -18 LUFS).
 
