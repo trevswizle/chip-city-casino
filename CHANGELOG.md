@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.4
+- Medieval style plays Tavern After Dark (normalized to -18 LUFS).
+
 ## 1.1.3
 - Modern style plays The Gilded Floor (normalized to -18 LUFS).
 
