@@ -2,16 +2,24 @@
 
 A play-money casino app for your phone. No real money, ever.
 
-- **Games:** Blackjack, Mines, Rocket crash, Plinko, Frog hop, Roulette, Slots and Dice (Poker is out of order while it gets reworked)
+## Play it
+
+**[Play Double Down Casino](https://claude.ai/artifact/VYbUj72os83v9LsTiVHcwM)**
+
+That's the Claude artifact, always on the latest version. It opens for anyone it's been shared with from Claude. If GitHub Pages is turned on for this repo, it also runs at https://trevswizle.github.io/chip-city-casino/.
+
+## What's inside
+
+- **Games:** Blackjack, Texas Hold'em, Poker (video poker), Mines, Rocket crash, Plinko, Frog hop, Roulette, Slots, Dice, Derby, Baccarat, Keno, Money wheel, Scratch cards, Dragon tower, HiLo and Street craps
 - **Cage:** swap cash and chips 1 to 1
-- **Jobs:** cage cashier, blackjack dealer, bartender, dishwasher, valet and security mini-games that pay cash
-- **Shop:** card backs, table felt, chip colors, profile frames, titles, job gear and big goals
-- **My casino:** buy and build your own isometric casino that earns money while you're away
-- **Five styles:** Classic, Classy, Modern, Medieval and Night club, each with its own cards, tables and music
+- **Jobs:** cage cashier, blackjack dealer, bartender, dishwasher, valet and security mini-games that pay cash (after-hours jobs coming soon)
+- **Shop:** styles, card backs, table felt, chip colors, profile frames, titles and job gear
+- **My casino:** a hotel tower you build floor by floor that earns money on its own, with room combos, a 5-star rating and full customization
+- **Styles:** Classic, Classy, Modern, Medieval, Night club, Cyberpunk, Secret agent and four seasonal styles, each with its own look and music
 
 ## Put it on your phone
 
-1. Open the GitHub Pages link for this repo in **Safari** on your iPhone.
+1. Open the game link above in **Safari** on your iPhone.
 2. Tap **Share**, then **Add to Home Screen**.
 3. Open Double Down from your home screen. It runs full screen and works offline after the first visit.
 
