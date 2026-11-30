@@ -2,6 +2,10 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.3.1
+- Music pauses when you switch tabs or apps and resumes where it left off, instead of starting the song over.
+- Cage on computers: header and card share one centered width, the card fits its contents instead of stretching to the screen height, and quick-add buttons sit in one row.
+
 ## 1.3.0
 Computer layout (1024px and wider):
 - Sidebar navigation on the left instead of the bottom tabs.

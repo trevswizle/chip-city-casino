@@ -880,7 +880,11 @@ main{max-width:1280px;padding:24px 32px 32px}
 #gbody:has(>.felt)>.felt{grid-column:1;grid-row:1/span 30;align-self:stretch;min-height:calc(100vh - 230px);margin:0}
 #gbody:has(>.felt)>.xrbar{grid-column:1/-1;grid-row:auto}
 #gbody:has(>.felt)>.controls{margin-top:0}
-.cagebox{max-width:560px}
+#v-cage.on{min-height:0;max-width:680px;margin:0 auto}
+#v-cage .cagehead.sm{margin-bottom:16px}
+.cagebox{max-width:none;flex:none;justify-content:flex-start;gap:18px;padding:24px}
+.cagebox .flow{margin:10px 0}
+.cagebox .qgrid{grid-template-columns:repeat(8,1fr)}
 #v-tycoon.on{max-width:1000px;margin:0 auto}
 .twbody{min-height:calc(100vh - 290px)}
 .tower,.twroof{max-width:640px}
@@ -945,7 +949,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='1.3.0',APP_NOTES=['Computer layout: a sidebar instead of bottom tabs, a wider game floor, and game tables with the controls beside them'];
+const APP_VERSION='1.3.1',APP_NOTES=['Music pauses when you switch tabs and picks up where it left off','The Cage is laid out for computers'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */
@@ -1098,7 +1102,7 @@ function musicOff(){clearInterval(MZ.timer);MZ.timer=0;MZ.trk=0;trackStop()}
 function musicRestart(){if(MZ.trk||MZ.timer&&TRACKS[S.skin]&&!TRK.fail[S.skin]){musicOff();musicOn();return}if(!MZ.timer)return;musicWarm(MUSIC[S.skin]||MUSIC.classic);MZ.step=0;MZ.next=AC.currentTime+.35}
 function musicTick(){const th=MUSIC[S.skin]||MUSIC.classic;insInit();if(MZ.th!==th){MZ.th=th;if(RV)RV.gain.value=th.rv||.25}while(MZ.next<AC.currentTime+.3){const st=MZ.step%th.steps,bar=Math.floor(MZ.step/th.steps)%th.prog.length;try{th.play(st,MZ.next,th.prog[bar],th.prog[(bar+1)%th.prog.length],bar)}catch(e){}MZ.next+=th.sd;MZ.step++}}
 document.addEventListener('pointerdown',()=>{ac();musicOn()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)musicOff();else musicOn()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}else{if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});musicOn()}});
 function mbtn(){$('#mbtn').classList.toggle('off',!S.music)}
 $('#mbtn').onclick=()=>{S.music=!S.music;S.music?musicOn():musicOff();mbtn();save();toast(S.music?'Music on: '+musName(S.skin):'Music off')};
 
@@ -2731,7 +2735,7 @@ function fxDraw(cv,dt,now){const d=Math.min(2,devicePixelRatio||1),W=innerWidth,
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const LUX={sports_car:25000,penthouse:75000,yacht:250000,own_casino:1000000};let rf=0;S.owned=S.owned.filter(id=>{if(LUX[id]){rf+=LUX[id];return false}return true});if(rf){S.cash=r2(S.cash+rf);setTimeout(()=>toast(`Big goals are coming soon. ${money(rf)} refunded to your wallet`,'good'),700)}}
 if(!S.skmig){if(S.skin&&S.skin!=='classic'&&!S.owned.includes('sk_'+S.skin))S.owned.push('sk_'+S.skin);S.skmig=1}if(!SKINS.some(k=>k.id===S.skin)||!skOwn(S.skin))S.skin='classic';document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});document.body.dataset.skin=S.skin;{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bar-solid').trim()||'#063a22'}fxStart();applyEq();mbtn();{const away=czTick();if(away>=1)setTimeout(()=>toast(`${S.cz.name} made ${money(away)} while you were away`,'good'),900)}hud();go('floor');(()=>{const b=$('#gbody');if(!b)return;let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;try{xrSync()}finally{busy=false}}).observe(b,{childList:true,subtree:true});setInterval(xrSync,400);document.body.classList.toggle('xray',CH('xray'))})();
-window.DD={state:()=>S,setSkin,trk:()=>[!!TRK.src,MZ.trk,!!MZ.timer,Object.keys(TRK.fail)],czP:(a,b)=>{const r=document.querySelector('#czc').getBoundingClientRect(),q=P(a,b);return[r.left+q[0],r.top+q[1]]}};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Some items were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
+window.DD={state:()=>S,setSkin,trk:()=>[!!TRK.src,MZ.trk,!!MZ.timer,Object.keys(TRK.fail)],aud:()=>({state:AC&&AC.state,src:TRK.src}),czP:(a,b)=>{const r=document.querySelector('#czc').getBoundingClientRect(),q=P(a,b);return[r.left+q[0],r.top+q[1]]}};setInterval(()=>{if(!$('#v-tycoon').classList.contains('on'))czTick();czDot()},15000);if(REFUND)setTimeout(()=>toast(`Some items were retired. ${money(REFUND)} refunded to your wallet`,'good'),600);
 }
 </script>
 </body>
