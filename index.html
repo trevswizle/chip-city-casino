@@ -861,6 +861,35 @@ body.xray #scc{opacity:.3}
 .chtl{display:flex;flex-direction:column;gap:6px}.chb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:inherit;font:inherit;text-align:left;cursor:pointer}.chb b{display:block}.chb small{color:var(--muted);font-size:12px}.chb i{flex:none;width:40px;height:24px;border-radius:12px;background:rgba(127,127,127,.35);position:relative;transition:background .2s}.chb i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}.chb.on i{background:var(--acc)}.chb.on i::after{left:19px}
 /* wide screens: one centered column (keep last) */
 @media(min-width:700px){main{max-width:640px}.top{padding-left:max(16px,calc((100vw - 640px)/2 + 16px));padding-right:max(16px,calc((100vw - 640px)/2 + 16px))}.nav{padding-left:max(0px,calc((100vw - 640px)/2));padding-right:max(0px,calc((100vw - 640px)/2))}.twbody{min-height:460px}.bet.betbox{flex-basis:100%}.cagebox{max-width:none}}
+
+/* computers (1024px+): sidebar, wide floor, table beside controls (keep last) */
+@media(min-width:1024px){
+body{padding-bottom:0;padding-left:220px}
+.top{padding-left:28px;padding-right:28px}
+.nav{top:0;bottom:0;right:auto;width:220px;display:flex;flex-direction:column;gap:4px;padding:18px 12px;border-top:0;border-right:1px solid var(--line)}
+.nav button{flex-direction:row;justify-content:flex-start;gap:14px;min-height:50px;padding:0 16px;border-radius:12px;font-size:15px;text-align:left}
+.nav button svg{width:24px;height:24px}
+.nav button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.nav button.on{background:rgba(255,255,255,.08)}
+main{max-width:1280px;padding:24px 32px 32px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#v-game.on,#v-cage.on{min-height:calc(100vh - 130px)}
+#gbody:has(>.felt){display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,400px);grid-auto-rows:min-content;column-gap:24px;align-items:start}
+#gbody:has(>.felt)>*{grid-column:2}
+#gbody:has(>.felt)>.felt{grid-column:1;grid-row:1/span 30;align-self:stretch;min-height:calc(100vh - 230px);margin:0}
+#gbody:has(>.felt)>.xrbar{grid-column:1/-1;grid-row:auto}
+#gbody:has(>.felt)>.controls{margin-top:0}
+.cagebox{max-width:560px}
+#v-tycoon.on{max-width:1000px;margin:0 auto}
+.twbody{min-height:calc(100vh - 290px)}
+.tower,.twroof{max-width:640px}
+.twfl{grid-template-rows:128px}
+.twcar{height:116px}
+.dtrows{max-width:640px}.dtr{min-height:40px}.dtc{font-size:24px}
+.hlcard .card{transform:scale(1.9)}
+}
+@media(min-width:1800px){main{max-width:1560px}.tiles{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#gbody:has(>.felt){grid-template-columns:minmax(0,1fr) 440px}}
 </style>
 </head>
 <body data-skin="classic"><canvas id="fx" aria-hidden="true"></canvas>
@@ -916,7 +945,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 /* ---------- save data ---------- */
 const KEY='chipcity-v1';
 /* App version: bump this (and VERSION in sw.js) with every update, and add a line to CHANGELOG.md */
-const APP_VERSION='1.2.0',APP_NOTES=['Developer tools have cheats: X-ray, Never lose, Double winnings, Freeze job timers and Turbo casino'];
+const APP_VERSION='1.3.0',APP_NOTES=['Computer layout: a sidebar instead of bottom tabs, a wider game floor, and game tables with the controls beside them'];
 const DEFEQ={back:'',chip:'',title:'rookie',frame:'',felt:''};
 const DEF=()=>({cash:500,chips:0,skin:'classic',sound:true,haptic:true,music:true,mvol:.6,name:'Player',pic:'',picSrc:'',eq:{...DEFEQ},owned:[],stats:{won:0,lost:0,best:0,hands:0,shifts:0,earned:0},gs:{},log:[],cz:{owned:false,name:'',size:6,carpet:0,items:[],bank:0,last:0,nid:1}});
 /* outfits, hats and accessories were retired with the character builder; anyone who bought them gets the cash back */

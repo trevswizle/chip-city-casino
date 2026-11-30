@@ -2,6 +2,14 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.3.0
+Computer layout (1024px and wider):
+- Sidebar navigation on the left instead of the bottom tabs.
+- The Floor uses the full width with more game tiles per row, and the welcome panel sits side by side.
+- Game screens put the table on the left and the bet controls on the right, with the table filling the screen height.
+- My casino gets a taller sky and bigger rooms. The cage card stays a comfortable width.
+Phones and tablets in between keep their current layouts.
+
 ## 1.2.0
 Developer tools now have a Cheats section with on/off switches:
 - X-ray: a bar at the top of each game shows the next result (roulette number, wheel spin, dice roll, derby winner, slots spin, keno draw, baccarat hand, crash point, HiLo card, craps roll, blackjack next cards, video poker draw cards). Mines and Dragon tower bad tiles are outlined, the blackjack hole card and Hold'em bot cards are face up, and scratch card silver is see-through. The previewed result is the one that actually happens.
