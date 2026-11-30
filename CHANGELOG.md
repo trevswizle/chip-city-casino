@@ -2,6 +2,15 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.2.0
+Developer tools now have a Cheats section with on/off switches:
+- X-ray: a bar at the top of each game shows the next result (roulette number, wheel spin, dice roll, derby winner, slots spin, keno draw, baccarat hand, crash point, HiLo card, craps roll, blackjack next cards, video poker draw cards). Mines and Dragon tower bad tiles are outlined, the blackjack hole card and Hold'em bot cards are face up, and scratch card silver is see-through. The previewed result is the one that actually happens.
+- Never lose: losing bets are refunded.
+- Double winnings: every win pays twice the profit.
+- Freeze job timers: shifts never run out of time.
+- Turbo casino: My casino earns 60× faster.
+Cheats only work while developer tools are on.
+
 ## 1.1.7
 - Cyberpunk style plays Terminal Gambit and Secret agent plays Gambit at Midnight (both normalized to -18 LUFS).
 
