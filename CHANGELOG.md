@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.5
+- Night club style plays Aces on the Floor (normalized to -18 LUFS).
+
 ## 1.1.4
 - Medieval style plays Tavern After Dark (normalized to -18 LUFS).
 

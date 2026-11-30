@@ -1,6 +1,6 @@
 /* Double Down service worker: works offline after the first visit.
    Bump VERSION whenever you publish changes so phones pick up the new build. */
-const VERSION = 'doubledown-1.1.4';
+const VERSION = 'doubledown-1.1.5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
 
 self.addEventListener('install', e => {
