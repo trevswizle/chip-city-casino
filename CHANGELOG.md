@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.3
+- Modern style plays The Gilded Floor (normalized to -18 LUFS).
+
 ## 1.1.2
 - Keno: every hit pays something for any number of picks (small hits pay back part of the bet). Overall return stays about 94%.
 
