@@ -2,6 +2,9 @@
 
 Version numbers follow `major.minor.patch`. Bump `APP_VERSION` in `index.html` and `VERSION` in `sw.js` together.
 
+## 1.1.7
+- Cyberpunk style plays Terminal Gambit and Secret agent plays Gambit at Midnight (both normalized to -18 LUFS).
+
 ## 1.1.6
 - Wide screens (computers, tablets): the app sits in one centered 640px column, with the top bar and bottom tabs lined up to it. Bet boxes get their own row like on phones, the cage card fills the column, and My casino's roof matches the building width.
 
